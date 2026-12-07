@@ -56,7 +56,8 @@ window.at=(t)=>{
   });
   const core=document.getElementById('core');
   const pulse=t>1.9&&t<3.0?1+0.6*Math.sin(Math.PI*clamp((t-1.9)/1.1)):1;
-  core.setAttribute('transform','rotate('+rot.toFixed(2)+') scale('+pulse.toFixed(3)+')');
+  // the centre is a square: it turns twice as far (90°) so it turns visibly and ends as it began — no jump at the loop
+  core.setAttribute('transform','rotate('+(rot*2).toFixed(2)+') scale('+pulse.toFixed(3)+')');
   const g=clamp((t-3.9)/0.9)*1.6-0.3;          // the light passes from top-left to bottom-right
   document.getElementById('g1').setAttribute('offset',clamp(g-0.12));
   document.getElementById('g2').setAttribute('offset',clamp(g));
