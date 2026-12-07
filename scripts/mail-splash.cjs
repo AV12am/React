@@ -1,6 +1,7 @@
 // The e-mail splash: an animated GIF of the REACTIONcore mark for the top of a letter (600 px wide in the letter,
 // drawn at 2× for sharp screens). The first frame is the finished splash — Outlook on Windows shows only that one —
 // then the petals fold into the centre and open again one by one, a light passes over the mark, and it rests.
+// Minimal, as on the site: the mark, the wordmark and one line on black — no grid, frame or ring.
 // Run: node scripts/mail-splash.cjs [en|uk]   → public/email/splash[-uk].gif and a still splash[-uk].png
 const { chromium } = require('playwright');
 const { execFileSync } = require('node:child_process');
@@ -11,8 +12,8 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'public', 'email');
 const LANG = process.argv[2] === 'uk' ? 'uk' : 'en';
 const TEXT = {
-  en: { line: 'Open sources. One picture.', url: 'REACTIONCORE.UK' },
-  uk: { line: 'Відкриті джерела. Одна картина.', url: 'REACTIONCORE.UK' },
+  en: { line: 'Open sources. One picture.' },
+  uk: { line: 'Відкриті джерела. Одна картина.' },
 }[LANG];
 const W = 1200, H = 600, FPS = 20;
 const font = (f) => `url(data:font/ttf;base64,${fs.readFileSync(path.join(ROOT, 'public', 'fonts', f)).toString('base64')}) format('truetype')`;
@@ -24,30 +25,22 @@ const HTML = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Mono;src:${font('JetBrainsMono-Regular.ttf')}}
 *{margin:0;box-sizing:border-box}
 body{width:${W}px;height:${H}px;background:#0a0a0a;overflow:hidden;position:relative;font-family:Corm;color:#ededed}
-.grid{position:absolute;inset:0;background-image:linear-gradient(#131313 2px,transparent 2px),linear-gradient(90deg,#131313 2px,transparent 2px);background-size:120px 120px;background-position:-60px -60px}
-.frame{position:absolute;inset:36px;border:2px solid #1f1f1f}
-.mark{position:absolute;left:50%;top:205px;width:230px;height:230px;margin:-115px 0 0 -115px}
-.ring{position:absolute;left:50%;top:205px;width:330px;height:330px;margin:-165px 0 0 -165px}
-.wm{position:absolute;left:0;right:0;top:362px;text-align:center;font-family:Cinzel;font-size:46px;letter-spacing:.34em;padding-left:.34em;white-space:nowrap}
+.mark{position:absolute;left:50%;top:222px;width:230px;height:230px;margin:-115px 0 0 -115px}
+.wm{position:absolute;left:0;right:0;top:374px;text-align:center;font-family:Cinzel;font-size:46px;letter-spacing:.34em;padding-left:.34em;white-space:nowrap}
 .wm sup{font-family:Mono;font-size:19px;letter-spacing:.08em;color:#8c8c8c;vertical-align:28px;margin-left:-.5em}
-.rule{position:absolute;left:50%;top:436px;height:2px;background:#3a3a3a}
-.line{position:absolute;left:0;right:0;top:456px;text-align:center;font-size:34px;font-style:italic;color:#a3a3a3;letter-spacing:.01em}
-.url{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-family:Mono;font-size:15px;letter-spacing:.3em;color:#5e5e5e}
+.rule{position:absolute;left:50%;top:448px;height:2px;background:#3a3a3a}
+.line{position:absolute;left:0;right:0;top:468px;text-align:center;font-size:34px;font-style:italic;color:#a3a3a3;letter-spacing:.01em}
 </style>
-<div class="grid"></div><div class="frame"></div>
-<svg class="ring" viewBox="-165 -165 330 330"><circle id="ring" r="150" fill="none" stroke="#2a2a2a" stroke-width="2"/><g id="ticks"></g></svg>
 <svg class="mark" viewBox="-110 -110 220 220"><defs>
 <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="-110" y1="-110" x2="110" y2="110"><stop offset="0" stop-color="#ededed"/><stop id="g1" offset="0" stop-color="#ededed"/><stop id="g2" offset="0" stop-color="#ffffff"/><stop id="g3" offset="0" stop-color="#ededed"/><stop offset="1" stop-color="#ededed"/></linearGradient></defs>
 <g id="petals" fill="url(#glint)">${Array.from({ length: 8 }, (_, i) => `<path d="${PETAL}" data-i="${i}"/>`).join('')}</g>
 <path id="core" d="M0 -8.64L8.64 0L0 8.64L-8.64 0Z" fill="#ededed"/></svg>
 <div class="wm" id="wm">REACTION<sup>core</sup></div><div class="rule" id="rule"></div>
-<div class="line" id="line">${TEXT.line}</div><div class="url" id="url">${TEXT.url}</div>
+<div class="line" id="line">${TEXT.line}</div>
 <script>
 const clamp=(x)=>Math.max(0,Math.min(1,x));
 const ease=(x)=>1-Math.pow(1-clamp(x),3);
 const inout=(x)=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
-const ticks=document.getElementById('ticks');
-for(let i=0;i<72;i++){const a=i*5*Math.PI/180,r1=150,r2=i%9===0?162:156;ticks.insertAdjacentHTML('beforeend','<line x1="'+(Math.sin(a)*r1).toFixed(1)+'" y1="'+(-Math.cos(a)*r1).toFixed(1)+'" x2="'+(Math.sin(a)*r2).toFixed(1)+'" y2="'+(-Math.cos(a)*r2).toFixed(1)+'" stroke="#2e2e2e" stroke-width="2"/>')}
 const petals=[...document.querySelectorAll('#petals path')];
 // t in seconds over one loop of 6.0 s: rest 0–1.6, fold 1.6–2.3, open 2.3–3.9 (staggered), glint 3.9–4.8, rest to 6.0
 window.at=(t)=>{
@@ -68,8 +61,7 @@ window.at=(t)=>{
   document.getElementById('g1').setAttribute('offset',clamp(g-0.12));
   document.getElementById('g2').setAttribute('offset',clamp(g));
   document.getElementById('g3').setAttribute('offset',clamp(g+0.12));
-  // the ring's ticks turn slowly with the mark; the words dip while the mark folds and come back after it opens
-  document.getElementById('ticks').setAttribute('transform','rotate('+(rot/3).toFixed(2)+')');
+  // the words dip while the mark folds and come back after it opens
   const words=t<2.3?1-0.7*inout((t-1.6)/0.5):0.3+0.7*ease((t-3.2)/0.8);
   document.getElementById('wm').style.opacity=words;
   document.getElementById('wm').style.letterSpacing=(0.34+0.06*(1-words))+'em';
