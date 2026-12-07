@@ -7,3 +7,4 @@ public/tiles/*
 !public/tiles/manifest.json
 .env
 .env.local
+email-out/

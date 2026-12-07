@@ -1,17 +1,18 @@
-// The e-mail splash: an animated GIF of the REACTIONcore mark for the top of a letter (300 × 300 in the letter,
-// drawn at 2× for sharp screens). The first frame is the finished splash — Outlook on Windows shows only that one —
+// The e-mail splash: an animated GIF of the REACTIONcore mark for the top of a letter — a low band, 600 × 150 in
+// the letter, drawn at 2× for sharp screens: the mark on the left, the wordmark and one line beside it. The first frame is the finished splash — Outlook on Windows shows only that one —
 // then the petals fold into the centre and open again one by one, a light passes over the mark, and it rests.
 // Minimal, as on the site: the mark, the wordmark and one line on black — no grid, frame or ring.
-// Run: node scripts/mail-splash.cjs   → public/email/splash.gif and a still splash.png
+// Not published on the site: it is written to email-out/ (kept out of git) to be attached to or pasted into a letter.
+// Run: node scripts/mail-splash.cjs   → email-out/splash.gif and a still splash.png
 const { chromium } = require('playwright');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
-const OUT = path.join(ROOT, 'public', 'email');
+const OUT = path.join(ROOT, 'email-out');
 const TEXT = { line: 'Open sources. One picture.' };
-const W = 600, H = 600, FPS = 20;
+const W = 1200, H = 300, FPS = 20;
 const font = (f) => `url(data:font/ttf;base64,${fs.readFileSync(path.join(ROOT, 'public', 'fonts', f)).toString('base64')}) format('truetype')`;
 const PETAL = 'M0 -96L13.44 -57.6L2.4 -23.04L0 -26.88L-2.4 -23.04L-13.44 -57.6Z';
 
@@ -21,11 +22,11 @@ const HTML = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Mono;src:${font('JetBrainsMono-Regular.ttf')}}
 *{margin:0;box-sizing:border-box}
 body{width:${W}px;height:${H}px;background:#0a0a0a;overflow:hidden;position:relative;font-family:Corm;color:#ededed}
-.mark{position:absolute;left:50%;top:222px;width:230px;height:230px;margin:-115px 0 0 -115px}
-.wm{position:absolute;left:0;right:0;top:374px;text-align:center;font-family:Cinzel;font-size:46px;letter-spacing:.34em;padding-left:.34em;white-space:nowrap}
+.mark{position:absolute;left:262px;top:65px;width:170px;height:170px}
+.wm{position:absolute;left:488px;top:80px;font-family:Cinzel;font-size:46px;line-height:56px;letter-spacing:.34em;white-space:nowrap}
 .wm sup{font-family:Mono;font-size:19px;letter-spacing:.08em;color:#8c8c8c;vertical-align:28px;margin-left:-.5em}
-.rule{position:absolute;left:50%;top:448px;height:2px;background:#3a3a3a}
-.line{position:absolute;left:0;right:0;top:468px;text-align:center;font-size:34px;font-style:italic;color:#a3a3a3;letter-spacing:.01em}
+.rule{position:absolute;left:490px;top:164px;height:2px;background:#3a3a3a}
+.line{position:absolute;left:488px;top:178px;font-size:34px;line-height:40px;white-space:nowrap;font-style:italic;color:#a3a3a3;letter-spacing:.01em}
 </style>
 <svg class="mark" viewBox="-110 -110 220 220"><defs>
 <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="-110" y1="-110" x2="110" y2="110"><stop offset="0" stop-color="#ededed"/><stop id="g1" offset="0" stop-color="#ededed"/><stop id="g2" offset="0" stop-color="#ffffff"/><stop id="g3" offset="0" stop-color="#ededed"/><stop offset="1" stop-color="#ededed"/></linearGradient></defs>
@@ -66,7 +67,7 @@ window.at=(t)=>{
   document.getElementById('line').style.opacity=lineO;
   document.getElementById('line').style.transform='translateY('+(10*(1-lineO)).toFixed(1)+'px)';
   const rw=t<2.3?1-inout((t-1.6)/0.5):ease((t-3.3)/0.8);
-  const rule=document.getElementById('rule');rule.style.width=(240*rw)+'px';rule.style.marginLeft=(-120*rw)+'px';
+  const rule=document.getElementById('rule');rule.style.width=(240*rw)+'px';
 };
 </script>`;
 
