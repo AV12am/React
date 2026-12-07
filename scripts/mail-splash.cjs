@@ -1,8 +1,8 @@
-// The e-mail splash: an animated GIF of the REACTIONcore mark for the top of a letter (600 px wide in the letter,
+// The e-mail splash: an animated GIF of the REACTIONcore mark for the top of a letter (300 × 300 in the letter,
 // drawn at 2× for sharp screens). The first frame is the finished splash — Outlook on Windows shows only that one —
 // then the petals fold into the centre and open again one by one, a light passes over the mark, and it rests.
 // Minimal, as on the site: the mark, the wordmark and one line on black — no grid, frame or ring.
-// Run: node scripts/mail-splash.cjs [en|uk]   → public/email/splash[-uk].gif and a still splash[-uk].png
+// Run: node scripts/mail-splash.cjs   → public/email/splash.gif and a still splash.png
 const { chromium } = require('playwright');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -10,12 +10,8 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'public', 'email');
-const LANG = process.argv[2] === 'uk' ? 'uk' : 'en';
-const TEXT = {
-  en: { line: 'Open sources. One picture.' },
-  uk: { line: 'Відкриті джерела. Одна картина.' },
-}[LANG];
-const W = 1200, H = 600, FPS = 20;
+const TEXT = { line: 'Open sources. One picture.' };
+const W = 600, H = 600, FPS = 20;
 const font = (f) => `url(data:font/ttf;base64,${fs.readFileSync(path.join(ROOT, 'public', 'fonts', f)).toString('base64')}) format('truetype')`;
 const PETAL = 'M0 -96L13.44 -57.6L2.4 -23.04L0 -26.88L-2.4 -23.04L-13.44 -57.6Z';
 
@@ -87,7 +83,7 @@ window.at=(t)=>{
     await p.screenshot({ path: path.join(tmp, `f${String(k).padStart(4, '0')}.png`) });
   }
   await b.close();
-  const suf = LANG === 'uk' ? '-uk' : '';
+  const suf = '';
   fs.copyFileSync(path.join(tmp, 'f0000.png'), path.join(OUT, `splash${suf}.png`));
   // one palette for the whole loop (greys and white), no dithering on the flat background: small and clean
   const pal = path.join(tmp, 'pal.png');
@@ -95,5 +91,5 @@ window.at=(t)=>{
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%04d.png'), '-i', pal, '-lavfi', 'paletteuse=dither=none:diff_mode=rectangle', '-loop', '0', path.join(OUT, `splash${suf}.gif`)]);
   execFileSync('convert', [path.join(OUT, `splash${suf}.png`), '-colors', '48', path.join(OUT, `splash${suf}.png`)]);
   fs.rmSync(tmp, { recursive: true, force: true });
-  console.log('splash', LANG, fs.statSync(path.join(OUT, `splash${suf}.gif`)).size, 'bytes');
+  console.log('splash', fs.statSync(path.join(OUT, `splash${suf}.gif`)).size, 'bytes');
 })();
