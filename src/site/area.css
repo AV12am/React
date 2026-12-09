@@ -574,3 +574,8 @@ a.fs-c:hover .fs-go{color:var(--ink)}
 @media (max-width: 560px){.fs-steps{grid-template-columns:minmax(0,1fr)}.fs-steps li+li{padding-left:0;border-left:0;border-top:1px solid var(--line)}.fs-study,.fs-empty{padding:22px}}
 .tm-upd{margin:16px 0 0;padding:14px 16px;border-left:2px solid var(--ink-3);background:#0f0f0f;color:var(--ink-2);font-size:14px;line-height:22px}
 .tm-upd .tm-k{display:block;margin-bottom:4px}
+/* a checked forecast on the timeline: held — a ring around the dot; missed — an empty ring */
+.tl .dot.is-not{fill:none;stroke:var(--ink-3);stroke-width:2}
+.tl .dot.is-yes{stroke:var(--ink-3);stroke-width:3;paint-order:stroke}
+.tm-rd .chip{margin-right:6px}
+.tm-rd .chip.ok{border-color:#3d6b4f;color:#9fd3b0}

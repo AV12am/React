@@ -13,16 +13,20 @@ import { visibleForecasts, trackRecord, brier } from '../lib/forecasts.js';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DAY = 86400000;
 const t = (d) => Date.parse(`${d}T12:00:00Z`);
+// Whole days from the reader's today to a date: 0 on the day itself (not «1 day» until noon UTC).
+const localDay = (now) => new Date(now).toLocaleDateString('sv');
+const daysTo = (d, now) => Math.round((t(d) - t(localDay(now))) / DAY);
+const resolved = (f) => f.status === 'happened' || f.status === 'not';
 
 const L = {
   uk: { loc: 'uk-UA', today: 'Сьогодні', check: 'Перевірка', conf: 'рівень довіри', conclusion: 'Висновок', update: 'Оновлення', scen: 'Сценарії · рівень 1', p: 'P', chance: 'Шанс події', signs: 'Ознаки перегляду',
     flows: 'Сценарні течії', variants: 'варіанти', paths: 'шляхи', position: 'Позиція аналізу', method: 'Метод: коефіцієнти, дослідження, джерела', coef: 'Коефіцієнтна частка', level: 'Рів.', variable: 'Змінна',
     values: 'Коефіцієнти', why: 'Чому такі · дослідження', research: 'Дослідження', sources: 'Джерела', all: 'Усі варіанти', changes: 'Що змінить оцінку', pdf: 'Завантажити PDF', status: { open: 'відкритий', happened: 'сталося', not: 'не сталося' },
-    left: (n) => `${n} дн. до перевірки`, done: 'перевірено', pick: 'Оберіть сценарій — підсвітяться його течії та шляхи.', excl: 'викл.', reset: 'Усі сценарії' },
+    left: (n) => `${n} дн. до перевірки`, done: 'перевірено', todayCheck: 'перевірка сьогодні', pick: 'Оберіть сценарій — підсвітяться його течії та шляхи.', excl: 'викл.', reset: 'Усі сценарії' },
   en: { loc: 'en-GB', today: 'Today', check: 'Check', conf: 'confidence', conclusion: 'Conclusion', update: 'Update', scen: 'Scenarios · level 1', p: 'P', chance: 'Chance of the event', signs: 'Revision signals',
     flows: 'Scenario flows', variants: 'variants', paths: 'paths', position: 'Analytical position', method: 'Method: coefficients, research, sources', coef: 'Coefficients', level: 'Lvl', variable: 'Variable',
     values: 'Coefficients', why: 'Why · research', research: 'Research', sources: 'Sources', all: 'All variants', changes: 'What changes the estimate', pdf: 'Download PDF', status: { open: 'open', happened: 'happened', not: 'did not happen' },
-    left: (n) => `${n} days to the check`, done: 'checked', pick: 'Pick a scenario — its flows and paths light up.', excl: 'excl.', reset: 'All scenarios' },
+    left: (n) => `${n} days to the check`, done: 'checked', todayCheck: 'check today', pick: 'Pick a scenario — its flows and paths light up.', excl: 'excl.', reset: 'All scenarios' },
 };
 const lab = (f) => L[f.lang] || L.en;
 // The brief's PDF: a small icon that downloads it.
@@ -46,7 +50,7 @@ const ui = UI[siteLang] || UI.en;
 function timeline(list) {
   const box = document.getElementById('timeline');
   const short = (ms) => new Date(ms).toLocaleDateString(ui.loc, { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const leftOf = (f, now) => Math.max(0, Math.ceil((t(f.check) - now) / DAY));
+  const leftOf = (f, now) => Math.max(0, daysTo(f.check, now));
   const href = (f) => `/forecasts?f=${encodeURIComponent(f.id)}`;
 
   // The agenda (a phone): a list by check date.
@@ -54,7 +58,7 @@ function timeline(list) {
     const d = new Date(t(f.check)); const n = leftOf(f, now);
     return `<a class="ag-row" href="${href(f)}" lang="${esc(f.lang || 'en')}">
 <span class="ag-date"><b>${d.getUTCDate()}</b><i>${esc(d.toLocaleDateString(ui.loc, { month: 'short', timeZone: 'UTC' }))}</i></span>
-<span class="ag-what"><b>${esc(f.short || f.topic)}</b><i>${n > 0 ? esc(ui.inDays(ui.days(n))) : esc(ui.checked)}</i></span>
+<span class="ag-what"><b>${esc(f.short || f.topic)}</b><i>${resolved(f) ? esc(lab(f).status[f.status]) : n > 0 ? esc(ui.inDays(ui.days(n))) : esc(ui.today)}</i></span>
 <span class="ag-p"><i>${esc(ui.prob)}</i><b>${pc(f.p, f)}</b></span>
 <span class="ag-bar" role="img" aria-label="${esc(ui.prob)} ${pc(f.p, f)}"><u style="width:${(f.p * 100).toFixed(1)}%"></u><s></s></span>
 <span class="ag-scale"><i>0%</i><i>50%</i><i>100%</i></span></a>`;
@@ -62,7 +66,7 @@ function timeline(list) {
 
   // The field (a wide screen).
   const field = (W, now) => {
-    const from = now - 6 * DAY;
+    const from = Math.min(now - 6 * DAY, ...list.map((f) => t(f.check) - 5 * DAY)); // a checked one stays on the axis
     const to = Math.max(now + 21 * DAY, ...list.map((f) => t(f.check))) + 8 * DAY;
     const padL = 48; const padR = 16; const top = 26; const bot = 300; const H = bot + 50; // room for «Today» a line lower
     const x = (ms) => padL + ((ms - from) / (to - from)) * (W - padL - padR);
@@ -80,8 +84,8 @@ function timeline(list) {
     g += `<g class="now"><line x1="${nx}" x2="${nx}" y1="${top}" y2="${bot}"/><circle class="halo" cx="${nx}" cy="${bot}" r="14" fill="url(#tl-glow)"/><circle cx="${nx}" cy="${bot}" r="3.5"/><text data-nx="${nx}" x="${nx + 9}" y="${bot + 18}">${esc(ui.today.toUpperCase())} · ${esc(short(now))}</text></g>`;
     const rows = list.map((f, i) => {
       const px = x(t(f.check)); const py = y(f.p); const n = leftOf(f, now);
-      return `<g class="row" style="--d:${i * 90}ms"><title>${esc(f.question)}</title><line class="drop" x1="${px}" x2="${px}" y1="${py + 8}" y2="${bot}"/><circle class="foot" cx="${px}" cy="${bot}" r="2.5"/><circle class="dot" cx="${px}" cy="${py}" r="8"/>
-<g class="tag" data-x="${px}" data-y="${py}"><text class="lbl" x="${px + 18}" y="${py + 7}">${esc(f.short || f.topic)}</text><text class="dt" x="${px + 18}" y="${py + 23}">${pc(f.p, f)} · ${esc(short(t(f.check)))}${n > 0 ? ` · ${esc(ui.days(n))}` : ''}</text></g></g>`;
+      return `<g class="row" style="--d:${i * 90}ms"><title>${esc(f.question)}</title><line class="drop" x1="${px}" x2="${px}" y1="${py + 8}" y2="${bot}"/><circle class="foot" cx="${px}" cy="${bot}" r="2.5"/><circle class="dot${f.status === 'not' ? ' is-not' : f.status === 'happened' ? ' is-yes' : ''}" cx="${px}" cy="${py}" r="8"/>
+<g class="tag" data-x="${px}" data-y="${py}"><text class="lbl" x="${px + 18}" y="${py + 7}">${esc(f.short || f.topic)}</text><text class="dt" x="${px + 18}" y="${py + 23}">${pc(f.p, f)} · ${esc(short(t(f.check)))}${resolved(f) ? ` · ${esc(lab(f).status[f.status])}` : n > 0 ? ` · ${esc(ui.days(n))}` : ` · ${esc(ui.today.toLowerCase())}`}</text></g></g>`;
     }).join('');
     return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline">
 <defs><radialGradient id="tl-glow"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>${g}${rows}</svg>`;
@@ -187,7 +191,7 @@ function card(f) {
   const now = Date.now();
   const span = Math.max(1, t(f.check) - t(f.published));
   const done = Math.min(1, Math.max(0, (now - t(f.published)) / span));
-  const left = Math.ceil((t(f.check) - now) / DAY);
+  const left = daysTo(f.check, now);
   const b = brier(f);
   const ms = (f.milestones || []).map((m) => { const at = m.date ? t(m.date) : t(`${m.month}-15`); return `<span class="tm-m" style="left:${(Math.min(1, Math.max(0, (at - t(f.published)) / span)) * 100).toFixed(1)}%">${esc(m.label)}</span>`; }).join('');
   return `<article class="tm" id="${esc(f.id)}" lang="${esc(f.lang || 'en')}" data-no-i18n>
@@ -196,7 +200,7 @@ ${pdfIcon(f)}</div>
 <h2>${esc(f.question)}</h2>
 ${f.resolves ? `<p class="tm-res">${esc(f.resolves)}</p>` : ''}
 <div class="tm-when"><div class="tm-bar"><b style="width:${(done * 100).toFixed(1)}%"></b>${ms}</div>
-<div class="tm-ends"><span>${l.today} · ${dmy(new Date(now).toISOString().slice(0, 10), f)}</span><span>${left > 0 ? l.left(left) : l.done}</span><span>${l.check} · ${dmy(f.check, f)}</span></div></div>
+<div class="tm-ends"><span>${l.today} · ${dmy(new Date(now).toISOString().slice(0, 10), f)}</span><span>${resolved(f) ? l.done : left > 0 ? l.left(left) : l.todayCheck}</span><span>${l.check} · ${dmy(f.check, f)}</span></div></div>
 <div class="tm-head"><div class="tm-g">${gaugeSvg(f.p, 132)}<div class="tm-pct">${pc(f.p, f)}</div></div>
 <div><span class="tm-k">${l.conclusion}</span><p class="tm-con">${esc(f.conclusion)}</p></div></div>
 ${(f.updates || []).map((u) => `<p class="tm-upd"><span class="tm-k">${l.update} · ${dmy(u.date, f)}</span>${esc(u.text)}</p>`).join('')}
@@ -239,7 +243,7 @@ function row(f) {
 <span class="tm-rk">${esc(f.topic)}</span>
 <span class="tm-rt">${esc(f.short || f.question)}</span>
 <span class="tm-rq">${esc(f.question)}</span></a>
-<span class="tm-rp">${pc(f.p, f)}</span><div class="tm-foot"><span class="tm-rd">${l.check} · ${dmy(f.check, f)}</span>${pdfIcon(f)}</div></div>`;
+<span class="tm-rp">${pc(f.p, f)}</span><div class="tm-foot"><span class="tm-rd">${resolved(f) ? `<span class="chip ${f.status === 'happened' ? 'ok' : 'no'}">${l.status[f.status]}</span> ` : ''}${l.check} · ${dmy(f.check, f)}</span>${pdfIcon(f)}</div></div>`;
 }
 
 (async () => {

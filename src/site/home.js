@@ -7,6 +7,7 @@ import { visibleForecasts, trackRecord } from '../lib/forecasts.js';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DAY = 86400000;
 const t = (d) => Date.parse(`${d}T12:00:00Z`);
+const localDay = (now) => new Date(now).toLocaleDateString('sv');
 
 const W = {
   uk: { loc: 'uk-UA', left: (n) => `${n} дн.`, today: 'сьогодні', check: 'перевірка', happened: 'сталося', not: 'не сталося', rec: (n, r) => `${n} опубліковано · ${r} перевірено`, fs0: 'Перші дослідження готуються.', fs: (n) => `Опубліковано досліджень: ${n}.` },
@@ -18,11 +19,12 @@ const w = W[siteLang] || W.en;
 const pct = (p) => `${(p * 100).toLocaleString(w.loc, { maximumFractionDigits: 0 })}%`;
 const day = (d) => new Date(t(d)).toLocaleDateString(w.loc, { day: 'numeric', month: 'short' });
 
-/** The ledger rows: open ones by nearest check, then the checked ones, newest first; at most `max`. */
-export function ledgerRows(list, now = Date.now(), max = 5) {
+/** The ledger rows: every open one by nearest check, then the latest checked one; at most `max`. */
+export function ledgerRows(list, now = Date.now(), max = 6) {
   const open = list.filter((f) => !['happened', 'not'].includes(f.status)).sort((a, b) => t(a.check) - t(b.check));
   const done = list.filter((f) => ['happened', 'not'].includes(f.status)).sort((a, b) => t(b.check) - t(a.check));
-  return [...open, ...done].slice(0, max).map((f) => ({ f, days: Math.ceil((t(f.check) - now) / DAY) }));
+  const rows = [...open.slice(0, done.length ? max - 1 : max), ...done.slice(0, 1)];
+  return rows.map((f) => ({ f, days: Math.round((t(f.check) - t(localDay(now))) / DAY) }));
 }
 
 async function ledger() {
