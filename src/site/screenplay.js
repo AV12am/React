@@ -7,6 +7,8 @@ import './screenplay.css';
 import './chrome.js';
 import { guard } from './auth.js';
 import { dmy } from './screenplay-live.js';
+import { lang } from './i18n.js';
+import { makeTranslator, translateLive } from './screenplay-i18n.js';
 
 async function todaysData() {
   try {
@@ -17,7 +19,14 @@ async function todaysData() {
 }
 
 guard(document.getElementById('gate'), 'SCREENPLAY', async () => {
-  document.getElementById('sp').hidden = false;
+  const sp = document.getElementById('sp');
+  // every language but Ukrainian: the space in English (its own name stays «Простір сценаріїв» in Ukrainian)
+  if (lang !== 'uk') {
+    const en = (await import('../i18n/screenplay-en.json')).default;
+    translateLive(sp, makeTranslator(en));
+    sp.lang = 'en';
+  }
+  sp.hidden = false;
   const [{ startScreenplay }, live] = await Promise.all([import('./screenplay-space.js'), todaysData()]);
   startScreenplay(live);
   const sub = document.getElementById('spsub');
