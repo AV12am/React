@@ -157,9 +157,9 @@ html{scroll-behavior:smooth}
 /* the hero comes out of the dark: its edges sink into the page */
 
 @supports (animation-timeline: view()){
-.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 5% entry 70%}
 }
-@keyframes rv{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes rv{from{opacity:0}to{opacity:1}}
 @keyframes sweep{0%{background-position:-40% 0}100%{background-position:140% 0}}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (prefers-reduced-motion: reduce){.mx *{animation:none !important;transition:none !important}}
@@ -261,19 +261,13 @@ a.col:hover .go{color:var(--ink)}
 .plate .pl-m{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:6px;letter-spacing:0.14em;fill:#6b6b6b}
 .plate .pl-ring{font-size:5.6px;letter-spacing:0.22em;fill:#8c8c8c}
 .plate .pm{fill:#ededed}
-.plate .pl-d{fill:none;stroke:#8c8c8c;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1100ms var(--ease-out),stroke 300ms var(--ease)}
-.plate .pl-out{transition-delay:500ms}
+.plate .pl-d{fill:none;stroke:#8c8c8c;stroke-width:1;transition:stroke 300ms var(--ease)}
 .plate .pl-today{stroke:#ededed;stroke-width:1;stroke-dasharray:2 3}
-.plate .pl-bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 900ms var(--ease-out) calc(var(--k) * 90ms + 200ms)}
 .plate .pl-dia,.plate .pl-hit{fill:#ededed}
 .plate .pl-contour{fill:none;stroke:#3a3a3a;stroke-width:1}
 .plate .pl-stamp{fill:#0c0c0c}
 .plate .pl-pin{fill:#0a0a0a;stroke:#ededed;stroke-width:1}
-.plate .pl-turn{transform-box:view-box;transform-origin:110px 46px;transition:transform 2400ms var(--ease-out)}
-/* the menus: drawn in as the panel opens */
-.ni:hover .plate .pl-d,.ni:focus-within .plate .pl-d{stroke-dashoffset:0}
-.ni:hover .plate .pl-bar,.ni:focus-within .plate .pl-bar{transform:scaleY(1)}
-.ni:hover .plate .pl-turn,.ni:focus-within .plate .pl-turn{transform:rotate(-40deg)}
+/* the plates are drawn once, by hand, when first seen (src/site/hand.js) */
 .pcard .cap{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:0.12em;color:var(--ink-3)}
 .pcard .cap i,.prod-pl figcaption i{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:15px;letter-spacing:0.02em;color:var(--ink-2)}
 /* the product cards: the words on the left, the plate on the right, drawn; the hover only brightens it */
@@ -283,14 +277,11 @@ a.col:hover .go{color:var(--ink)}
 .prod .prod-txt .go{left:0;bottom:0}
 .prod-pl{margin:0;display:flex;flex-direction:column;gap:8px}
 .prod-pl figcaption{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:0.12em;color:var(--ink-3);text-align:right}
-.prod-pl .pl-d{stroke-dashoffset:0;stroke-dasharray:none}
-.prod-pl .pl-bar{transform:scaleY(1)}
 .prod-pl .plate{transition:filter 400ms var(--ease)}
 .prod:hover .prod-pl .plate{filter:brightness(1.45)}
 /* three cards in two columns: the third spans both, a wide plate beside its words */
 @media (min-width: 901px){.prods .prod:nth-child(3){grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,320px)}}
 @media (max-width: 900px){.prod{grid-template-columns:minmax(0,1fr)}.prod-txt{min-height:150px}.prod-pl{max-width:300px}.prod-pl figcaption{text-align:left}}
-@media (prefers-reduced-motion: reduce){.plate .pl-d,.plate .pl-bar,.plate .pl-turn{transition:none}}
 
 /* ── the services as a dossier's index: a numeral, the name, a dotted leader to the count, a hairline arrow ── */
 .idx{padding-top:40px}
