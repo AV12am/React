@@ -24,7 +24,7 @@ const CARDS = {
   context: ['Product', 'CONTEXT', 'The daily digest of key events and analytical articles, at 17:00 Kyiv.', 'broadsheet'],
   news: ['Product', 'CONTEXT News', 'The day’s issue in full: the key news, the aggressor’s information space, the world’s media.', 'broadsheet'],
   products: ['Products', 'Products', 'CONTEXT, SITUATION and SCREENPLAY — the digest, the dashboards, the scenarios.', 'broadsheet'],
-  screenplay: ['Product', 'SCREENPLAY', 'The space of scenarios: conflicts and markets as a map of possible states for the year ahead.', 'survey'],
+  screenplay: ['Product', 'SCREENPLAY', 'The space of scenarios: wars, the economy, technology and politics — the year ahead as a map.', 'survey'],
   situation: ['Product', 'SITUATION', 'Dashboards on countries, companies and sectors — indicators, trends, a map, a link graph.', 'survey'],
   forecasts: ['Main work', 'Forecasts', 'What will happen, and when — with a probability, a date to check it against and a public record.', 'ledger'],
   foresight: ['Main work', 'Foresight', 'What could happen over the years ahead — the drivers, several futures and the signposts to watch.', 'fan'],

@@ -16,7 +16,7 @@
 <section class="sp" id="sp" hidden data-no-i18n lang="uk"><div class="sp-stage">
 <canvas id="c" aria-label="Тривимірний простір сценаріїв 2027"></canvas>
 <div id="labels"></div>
-<div class="top"><h1>Простір сценаріїв</h1><p class="sub">Дата аналізу — 7.12.2026. Сектори — регіони; у кожного конфлікту — розвилка станів; зв'язки точки підсвічуються, коли ви на неї наводите або натискаєте; центр — точка аналізу (ваша позиція), відстань від неї — час до здійснення стану. Після кліку простір перебудовується від нової точки. Наведення — найімовірніші шляхи до точки. Клік — перехід: точка стає центром і відкриває свої похідні наслідки, а кожен наслідок — наступні.</p></div>
+<div class="top"><h1>Простір сценаріїв</h1><div class="tabs" role="group" aria-label="Простір"><button data-s="war">Війни і конфлікти</button><button data-s="econ">Економіка</button><button data-s="tech">Технології і ШІ</button><button data-s="pol">Політика і вибори</button></div><p class="sub"><span id="spsub"></span> Дані станом на 7–9.12.2026. Центр — точка аналізу (ваша позиція), відстань від неї — час до здійснення стану. Наведення — шляхи до точки, клік — перехід: точка стає центром і відкриває свої похідні наслідки.</p></div>
 <div class="side" id="side"></div>
 <div class="panel">
 <div class="row"><label for="d">Час розрахунку</label><input id="d" type="range" min="0" max="8" step="1" value="5"><span class="val" id="dv"></span></div>
@@ -28,7 +28,7 @@
 <span><i style="background:#fff"></i>стан; більша точка — імовірніший, сіра — пригашена вашими кроками</span>
 <span><i style="border-top:2px solid #888;border-radius:0;height:0;width:14px;vertical-align:3px"></i>зв'язки вибраної точки</span><span><i style="border-top:2px dashed #ddd;border-radius:0;height:0;width:14px;vertical-align:3px"></i>посилює · <i style="border-top:2px dotted #777;border-radius:0;height:0;width:14px;vertical-align:3px;margin-left:6px"></i>послаблює</span>
 </div>
-<div class="note">Позначені «дані» конфлікти калібровані на ринки прогнозів чи офіційні прогнози; решта переходів і всі зв'язки між конфліктами — оцінка Reaction. Не інвестиційна порада.</div>
+<div class="note">Позначені «дані» конфлікти калібровані на ринки прогнозів чи офіційні прогнози; решта переходів і всі зв'язки між темами — оцінка Reaction. Не інвестиційна порада.</div>
 </div></div></section>
 <div class="wrap"><p class="disc">The materials on this page are provided for information only. They are not advice of any kind — investment, legal, political or other — and not a scientifically validated prediction. Assessments, data and probabilities reflect an analysis of open sources at the time of publication and may change. Use them at your own discretion and risk.</p></div>
 <!-- @footer -->

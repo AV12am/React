@@ -1,6 +1,7 @@
 // Français for the public site: its English texts and the English that SITUATION and CONTEXT are first put into (./en.js).
 /* eslint-disable */
 export const FROM_EN = {
+  "The space of scenarios: wars, the economy, technology and politics as a map of possible states over the coming year. Pick a state — the space rebuilds from it and opens its consequences.": "L’espace des scénarios : guerres, économie, technologie et politique comme une carte des états possibles pour l’année à venir. Choisissez un état — l’espace se reconstruit à partir de lui et ouvre ses conséquences.",
   "Owner access": "Accès propriétaire",
   "The products open without signing in in this browser.": "Dans ce navigateur, les produits s’ouvrent sans connexion.",
   "Forget owner access": "Oublier l’accès propriétaire",
