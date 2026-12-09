@@ -2,6 +2,12 @@
 // and CONTEXT are first put into (./en.js). Names (REACTIONcore, CONTEXT, SITUATION, GDELT…) stay as they are.
 /* eslint-disable */
 export const FROM_EN = {
+  "A private analytical environment built around the needs of a person or a company: chosen sources, indicators, dashboards and reports — with separate access.": "Eine private Analyseumgebung, gebaut nach den Bedürfnissen einer Person oder eines Unternehmens: ausgewählte Quellen, Kennzahlen, Dashboards und Berichte — mit getrenntem Zugang.",
+  "Discuss PRIVATE": "PRIVATE besprechen",
+  "A private analytical environment, built to order": "Eine private Analyseumgebung, maßgeschneidert",
+  "Four products for working with open sources.": "Vier Produkte für die Arbeit mit offenen Quellen.",
+  "CONTEXT keeps you up to date every day; SITUATION is where you build your own picture of a country, a company or a sector; SCREENPLAY lays out the scenarios of the year ahead. All three open after sign-in; in full they are available to corporate clients. PRIVATE is an environment of its own, built to order.": "CONTEXT hält Sie täglich auf dem Laufenden; in SITUATION entsteht Ihr eigenes Bild eines Landes, eines Unternehmens oder einer Branche; SCREENPLAY legt die Szenarien des kommenden Jahres aus. Diese drei öffnen sich nach der Anmeldung; vollständig stehen sie Firmenkunden zur Verfügung. PRIVATE ist eine eigene Umgebung, auf Bestellung gebaut.",
+  "The daily digest, dashboards, scenarios and a private environment built to order. In full — for corporate clients.": "Der tägliche Überblick, Dashboards, Szenarien und eine private Umgebung auf Bestellung. Vollständig — für Firmenkunden.",
   "The space of scenarios: wars, the economy, technology and politics as a map of possible states over the coming year. Pick a state — the space rebuilds from it and opens its consequences.": "Der Szenarienraum: Kriege, Wirtschaft, Technologie und Politik als Karte möglicher Zustände für das kommende Jahr. Wählen Sie einen Zustand — der Raum baut sich von ihm aus neu auf und öffnet seine Folgen.",
   "Owner access": "Inhaberzugang",
   "The products open without signing in in this browser.": "In diesem Browser öffnen sich die Produkte ohne Anmeldung.",

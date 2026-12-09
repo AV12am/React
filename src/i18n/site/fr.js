@@ -1,6 +1,12 @@
 // Français for the public site: its English texts and the English that SITUATION and CONTEXT are first put into (./en.js).
 /* eslint-disable */
 export const FROM_EN = {
+  "A private analytical environment built around the needs of a person or a company: chosen sources, indicators, dashboards and reports — with separate access.": "Un environnement analytique privé, conçu selon les besoins d’une personne ou d’une entreprise : sources choisies, indicateurs, tableaux de bord et rapports — avec un accès séparé.",
+  "Discuss PRIVATE": "Discuter de PRIVATE",
+  "A private analytical environment, built to order": "Un environnement analytique privé, sur mesure",
+  "Four products for working with open sources.": "Quatre produits pour travailler avec les sources ouvertes.",
+  "CONTEXT keeps you up to date every day; SITUATION is where you build your own picture of a country, a company or a sector; SCREENPLAY lays out the scenarios of the year ahead. All three open after sign-in; in full they are available to corporate clients. PRIVATE is an environment of its own, built to order.": "CONTEXT vous tient informé chaque jour ; SITUATION construit votre propre image d’un pays, d’une entreprise ou d’un secteur ; SCREENPLAY déploie les scénarios de l’année à venir. Ces trois-là s’ouvrent après connexion ; en intégralité, ils sont réservés aux clients entreprises. PRIVATE est un environnement à part, conçu sur commande.",
+  "The daily digest, dashboards, scenarios and a private environment built to order. In full — for corporate clients.": "Le digest quotidien, des tableaux de bord, des scénarios et un environnement privé sur commande. En intégralité — pour les clients entreprises.",
   "The space of scenarios: wars, the economy, technology and politics as a map of possible states over the coming year. Pick a state — the space rebuilds from it and opens its consequences.": "L’espace des scénarios : guerres, économie, technologie et politique comme une carte des états possibles pour l’année à venir. Choisissez un état — l’espace se reconstruit à partir de lui et ouvre ses conséquences.",
   "Owner access": "Accès propriétaire",
   "The products open without signing in in this browser.": "Dans ce navigateur, les produits s’ouvrent sans connexion.",

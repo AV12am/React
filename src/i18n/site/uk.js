@@ -1,6 +1,12 @@
 // Українська for the public site's English texts (the pages, header, footer). SITUATION and CONTEXT are Ukrainian already.
 /* eslint-disable */
 export const FROM_EN = {
+  "A private analytical environment built around the needs of a person or a company: chosen sources, indicators, dashboards and reports — with separate access.": "Приватне аналітичне середовище, розроблене під конкретні потреби людини чи компанії: обрані джерела, показники, дашборди й звіти — з окремим доступом.",
+  "Discuss PRIVATE": "Обговорити PRIVATE",
+  "A private analytical environment, built to order": "Приватне аналітичне середовище на замовлення",
+  "Four products for working with open sources.": "Чотири продукти для роботи з відкритими джерелами.",
+  "CONTEXT keeps you up to date every day; SITUATION is where you build your own picture of a country, a company or a sector; SCREENPLAY lays out the scenarios of the year ahead. All three open after sign-in; in full they are available to corporate clients. PRIVATE is an environment of its own, built to order.": "CONTEXT щодня тримає в курсі; у SITUATION будується власна картина країни, компанії чи галузі; SCREENPLAY розкладає сценарії року, що настає. Ці три відкриваються після входу; у повному обсязі — для корпоративних клієнтів. PRIVATE — окреме середовище, яке розробляється на замовлення.",
+  "The daily digest, dashboards, scenarios and a private environment built to order. In full — for corporate clients.": "Щоденний огляд, дашборди, сценарії та приватне середовище на замовлення. У повному обсязі — для корпоративних клієнтів.",
   "The space of scenarios: wars, the economy, technology and politics as a map of possible states over the coming year. Pick a state — the space rebuilds from it and opens its consequences.": "Простір сценаріїв: війни, економіка, технології й політика як мапа можливих станів на рік уперед. Оберіть стан — простір перебудується від нього й відкриє його наслідки.",
   "Owner access": "Доступ власника",
   "The products open without signing in in this browser.": "У цьому браузері продукти відкриваються без входу.",

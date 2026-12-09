@@ -280,7 +280,7 @@ a.col:hover .go{color:var(--ink)}
 .prod-pl .plate{transition:filter 400ms var(--ease)}
 .prod:hover .prod-pl .plate{filter:brightness(1.45)}
 /* three cards in two columns: the third spans both, a wide plate beside its words */
-@media (min-width: 901px){.prods .prod:nth-child(3){grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,320px)}}
+@media (min-width: 901px){.prods .prod:nth-child(3):last-child{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,320px)}}
 @media (max-width: 900px){.prod{grid-template-columns:minmax(0,1fr)}.prod-txt{min-height:150px}.prod-pl{max-width:300px}.prod-pl figcaption{text-align:left}}
 
 /* ── the services as a dossier's index: a numeral, the name, a dotted leader to the count, a hairline arrow ── */
@@ -439,3 +439,6 @@ a.col:hover .go{color:var(--ink)}
 .plate .eg-axl{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:5.2px;letter-spacing:0.16em;fill:#6b6b6b}
 .plate .eg-let{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:8px;letter-spacing:0;fill:#a3a3a3}
 .plate .eg-dia,.plate .eg-dot{fill:#ededed}
+/* a menu with more links than columns: they wrap under the first row, the note goes below them */
+.pin .pnote{grid-row:auto}
+.pin .pcard,.pin .pcard--eg{grid-row:1/span 3}

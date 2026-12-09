@@ -172,4 +172,27 @@ function space() {
   return `<svg data-no-i18n class="plate plate--eg plate--card" viewBox="0 0 240 170" aria-hidden="true">${g}</svg>`;
 }
 
-console.log(JSON.stringify({ services: services(), products: products(), company: company(), fan: fan(), space: space() }));
+// PRIVATE's plate on /products — a closed dossier tied with string round two buttons, a key laid across it.
+function dossier() {
+  const { S, P, D, O, hatch } = plate('private');
+  let g = '';
+  // the shadow, the folder's back cover peeking out, the front cover
+  g += hatch('<path d="M44 148 L196 144 L198 150 L46 154Z"/>', [42, 142, 200, 156], 1.4, 0.05);
+  g += P([[48, 30], [192, 26], [196, 146], [52, 150]], 'eg-fine');
+  g += '<path d="M40 36 L186 32 L190 142 L44 146Z" class="eg-sheet"/>' + P([[40, 36], [186, 32], [190, 142], [44, 146]]);
+  // the label on the cover, two lines of a hand, a stamp
+  g += P([[62, 52], [130, 50], [131, 72], [63, 74]], 'eg-fine') + S(68, 59, 118, 58, 'eg-ink2') + S(68, 66, 104, 65, 'eg-fine');
+  g += '<text x="70" y="96" class="eg-axl" style="letter-spacing:.3em">PRIVATE</text>' + S(68, 100, 120, 99, 'eg-fine');
+  // the string: two buttons and the cord wound between them
+  g += O(150, 98, 6, 'eg-ink') + O(150, 122, 6, 'eg-ink');
+  g += D('M150 98 C 162 104 162 116 150 122 C 140 116 140 104 150 98', 'eg-fine') + D('M150 122 C 146 132 136 136 126 140', 'eg-fine');
+  // the key, lying across the cover: the bow (a ring with a hole), the shank, the bit
+  g += '<g transform="rotate(-18 118 122)">';
+  g += hatch('<circle cx="80" cy="122" r="11"/>', [68, 110, 92, 134], 1.6, 0.7) + O(80, 122, 11, 'eg-ink') + O(80, 122, 4, 'eg-ink');
+  g += S(91, 120, 156, 120, 'eg-ink') + S(91, 124, 156, 124, 'eg-ink') + S(156, 120, 156, 124, 'eg-ink');
+  g += P([[140, 124], [140, 131], [146, 131], [146, 127], [151, 127], [151, 124]], 'eg-ink', false);
+  g += '</g>';
+  return `<svg data-no-i18n class="plate plate--eg plate--card" viewBox="0 0 240 170" aria-hidden="true">${g}</svg>`;
+}
+
+console.log(JSON.stringify({ services: services(), products: products(), company: company(), fan: fan(), space: space(), private: dossier() }));
