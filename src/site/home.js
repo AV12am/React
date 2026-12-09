@@ -1,5 +1,5 @@
 // The home page's live parts: the forecast ledger (the open forecasts, nearest check first, then the latest checked,
-// from public/data/time.json) and the state of foresight (public/data/foresight.json). Without the data the
+// from public/data/time.json). Without the data the
 // engraved plates that stand in the markup stay.
 import { lang as siteLang } from './i18n.js';
 import { visibleForecasts, trackRecord } from '../lib/forecasts.js';
@@ -10,10 +10,10 @@ const t = (d) => Date.parse(`${d}T12:00:00Z`);
 const localDay = (now) => new Date(now).toLocaleDateString('sv');
 
 const W = {
-  uk: { loc: 'uk-UA', left: (n) => `${n} дн.`, today: 'сьогодні', check: 'перевірка', happened: 'сталося', not: 'не сталося', rec: (n, r) => `${n} опубліковано · ${r} перевірено`, fs0: 'Перші дослідження готуються.', fs: (n) => `Опубліковано досліджень: ${n}.` },
-  de: { loc: 'de-DE', left: (n) => `${n} T.`, today: 'heute', check: 'Prüfung', happened: 'eingetreten', not: 'nicht eingetreten', rec: (n, r) => `${n} veröffentlicht · ${r} geprüft`, fs0: 'Die ersten Studien sind in Vorbereitung.', fs: (n) => `Veröffentlichte Studien: ${n}.` },
-  fr: { loc: 'fr-FR', left: (n) => `${n} j`, today: 'aujourd’hui', check: 'vérification', happened: 'arrivé', not: 'pas arrivé', rec: (n, r) => `${n} publiées · ${r} vérifiées`, fs0: 'Les premières études sont en préparation.', fs: (n) => `Études publiées : ${n}.` },
-  en: { loc: 'en-GB', left: (n) => `${n} d`, today: 'today', check: 'check', happened: 'happened', not: 'did not happen', rec: (n, r) => `${n} published · ${r} checked`, fs0: 'The first studies are in preparation.', fs: (n) => `Studies published: ${n}.` },
+  uk: { loc: 'uk-UA', left: (n) => `${n} дн.`, today: 'сьогодні', check: 'перевірка', happened: 'сталося', not: 'не сталося', rec: (n, r) => `${n} опубліковано · ${r} перевірено` },
+  de: { loc: 'de-DE', left: (n) => `${n} T.`, today: 'heute', check: 'Prüfung', happened: 'eingetreten', not: 'nicht eingetreten', rec: (n, r) => `${n} veröffentlicht · ${r} geprüft` },
+  fr: { loc: 'fr-FR', left: (n) => `${n} j`, today: 'aujourd’hui', check: 'vérification', happened: 'arrivé', not: 'pas arrivé', rec: (n, r) => `${n} publiées · ${r} vérifiées` },
+  en: { loc: 'en-GB', left: (n) => `${n} d`, today: 'today', check: 'check', happened: 'happened', not: 'did not happen', rec: (n, r) => `${n} published · ${r} checked` },
 };
 const w = W[siteLang] || W.en;
 const pct = (p) => `${(p * 100).toLocaleString(w.loc, { maximumFractionDigits: 0 })}%`;
@@ -48,12 +48,4 @@ async function ledger() {
   }).join('')}</ol>`;
 }
 
-async function foresight() {
-  const box = document.getElementById('fs-status');
-  if (!box) return;
-  let n = 0;
-  try { n = ((await (await fetch('/data/foresight.json', { cache: 'no-cache' })).json()).studies || []).length; } catch { /* none */ }
-  box.textContent = n ? w.fs(n) : w.fs0;
-}
-
-if (typeof document !== 'undefined') { ledger(); foresight(); }
+if (typeof document !== 'undefined') ledger();
