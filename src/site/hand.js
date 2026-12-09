@@ -78,14 +78,14 @@ export function roughen(svg, key = '') {
 }
 
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PEN = /\beg-(ink|ink2|fine|ht|mag)\b/; // the menus' engravings (scripts/menu-plates.mjs); their dashed lines fade in
+const PEN = /\beg-(ink|ink2|fine|ht|mag|path)\b/; // the menus' engravings (scripts/menu-plates.mjs); their dashed lines fade in
 const isStroke = (el) => el.tagName === 'path' && !el.closest('.pm') && (STROKED.test(el.getAttribute('class') || '') || PEN.test(el.getAttribute('class') || '') || /\bpl-d\b/.test(el.getAttribute('class') || ''));
-const rank = (el) => { const c = el.getAttribute('class') || ''; return /\bpl-(grid|fine-l)\b/.test(c) ? 0 : /\bpl-(r|tick|s|fine|line)\b|\beg-ink\b/.test(c) ? 1 : /\beg-ht\b/.test(c) ? 3 : 2; };
+const rank = (el) => { const c = el.getAttribute('class') || ''; return /\bpl-(grid|fine-l)\b/.test(c) ? 0 : /\bpl-(r|tick|s|fine|line)\b|\beg-ink\b/.test(c) ? 1 : /\beg-ht\b/.test(c) ? 4 : /\beg-path\b/.test(c) ? 3 : 2; };
 
 /** Hides what is to be drawn: every stroke draws nothing yet, the rest is transparent. */
 function prime(svg) {
   const strokes = [...svg.querySelectorAll('path')].filter(isStroke);
-  const rest = [...svg.querySelectorAll('text, .pm, .pl-dia, .pl-hit, .pl-pin, .pl-fill, .pl-bar, .pl-stamp, .pl-today, .eg-route, .eg-crease, .eg-pin, [fill^="url("]')].filter((el) => !el.closest('defs, pattern') && !strokes.includes(el));
+  const rest = [...svg.querySelectorAll('text, .pm, .pl-dia, .pl-hit, .pl-pin, .pl-fill, .pl-bar, .pl-stamp, .pl-today, .eg-route, .eg-crease, .eg-pin, .eg-dia, .eg-dot, [fill^="url("]')].filter((el) => !el.closest('defs, pattern') && !strokes.includes(el));
   for (const p of strokes) p.style.strokeDasharray = '0 99999';
   for (const el of rest) el.style.opacity = '0';
   return { strokes: strokes.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i).map((x) => x.p), rest };
@@ -96,26 +96,53 @@ const done = (el, props) => () => { props.forEach((k) => { el.style[k] = ''; });
 /** Draws a primed plate (now on screen): strokes one after another with the pen's overlap, then the marks and words. */
 function draw(svg, parts) {
   const scale = svg.getScreenCTM()?.a || 1;
+  // a plate marked data-pace="slow" is drawn as a story, not a flourish: longer strokes, longer pauses
+  const slow = svg.dataset.pace === 'slow'; const SP = slow ? 2.6 : 1; const CAP = slow ? 7000 : 2200;
   let at = 0; let prevShort = false; const plan = [];
   for (const p of parts.strokes) {
     const L = Math.max(1, p.getTotalLength() * scale) + 2;
     const short = L < 14;
-    const dur = short ? 90 : Math.min(700, 160 + L * 1.6);
-    if (plan.length) at += short && prevShort ? 14 : Math.min(220, plan[plan.length - 1].dur * 0.5);
+    const dur = (short ? 90 : Math.min(700, 160 + L * 1.6)) * SP;
+    if (plan.length) at += short && prevShort ? 14 * SP : Math.min(220 * SP, plan[plan.length - 1].dur * (slow ? 0.7 : 0.5));
     plan.push({ p, at, dur, L }); prevShort = short;
   }
   const total = plan.length ? plan[plan.length - 1].at + plan[plan.length - 1].dur : 0;
-  const k = total > 2200 ? 2200 / total : 1; // a plate takes at most a couple of seconds
+  const k = total > CAP ? CAP / total : 1; // a plate takes at most a couple of seconds (a slow one, seven)
   for (const { p, at: t0, dur, L } of plan) {
     p.style.strokeDasharray = `${L} ${L}`; p.style.strokeDashoffset = String(L);
     p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dur * Math.max(k, 0.5), delay: t0 * k, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' })
       .finished.then(done(p, ['strokeDasharray', 'strokeDashoffset'])).catch(() => {});
   }
-  const start = total * k * 0.55;
+  const start = total * k * (slow ? 0.78 : 0.55);
   parts.rest.forEach((el, i) => {
-    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: start + i * 22, easing: 'ease-out', fill: 'forwards' })
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420 * SP, delay: start + i * 22 * SP, easing: 'ease-out', fill: 'forwards' })
       .finished.then(done(el, ['opacity'])).catch(() => {});
   });
+}
+
+/** A slow plate, told in order: the frame (now, the axis, the cone, the gates), the shading coming up under it,
+ * then each curve drawn out one after another at a walking pace, and last the marks and the words. */
+function drawSlow(svg, parts) {
+  const scale = svg.getScreenCTM()?.a || 1;
+  const len = (p) => Math.max(1, p.getTotalLength() * scale) + 2;
+  const run = (p, delay, dur) => { const L = len(p); p.style.strokeDasharray = `${L} ${L}`; p.style.strokeDashoffset = String(L);
+    p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dur, delay, easing: 'cubic-bezier(.42,0,.3,1)', fill: 'forwards' })
+      .finished.then(done(p, ['strokeDasharray', 'strokeDashoffset'])).catch(() => {}); };
+  const fade = (el, delay, dur) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur, delay, easing: 'ease-out', fill: 'forwards' })
+    .finished.then(done(el, ['opacity'])).catch(() => {});
+  const cls = (p) => p.getAttribute('class') || '';
+  const frame = parts.strokes.filter((p) => !/\beg-(ht|path|end)\b/.test(cls(p)));
+  const paths = parts.strokes.filter((p) => /\beg-path\b/.test(cls(p)));
+  const ends = parts.strokes.filter((p) => /\beg-end\b/.test(cls(p)));
+  const shade = parts.strokes.filter((p) => /\beg-ht\b/.test(cls(p)));
+  let t = 0;
+  frame.forEach((p) => { const L = len(p); const d = L < 14 ? 220 : Math.min(1400, 300 + L * 2.2); run(p, t, d); t += L < 14 ? 60 : d * 0.45; });
+  const t1 = t + 300;
+  shade.forEach((p) => { p.style.strokeDasharray = ''; p.style.opacity = '0'; fade(p, t1 - 200, 2200); });
+  paths.forEach((p, i) => run(p, t1 + i * 700, 2200));
+  const t2 = t1 + (paths.length - 1) * 700 + 2200;
+  ends.forEach((p, i) => run(p, t1 + i * 700 + 2000, 500));
+  parts.rest.forEach((el, i) => fade(el, t2 - 600 + i * 90, 700));
 }
 
 /** Every plate on the page: by hand; drawn once when first seen (or when its menu first opens). */
@@ -126,7 +153,7 @@ export function startHand(root = document) {
   const parts = new Map(plates.map((svg) => [svg, prime(svg)]));
   const once = (svg) => {
     if (svg.dataset.drawn) return; svg.dataset.drawn = '1';
-    requestAnimationFrame(() => draw(svg, parts.get(svg)));
+    requestAnimationFrame(() => (svg.dataset.pace === 'slow' ? drawSlow : draw)(svg, parts.get(svg)));
   };
   const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); once(e.target); } }), { threshold: 0.35 });
   for (const svg of plates) {

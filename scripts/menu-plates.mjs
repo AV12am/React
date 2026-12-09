@@ -109,4 +109,42 @@ function company() {
   return wrap(g);
 }
 
-console.log(JSON.stringify({ services: services(), products: products(), company: company() }));
+
+// Foresight's plate on the home page — the fan of futures: from NOW the cone of what is possible opens to the
+// horizon; four scenarios run out to their ends A–D, a signpost where each crosses the 1-, 3- and 10-year gates.
+// Drawn slowly (data-pace="slow"): the cone and the gates, then each future in turn, then the signposts.
+function fan() {
+  const { S, D, O, hatch } = plate('fan');
+  const X0 = 30; const Y0 = 78; const XE = 212; const AX = 150;
+  const top = (x) => Y0 - (x - X0) * 0.36; const bot = (x) => Y0 + (x - X0) * 0.36;
+  let g = '';
+  // the cone, lightly shaded, its two edges as long pen strokes
+  g += hatch(`<path d="M${X0} ${Y0} L${XE} ${top(XE)} L${XE} ${bot(XE)}Z"/>`, [X0, top(XE), XE, bot(XE)], 3.4, -0.62);
+  g += S(X0, Y0, XE, top(XE), 'eg-fine') + S(X0, Y0, XE, bot(XE), 'eg-fine');
+  // the horizon: the axis, the gates, their names
+  g += S(X0 - 6, AX, XE + 4, AX, 'eg-ink');
+  [[90, '1 YR'], [150, '3 YR'], [206, '10 YR']].forEach(([x, t]) => {
+    g += S(x, top(x) - 4, x, bot(x) + 4, 'eg-fine') + S(x, AX - 3, x, AX + 3, 'eg-ink');
+    g += `<text x="${x}" y="${AX + 13}" class="eg-axl" text-anchor="middle">${t}</text>`;
+  });
+  // the four futures, each a single unhurried curve from now to its end
+  const ends = [[24, 'A'], [56, 'B'], [98, 'C'], [128, 'D']];
+  const yAt = (ye, x) => { // the curve's height at x (the same cubic as drawn)
+    let lo = 0; let hi = 1; const bx = (t) => (1 - t) ** 3 * X0 + 3 * (1 - t) ** 2 * t * 76 + 3 * (1 - t) * t * t * 146 + t ** 3 * 206;
+    for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (bx(m) < x) lo = m; else hi = m; }
+    const t = lo; return (1 - t) ** 3 * Y0 + 3 * (1 - t) ** 2 * t * Y0 + 3 * (1 - t) * t * t * ye + t ** 3 * ye;
+  };
+  ends.forEach(([ye, l]) => {
+    g += D(`M${X0} ${Y0} C76 ${Y0} 146 ${ye} 206 ${ye}`, 'eg-path');
+    g += O(206, ye, 3.2, 'eg-ink eg-end');
+    g += `<text x="${XE + 2}" y="${ye + 3}" class="eg-axl eg-let">${l}</text>`;
+  });
+  // the signposts, where each future crosses a gate
+  ends.forEach(([ye]) => [90, 150].forEach((x) => { const y = yAt(ye, x); g += `<path class="eg-dia" d="M${x} ${(y - 2.6).toFixed(1)}l2.6 2.6l-2.6 2.6l-2.6 -2.6Z"/>`; }));
+  // now
+  g += O(X0, Y0, 4.6, 'eg-ink') + `<circle class="eg-dot" cx="${X0}" cy="${Y0}" r="1.7"/>`;
+  g += `<text x="${X0}" y="${Y0 + 15}" class="eg-axl" text-anchor="middle">NOW</text>`;
+  return `<svg data-no-i18n data-pace="slow" class="plate plate--eg plate--card" viewBox="0 0 230 166" aria-hidden="true">${g}</svg>`;
+}
+
+console.log(JSON.stringify({ services: services(), products: products(), company: company(), fan: fan() }));

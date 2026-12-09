@@ -435,3 +435,7 @@ a.col:hover .go{color:var(--ink)}
 .pcard--eg{border:0;background:none;padding:0;min-height:0;justify-content:flex-start;align-items:flex-end}
 .pin .pcard--eg{grid-row:1/-1;align-self:start}
 .pcard--eg .plate{width:auto;height:118px;max-width:100%}
+.plate .eg-path{fill:none;stroke:#c2c2c2;stroke-width:1.05;stroke-linecap:round}
+.plate .eg-axl{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:5.2px;letter-spacing:0.16em;fill:#6b6b6b}
+.plate .eg-let{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:8px;letter-spacing:0;fill:#a3a3a3}
+.plate .eg-dia,.plate .eg-dot{fill:#ededed}
