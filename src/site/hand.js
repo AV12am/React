@@ -78,13 +78,14 @@ export function roughen(svg, key = '') {
 }
 
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isStroke = (el) => el.tagName === 'path' && !el.closest('.pm') && (STROKED.test(el.getAttribute('class') || '') || /\bpl-d\b/.test(el.getAttribute('class') || ''));
-const rank = (el) => { const c = el.getAttribute('class') || ''; return /\bpl-(grid|fine-l)\b/.test(c) ? 0 : /\bpl-(r|tick|s|fine|line)\b/.test(c) ? 1 : 2; };
+const PEN = /\beg-(ink|ink2|fine|ht|mag)\b/; // the menus' engravings (scripts/menu-plates.mjs); their dashed lines fade in
+const isStroke = (el) => el.tagName === 'path' && !el.closest('.pm') && (STROKED.test(el.getAttribute('class') || '') || PEN.test(el.getAttribute('class') || '') || /\bpl-d\b/.test(el.getAttribute('class') || ''));
+const rank = (el) => { const c = el.getAttribute('class') || ''; return /\bpl-(grid|fine-l)\b/.test(c) ? 0 : /\bpl-(r|tick|s|fine|line)\b|\beg-ink\b/.test(c) ? 1 : /\beg-ht\b/.test(c) ? 3 : 2; };
 
 /** Hides what is to be drawn: every stroke draws nothing yet, the rest is transparent. */
 function prime(svg) {
   const strokes = [...svg.querySelectorAll('path')].filter(isStroke);
-  const rest = [...svg.querySelectorAll('text, .pm, .pl-dia, .pl-hit, .pl-pin, .pl-fill, .pl-bar, .pl-stamp, .pl-today, [fill^="url("]')].filter((el) => !el.closest('defs, pattern') && !strokes.includes(el));
+  const rest = [...svg.querySelectorAll('text, .pm, .pl-dia, .pl-hit, .pl-pin, .pl-fill, .pl-bar, .pl-stamp, .pl-today, .eg-route, .eg-crease, .eg-pin, [fill^="url("]')].filter((el) => !el.closest('defs, pattern') && !strokes.includes(el));
   for (const p of strokes) p.style.strokeDasharray = '0 99999';
   for (const el of rest) el.style.opacity = '0';
   return { strokes: strokes.map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i).map((x) => x.p), rest };

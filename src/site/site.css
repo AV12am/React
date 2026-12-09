@@ -415,3 +415,19 @@ a.col:hover .go{color:var(--ink)}
 .pnote .pall{display:block;margin-bottom:10px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:500}
 .pnote .pall:hover{text-decoration:underline}
 .mx .pp .prods{padding-top:40px}
+/* the menus’ engravings — pen and ink (scripts/menu-plates.mjs) */
+.plate--eg{overflow:hidden}
+.plate .eg-ink{fill:none;stroke:#c2c2c2;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round}
+.plate .eg-ink2{fill:none;stroke:#c2c2c2;stroke-width:1.7;stroke-linecap:round}
+.plate .eg-fine{fill:none;stroke:#5a5a5a;stroke-width:0.9;stroke-linecap:round}
+.plate .eg-ht{fill:none;stroke:#3a3a3a;stroke-width:0.7;stroke-linecap:round}
+.plate .eg-mag{fill:none;stroke:#7a7a7a;stroke-width:2.2;stroke-linecap:round}
+.plate .eg-glass{fill:#101010}
+.plate .eg-sheet{fill:#111}
+.plate .eg-crease{fill:none;stroke:#2e2e2e;stroke-width:0.9;stroke-dasharray:1.5 2.5}
+.plate .eg-route{fill:none;stroke:#bdbdbd;stroke-width:1;stroke-dasharray:2.5 2.5}
+.plate .eg-pin{fill:#111;stroke:#ededed;stroke-width:1}
+.plate .eg-wax{fill:#151515}
+.plate .eg-mast{font-family:"Cinzel",Georgia,serif;font-size:9px;letter-spacing:0.2em;fill:#c2c2c2}
+.plate .eg-lab{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:3.6px;letter-spacing:0.16em;fill:#6b6b6b}
+.plate--eg .pm{fill:#dedede}

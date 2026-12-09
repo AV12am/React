@@ -1,0 +1,112 @@
+// The three engravings of the header's menus (src/site/partials/header.html), drawn as pen-and-ink plates:
+// Services — a lens over a page, one found word underlined; Products — the CONTEXT broadsheet with a folded map
+// across it; Company — a letter closed with a wax seal bearing the mark. Few lines, each one placed: the strokes
+// carry the faint unevenness of a pen (src/site/hand.js) and are seeded, so the plates are the same on every build.
+// Run: node scripts/menu-plates.mjs   → prints {services, products, company} as SVG strings (JSON)
+import { rng, strokeD, circleD } from '../src/site/hand.js';
+
+const PETAL = 'M0 -96L13.44 -57.6L2.4 -23.04L0 -26.88L-2.4 -23.04L-13.44 -57.6Z';
+
+function plate(key) {
+  let seed = 1; let clip = 0;
+  const next = () => rng((seed++ * 7919) ^ key.length * 104729);
+  const S = (x1, y1, x2, y2, cls = 'eg-ink') => `<path class="${cls}" d="${strokeD(x1, y1, x2, y2, next())}"/>`;
+  const P = (pts, cls = 'eg-ink', close = true) => pts.slice(0, close ? pts.length : -1).map((a, i) => { const b = pts[(i + 1) % pts.length]; return S(a[0], a[1], b[0], b[1], cls); }).join('');
+  const O = (cx, cy, r, cls = 'eg-ink') => `<path class="${cls}" d="${circleD(cx, cy, r, next())}"/>`;
+  const D = (d, cls = 'eg-ink') => `<path class="${cls}" d="${d}"/>`;
+  // shading: parallel strokes inside a shape, as an engraver lays them
+  const hatch = (shape, box, gap, ang, cls = 'eg-ht') => {
+    const id = `${key}-c${clip++}`; const [x0, y0, x1, y1] = box; const r = next();
+    const L = Math.hypot(x1 - x0, y1 - y0); const cx = (x0 + x1) / 2; const cy = (y0 + y1) / 2; const ca = Math.cos(ang); const sa = Math.sin(ang);
+    let out = '';
+    for (let d = -L / 2; d < L / 2; d += gap * (0.85 + r() * 0.3)) { const px = cx - sa * d; const py = cy + ca * d; out += S(px - ca * L / 2, py - sa * L / 2, px + ca * L / 2, py + sa * L / 2, cls); }
+    return `<clipPath id="${id}">${shape}</clipPath><g clip-path="url(#${id})">${out}</g>`;
+  };
+  const mark = (x, y, s) => `<g class="pm" transform="translate(${x} ${y}) scale(${s})">${Array.from({ length: 8 }, (_, i) => `<path d="${PETAL}" transform="rotate(${i * 45})"/>`).join('')}<path d="M0 -8.64L8.64 0L0 8.64L-8.64 0Z"/></g>`;
+  return { S, P, O, D, hatch, mark };
+}
+
+const wrap = (inner) => `<svg data-no-i18n class="plate plate--eg" viewBox="0 0 220 132" aria-hidden="true">${inner}</svg>`;
+
+function services() {
+  const { S, P, O, D, hatch } = plate('svc');
+  let g = '<g transform="rotate(-5 92 70)">';
+  // the page, its top right corner folded over
+  g += P([[34, 14], [138, 14], [150, 26], [150, 126], [34, 126]]);
+  g += hatch('<path d="M138 14 L150 26 L138 26Z"/>', [136, 12, 152, 28], 1.6, 0.785) + P([[138, 14], [138, 26], [150, 26]], 'eg-ink', false);
+  // a title and the text, paragraphs of uneven lines
+  g += S(46, 28, 96, 28, 'eg-ink2');
+  [[38, 112], [45, 120], [52, 104], [59, 82], [70, 116], [77, 108], [84, 120], [91, 74], [102, 112], [109, 118], [116, 96]].forEach(([y, x2]) => { g += S(46, y, x2, y, 'eg-fine'); });
+  g += '</g>';
+  // the lens: the page shows through it larger — three lines and the one word that was looked for, underlined
+  g += '<circle cx="122" cy="68" r="27" class="eg-glass"/>';
+  g += S(102, 58, 142, 57, 'eg-mag') + S(100, 70, 128, 69, 'eg-mag') + S(100, 82, 136, 81, 'eg-mag');
+  g += S(130, 70, 146, 69, 'eg-ink2') + D('M129 75 Q138 77 147 74', 'eg-ink');
+  g += O(122, 68, 27) + O(122, 68, 30.5);
+  g += D('M104 56 Q108 48 116 45', 'eg-fine'); // the light on the glass
+  // the ferrule and the handle, shaded on its lower side
+  g += P([[142, 89], [147, 84], [153, 90], [148, 95]]);
+  g += '<path d="M150 92 L182 124 L176 130 L144 98Z" class="eg-sheet"/><path d="M142 89 L147 84 L153 90 L148 95Z" class="eg-sheet"/>';
+  g += hatch('<path d="M150 92 L182 124 L176 130 L144 98Z"/>', [140, 88, 186, 132], 2.2, 0.785 + 1.571) + P([[150, 92], [182, 124], [176, 130], [144, 98]]);
+  g += S(178, 122, 174, 126, 'eg-fine');
+  // the lens's shadow on the page
+  g += hatch('<path d="M98 94 Q122 104 148 92 Q124 110 98 94Z"/>', [96, 88, 150, 108], 1.5, 0.2);
+  return wrap(g);
+}
+
+function products() {
+  const { S, P, D, hatch } = plate('prd');
+  let g = '<g transform="rotate(-3 78 72)">';
+  // the broadsheet: masthead, a double rule, the date line, a lead picture, a headline, three columns
+  g += P([[22, 12], [128, 12], [128, 128], [22, 128]]);
+  g += '<text x="75" y="27" class="eg-mast" text-anchor="middle">CONTEXT</text>';
+  g += S(30, 32, 120, 32, 'eg-ink') + S(30, 34.5, 120, 34.5, 'eg-fine');
+  g += '<text x="30" y="40.5" class="eg-lab">DAILY ISSUE</text><text x="120" y="40.5" class="eg-lab" text-anchor="end">NO. 241</text>';
+  g += hatch('<path d="M30 46 L82 46 L82 76 L30 76Z"/>', [28, 44, 84, 78], 2.2, 0.62) + P([[30, 46], [82, 46], [82, 76], [30, 76]], 'eg-fine');
+  g += S(88, 48, 120, 48, 'eg-ink2') + S(88, 53, 112, 53, 'eg-ink2');
+  [60, 65, 70, 75].forEach((y) => { g += S(88, y, 120 - (y % 3) * 3, y, 'eg-fine'); });
+  [[30, 52], [60, 88], [92, 120]].forEach(([a, b]) => { for (let y = 84; y <= 120; y += 5) g += S(a, y, b - ((y * 7 + a) % 9), y, 'eg-fine'); });
+  g += S(56, 82, 56, 122, 'eg-fine') + S(90, 82, 90, 122, 'eg-fine');
+  g += '</g>';
+  // the map laid across it, folded in four: creases, three contours, a route between two pins
+  g += '<g transform="rotate(7 160 78)">';
+  g += hatch('<path d="M114 36 L120 36 L120 126 L114 126Z"/>', [112, 34, 122, 128], 1.5, 1.2); // its shadow on the paper
+  g += '<path d="M120 30 L204 30 L204 122 L120 122Z" class="eg-sheet"/>' + P([[120, 30], [204, 30], [204, 122], [120, 122]]);
+  g += S(162, 31, 162, 121, 'eg-crease') + S(121, 76, 203, 76, 'eg-crease');
+  g += D('M134 96 C130 80 146 66 160 70 C176 74 182 92 170 102 C158 112 138 110 134 96Z', 'eg-fine');
+  g += D('M142 94 C140 84 150 78 159 80 C169 83 172 93 165 99 C157 105 144 103 142 94Z', 'eg-fine');
+  g += D('M150 91 C150 87 155 85 158 87 C162 89 161 94 157 95 C153 96 150 94 150 91Z', 'eg-fine');
+  g += D('M176 44 C186 40 196 48 192 56 C188 63 176 60 174 53 C173 48 174 45 176 44Z', 'eg-fine');
+  g += D('M156 90 C164 76 172 64 184 52', 'eg-route');
+  g += '<path d="M153 87h6v6h-6z" class="eg-pin"/><path d="M181 49h6v6h-6z" class="eg-pin"/>';
+  g += '</g>';
+  return wrap(g);
+}
+
+function company() {
+  const { S, P, D, hatch, mark } = plate('co');
+  let g = '';
+  // the back of an envelope: the flap and the side folds meeting under the seal
+  g += hatch('<path d="M30 120 L196 120 L198 124 L32 124Z"/>', [28, 118, 200, 126], 1.4, 0.1); // its shadow
+  g += P([[26, 22], [194, 22], [194, 118], [26, 118]]);
+  g += S(26, 22, 110, 76, 'eg-ink2') + S(194, 22, 110, 76, 'eg-ink2');
+  g += S(26, 118, 98, 80, 'eg-fine') + S(194, 118, 122, 80, 'eg-fine');
+  // the wax: an uneven pool with two runs, shaded on the side away from the light, the mark pressed in
+  const r = rng(8121); let blob = '';
+  for (let i = 0; i <= 28; i++) {
+    const a = (i / 28) * Math.PI * 2; let rr = 23 + (r() - 0.5) * 2.6;
+    if (i === 6) rr += 6; if (i === 9) rr += 4; // the runs, down and to the right
+    blob += `${i ? 'L' : 'M'}${(110 + Math.cos(a) * rr).toFixed(1)} ${(78 + Math.sin(a) * rr).toFixed(1)}`;
+  }
+  blob += 'Z';
+  g += `<path d="${blob}" class="eg-wax"/>`;
+  g += hatch(`<path d="${blob}"/>`, [84, 52, 140, 110], 1.5, -0.7);
+  g += '<circle cx="110" cy="78" r="15.5" class="eg-wax"/>';
+  g += D(blob, 'eg-ink') + D('M110 62.5 A15.5 15.5 0 1 1 109.9 62.5', 'eg-ink2');
+  g += hatch('<path d="M110 62.5 A15.5 15.5 0 0 0 110 93.5 A12 12 0 0 1 110 62.5Z"/>', [94, 60, 112, 96], 1.2, 0.6);
+  g += mark(110, 78, 0.118);
+  g += D('M121 98 Q124 104 121 109', 'eg-fine');
+  return wrap(g);
+}
+
+console.log(JSON.stringify({ services: services(), products: products(), company: company() }));
