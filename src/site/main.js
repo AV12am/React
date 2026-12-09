@@ -1,6 +1,7 @@
 // The public site: the mark in 3D (wire petals, a core, rings, dust), the mobile menu. No framework.
 import './site.css';
 import './chrome.js';
+import './home.js';
 
 // The workspace moved to its own subdomain. Only an old link into the platform — its routes live in the hash
 // («#/…») — goes on to the workspace. A page saved to the phone's home screen opens as that page (it used to be

@@ -195,6 +195,10 @@
       "destination": "/foresight.html"
     },
     {
+      "source": "/products",
+      "destination": "/products.html"
+    },
+    {
       "source": "/contact",
       "destination": "/contact.html"
     },

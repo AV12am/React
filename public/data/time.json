@@ -1414,7 +1414,7 @@
         }
       ],
       "p": 0.6329,
-      "status": "open",
+      "status": "not",
       "pdf": "/time/Reaction-Brief-05-Ukraine-budget-2027.pdf",
       "conclusion": "Рада, імовірно, ухвалить бюджет на 2027 рік вчасно — 63,29%, але запас невеликий. Перше читання відбулося 28 жовтня, на вісім днів пізніше за строк, і зібрало 239 голосів за потрібних 226. Друге читання й голосування в цілому заплановані на 23–26 листопада, тож до законодавчої межі 1 грудня лишається менш як тиждень резерву. Торік за схожого графіка бюджет ухвалили 3 грудня. Ризики цього року вищі: рекордні 5236 поправок, частина доходів закладена під податкові зміни, яких ще немає в законі, а 32,6 млрд дол. зовнішнього фінансування не мають підтвердженого джерела. Якщо уряд поверне доопрацьований проєкт після 20 листопада, шанс падає до 43,40%.",
       "scenTitle": "Сценарії · рівень 1 · шанс вчасно в кожному",
@@ -1629,6 +1629,10 @@
           {
             "date": "2026-11-28",
             "text": "The second reading planned for 23–26 November did not take place. The government approved the revised draft and sent it to parliament only on 27 November — after the 20 November threshold, so branch G2 came true. The final vote is provisionally set for 9 December, after the 1 December deadline. Unless that date changes, the event will not happen. The published probability (63.29%) stays as it is: the forecast will be scored against it on 1 December."
+          },
+          {
+            "date": "2026-12-09",
+            "text": "Checked on 1 December: the event did not happen — parliament had not adopted the budget in full by that date. The Budget Committee recommended the draft for the second reading only on 8 December; the floor vote is set for 9–10 December. The forecast is scored against its published probability of 63.29% (Brier 0.401)."
           }
         ]
       },
@@ -1636,6 +1640,10 @@
         {
           "date": "2026-11-28",
           "text": "Друге читання 23–26 листопада не відбулося. Уряд схвалив доопрацьований проєкт і подав його до Ради лише 27 листопада — пізніше за поріг 20 листопада, тобто справдилася гілка G2. Голосування в цілому попередньо заплановане на 9 грудня, вже після строку 1 грудня. Якщо дату не змінять, подія не станеться. Опубліковану ймовірність (63,29%) не змінюємо: прогноз буде оцінено за нею 1 грудня."
+        },
+        {
+          "date": "2026-12-09",
+          "text": "Перевірено 1 грудня: подія не сталася — до цієї дати Рада бюджет у цілому не ухвалила. Бюджетний комітет рекомендував проєкт до другого читання лише 8 грудня; голосування в залі заплановане на 9–10 грудня. Прогноз оцінено за опублікованою ймовірністю 63,29% (Brier 0,401)."
         }
       ]
     },
