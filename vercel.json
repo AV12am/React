@@ -199,6 +199,10 @@
       "destination": "/products.html"
     },
     {
+      "source": "/screenplay",
+      "destination": "/screenplay.html"
+    },
+    {
       "source": "/contact",
       "destination": "/contact.html"
     },
@@ -258,6 +262,11 @@
       ],
       "destination": "https://workspace.reactioncore.uk/",
       "permanent": false
+    },
+    {
+      "source": "/scenarios",
+      "destination": "/screenplay",
+      "permanent": true
     },
     {
       "source": "/time",

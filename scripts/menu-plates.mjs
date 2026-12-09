@@ -147,4 +147,29 @@ function fan() {
   return `<svg data-no-i18n data-pace="slow" class="plate plate--eg plate--card" viewBox="0 0 230 166" aria-hidden="true">${g}</svg>`;
 }
 
-console.log(JSON.stringify({ services: services(), products: products(), company: company(), fan: fan() }));
+// SCREENPLAY's plate on /products — the scenario space seen at an angle: today at the centre, rings of time around
+// it, the sectors of the world as rays, states as points (the likelier, the larger), one path picked out.
+function space() {
+  const { S, D, O, hatch } = plate('space');
+  const cx = 120; const cy = 86; const k = 0.42; // the ellipses' flattening: the space seen from above at an angle
+  let g = '';
+  const ell = (r, cls) => { let d = ''; const n = 40; const r0 = rng(r * 13);
+    for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2 + 0.2; const rr = r * (1 + (r0() - 0.5) * 0.012); d += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * rr).toFixed(1)} ${(cy + Math.sin(a) * rr * k).toFixed(1)}`; }
+    return D(d, cls); };
+  g += hatch(`<ellipse cx="${cx}" cy="${cy}" rx="104" ry="${104 * k}"/>`, [16, cy - 46, 224, cy + 46], 3.6, -0.3);
+  [104, 76, 50, 26].forEach((r, i) => { g += ell(r, i ? 'eg-fine' : 'eg-ink'); });
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2 + 0.2; g += S(cx + Math.cos(a) * 8, cy + Math.sin(a) * 8 * k, cx + Math.cos(a) * 110, cy + Math.sin(a) * 110 * k, 'eg-fine'); }
+  // the states: on the rings, along the sectors; a few stand above the plane on stems (the rarer, the higher)
+  const pts = [[0.5, 26, 0, 2.6], [1.3, 50, 0, 2.2], [2.4, 50, 10, 1.6], [3.3, 76, 0, 2.4], [4.1, 76, 16, 1.4], [5.2, 50, 0, 1.8], [5.9, 104, 0, 2], [0.9, 104, 22, 1.3], [2.0, 104, 0, 1.7], [4.6, 104, 0, 2.2], [3.7, 26, 0, 1.6]];
+  const at = ([a, r, h]) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r * k - h];
+  pts.forEach((p) => { const [x, y] = at(p); if (p[2]) g += S(x, y + p[2], x, y + 2, 'eg-fine'); g += `<circle class="eg-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p[3]}"/>`; });
+  // the path picked out: today → a state → its consequence → the next
+  const path = [[cx, cy], at(pts[0]), at(pts[1]), at(pts[7])];
+  g += D(`M${path.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join(' L')}`, 'eg-route');
+  g += O(at(pts[7])[0], at(pts[7])[1], 4.4, 'eg-ink eg-end');
+  g += O(cx, cy, 5.5, 'eg-ink') + `<circle class="eg-dot" cx="${cx}" cy="${cy}" r="2"/>`;
+  g += `<text x="${cx}" y="${cy + 15}" class="eg-axl" text-anchor="middle">NOW</text>`;
+  return `<svg data-no-i18n class="plate plate--eg plate--card" viewBox="0 0 240 170" aria-hidden="true">${g}</svg>`;
+}
+
+console.log(JSON.stringify({ services: services(), products: products(), company: company(), fan: fan(), space: space() }));

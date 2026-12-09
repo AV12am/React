@@ -2,6 +2,14 @@
 // and CONTEXT are first put into (./en.js). Names (REACTIONcore, CONTEXT, SITUATION, GDELT…) stay as they are.
 /* eslint-disable */
 export const FROM_EN = {
+  "The space of scenarios: conflicts and markets as a map of possible states over the coming year. Pick a state — the space rebuilds from it and opens its consequences.": "Der Szenarienraum: Konflikte und Märkte als Karte möglicher Zustände für das kommende Jahr. Wählen Sie einen Zustand — der Raum baut sich von ihm aus neu auf und öffnet seine Folgen.",
+  "Open SCREENPLAY": "SCREENPLAY öffnen",
+  "Three products for working with open sources.": "Drei Produkte für die Arbeit mit offenen Quellen.",
+  "CONTEXT keeps you up to date every day; SITUATION is where you build your own picture of a country, a company or a sector; SCREENPLAY lays out the scenarios of the year ahead. All three open after sign-in; in full they are available to corporate clients.": "CONTEXT hält Sie täglich auf dem Laufenden; in SITUATION bauen Sie Ihr eigenes Bild eines Landes, eines Unternehmens oder einer Branche; SCREENPLAY legt die Szenarien des kommenden Jahres aus. Alle drei öffnen sich nach der Anmeldung; vollständig stehen sie Firmenkunden zur Verfügung.",
+  "The space of scenarios for the year ahead": "Der Szenarienraum für das kommende Jahr",
+  "The daily digest, a workspace for dashboards and the space of scenarios. In full — for corporate clients.": "Der tägliche Überblick, ein Arbeitsbereich für Dashboards und der Szenarienraum. Vollständig — für Firmenkunden.",
+  "Sign in with your Google or LinkedIn account to open SCREENPLAY.": "Melden Sie sich mit Google oder LinkedIn an, um SCREENPLAY zu öffnen.",
+  "SCREENPLAY · Reaction Core": "SCREENPLAY · Reaction Core",
   "Two kinds of looking ahead, both published here in full. A forecast answers one question with a number and a date. Foresight maps the futures that are possible and the signs that show which one is coming.": "Zwei Arten, nach vorn zu blicken — beide hier vollständig veröffentlicht. Eine Prognose beantwortet eine Frage mit einer Zahl und einem Datum. Foresight zeigt die möglichen Zukünfte und die Zeichen, an denen man erkennt, welche kommt.",
   "Each forecast takes one question that will have an answer — a vote, a rate decision, a market move — and gives it a probability, the scenarios behind it and a date to check it against. When the date comes, the forecast is marked as held or missed and scored. Nothing is edited after publication: the record stays public.": "Jede Prognose nimmt eine Frage, die eine Antwort haben wird — eine Abstimmung, einen Zinsentscheid, eine Marktbewegung — und gibt ihr eine Wahrscheinlichkeit, die Szenarien dahinter und ein Prüfdatum. Kommt das Datum, wird sie als eingetroffen oder verfehlt markiert und bewertet. Nach der Veröffentlichung wird nichts geändert: Die Bilanz bleibt öffentlich.",
   "A number, not «likely»": "Eine Zahl, nicht «wahrscheinlich»",

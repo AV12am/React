@@ -1,6 +1,14 @@
 // Français for the public site: its English texts and the English that SITUATION and CONTEXT are first put into (./en.js).
 /* eslint-disable */
 export const FROM_EN = {
+  "The space of scenarios: conflicts and markets as a map of possible states over the coming year. Pick a state — the space rebuilds from it and opens its consequences.": "L’espace des scénarios : conflits et marchés comme une carte des états possibles pour l’année à venir. Choisissez un état — l’espace se reconstruit à partir de lui et ouvre ses conséquences.",
+  "Open SCREENPLAY": "Ouvrir SCREENPLAY",
+  "Three products for working with open sources.": "Trois produits pour travailler avec les sources ouvertes.",
+  "CONTEXT keeps you up to date every day; SITUATION is where you build your own picture of a country, a company or a sector; SCREENPLAY lays out the scenarios of the year ahead. All three open after sign-in; in full they are available to corporate clients.": "CONTEXT vous tient informé chaque jour ; SITUATION est l’endroit où vous construisez votre propre image d’un pays, d’une entreprise ou d’un secteur ; SCREENPLAY déploie les scénarios de l’année à venir. Tous trois s’ouvrent après connexion ; en intégralité, ils sont réservés aux clients entreprises.",
+  "The space of scenarios for the year ahead": "L’espace des scénarios pour l’année à venir",
+  "The daily digest, a workspace for dashboards and the space of scenarios. In full — for corporate clients.": "Le digest quotidien, un espace de tableaux de bord et l’espace des scénarios. En intégralité — pour les clients entreprises.",
+  "Sign in with your Google or LinkedIn account to open SCREENPLAY.": "Connectez-vous avec Google ou LinkedIn pour ouvrir SCREENPLAY.",
+  "SCREENPLAY · Reaction Core": "SCREENPLAY · Reaction Core",
   "Two kinds of looking ahead, both published here in full. A forecast answers one question with a number and a date. Foresight maps the futures that are possible and the signs that show which one is coming.": "Deux façons de regarder devant — toutes deux publiées ici en intégralité. Une prévision répond à une question par un chiffre et une date. La prospective cartographie les futurs possibles et les signes qui montrent lequel advient.",
   "Each forecast takes one question that will have an answer — a vote, a rate decision, a market move — and gives it a probability, the scenarios behind it and a date to check it against. When the date comes, the forecast is marked as held or missed and scored. Nothing is edited after publication: the record stays public.": "Chaque prévision prend une question qui aura une réponse — un vote, une décision de taux, un mouvement de marché — et lui donne une probabilité, les scénarios qui la fondent et une date de vérification. À l’échéance, elle est marquée tenue ou manquée, et notée. Rien n’est modifié après publication : le bilan reste public.",
   "A number, not «likely»": "Un chiffre, pas « probable »",

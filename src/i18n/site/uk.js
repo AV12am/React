@@ -1,6 +1,14 @@
 // Українська for the public site's English texts (the pages, header, footer). SITUATION and CONTEXT are Ukrainian already.
 /* eslint-disable */
 export const FROM_EN = {
+  "The space of scenarios: conflicts and markets as a map of possible states over the coming year. Pick a state — the space rebuilds from it and opens its consequences.": "Простір сценаріїв: конфлікти й ринки як мапа можливих станів на рік уперед. Оберіть стан — простір перебудується від нього й відкриє його наслідки.",
+  "Open SCREENPLAY": "Відкрити SCREENPLAY",
+  "Three products for working with open sources.": "Три продукти для роботи з відкритими джерелами.",
+  "CONTEXT keeps you up to date every day; SITUATION is where you build your own picture of a country, a company or a sector; SCREENPLAY lays out the scenarios of the year ahead. All three open after sign-in; in full they are available to corporate clients.": "CONTEXT щодня тримає вас у курсі; у SITUATION ви будуєте власну картину країни, компанії чи галузі; SCREENPLAY розкладає сценарії року, що настає. Усі три відкриваються після входу; у повному обсязі — для корпоративних клієнтів.",
+  "The space of scenarios for the year ahead": "Простір сценаріїв на рік уперед",
+  "The daily digest, a workspace for dashboards and the space of scenarios. In full — for corporate clients.": "Щоденний огляд, простір для дашбордів і простір сценаріїв. У повному обсязі — для корпоративних клієнтів.",
+  "Sign in with your Google or LinkedIn account to open SCREENPLAY.": "Увійдіть через Google або LinkedIn, щоб відкрити SCREENPLAY.",
+  "SCREENPLAY · Reaction Core": "SCREENPLAY · Reaction Core",
   "Two kinds of looking ahead, both published here in full. A forecast answers one question with a number and a date. Foresight maps the futures that are possible and the signs that show which one is coming.": "Два способи зазирнути вперед — обидва опубліковані тут повністю. Прогноз відповідає на одне питання числом і датою. Форсайт описує можливі майбутні й ознаки, за якими видно, котре з них настає.",
   "Each forecast takes one question that will have an answer — a vote, a rate decision, a market move — and gives it a probability, the scenarios behind it and a date to check it against. When the date comes, the forecast is marked as held or missed and scored. Nothing is edited after publication: the record stays public.": "Кожен прогноз бере одне питання, на яке буде відповідь, — голосування, рішення щодо ставки, рух ринку — і дає йому ймовірність, сценарії за нею та дату перевірки. Коли дата настає, прогноз позначають як справджений чи ні й оцінюють. Після публікації нічого не редагується: реєстр лишається публічним.",
   "A number, not «likely»": "Число, а не «ймовірно»",
