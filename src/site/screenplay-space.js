@@ -4,9 +4,10 @@
 // Made by scripts/screenplay-import.py; edit the source page and run it again.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { applyLive } from './screenplay-live.js';
 
 /* eslint-disable */
-export function startScreenplay() {
+export function startScreenplay(LIVE) {
 
 const SRC={
  pmA:'Polymarket «Russia x Ukraine ceasefire agreement by…», знімок ≈26.11.2026: перехід до перемир\'я калібровано на ринок',
@@ -243,6 +244,7 @@ const ALLC=[
  ['ship',2,'winf',2,.5],['oil',2,'ship',2,.4],['uagro',2,'uah',2,.6],['uagro',2,'food',2,.4],['uagro',2,'ugdp',2,.4],['ukg',2,'ust',2,.3],
  ['tsmc',2,'hbm',2,.8],['nvda',2,'hbm',2,.6],['exc',2,'cnai',1,.3],['cnchip',2,'cnai',2,.6],['aiemp',2,'robot',1,.3],['rtaxi',2,'usai',2,.4],['stab',2,'ceuro',2,.4],['dma',2,'usai',0,.3],
  ['pal',2,'sanorm',0,.5],['mff',2,'uaref',1,.3],['dep',2,'nato',1,.3],['dep',2,'sanc',2,.2],['ukp',2,'nato',1,.2],['geo',2,'sanc',0,.2]];ALLC.forEach(c=>{c.sp=c.sp||'war'});
+applyLive(ALLC,SRC,LIVE);
 const C=ALLC.filter(c=>SPACES[SPK].sp.includes(c.sp)).map(c=>({...c,d:DOFF[c.sp]+c.d}));
 const CI={};C.forEach((c,i)=>CI[c.id]=i);
 const LK=ALLLK.filter(([f,,t])=>CI[f]!=null&&CI[t]!=null);

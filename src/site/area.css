@@ -579,3 +579,4 @@ a.fs-c:hover .fs-go{color:var(--ink)}
 .tl .dot.is-yes{stroke:var(--ink-3);stroke-width:3;paint-order:stroke}
 .tm-rd .chip{margin-right:6px}
 .tm-rd .chip.ok{border-color:#3d6b4f;color:#9fd3b0}
+.sp .sp-live{color:#bdbdbd}

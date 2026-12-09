@@ -2,7 +2,8 @@
 # The model and its texts are taken as written; what changes is only how it runs on the site:
 #   · its styles are kept inside .sp (they would otherwise restyle the site), its markup goes into screenplay.html;
 #   · three.js and OrbitControls come from the site's own bundle (the site loads no outside scripts or fonts);
-#   · on a phone the detail starts at «від 10%» (the model is heavy).
+#   · on a phone the detail starts at «від 10%» (the model is heavy);
+#   · the day's market data (api/screenplay.js) are laid onto the model before it is drawn (screenplay-live.js).
 # Run: python3 scripts/screenplay-import.py path/to/scenario-space.html
 import re
 import sys
@@ -50,6 +51,9 @@ page = re.sub(r'<section class="sp" id="sp".*?</section>', lambda _: markup, pag
 js = re.findall(r'<script>\n\{(.*)\}\n</script>', src, re.S)[0]
 assert 'new THREE.OrbitControls(cam,cv)' in js and 'dIn.value=8;' in js, 'the page changed shape: check the import'
 js = js.replace('new THREE.OrbitControls(cam,cv)', 'new OrbitControls(cam,cv)')
+# the day's market data (api/screenplay.js → src/site/screenplay-live.js) laid onto the model before it is drawn
+assert js.count('const C=ALLC.filter(') == 1, 'the page changed shape: the model list is no longer ALLC'
+js = js.replace('const C=ALLC.filter(', 'applyLive(ALLC,SRC,LIVE);\nconst C=ALLC.filter(', 1)
 js = js.replace('dIn.value=8;', "dIn.value=8;\n// on a phone the model is heavy (600+ points, more after clicks): start at «від 10%» detail\nif(matchMedia('(max-width: 800px)').matches)qIn.value=1;", 1)
 mod = '''// SCREENPLAY (/screenplay): the scenario space — a 3D map of the world's possible states over the coming year.
 // The model and its drawing as written in its own page (scenario-space.html), run as a module: three.js and its
@@ -57,9 +61,10 @@ mod = '''// SCREENPLAY (/screenplay): the scenario space — a 3D map of the wor
 // Made by scripts/screenplay-import.py; edit the source page and run it again.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { applyLive } from './screenplay-live.js';
 
 /* eslint-disable */
-export function startScreenplay() {
+export function startScreenplay(LIVE) {
 ''' + js + '''
 }
 '''
