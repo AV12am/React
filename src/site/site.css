@@ -431,3 +431,7 @@ a.col:hover .go{color:var(--ink)}
 .plate .eg-mast{font-family:"Cinzel",Georgia,serif;font-size:9px;letter-spacing:0.2em;fill:#c2c2c2}
 .plate .eg-lab{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:3.6px;letter-spacing:0.16em;fill:#6b6b6b}
 .plate--eg .pm{fill:#dedede}
+/* the menus' engravings stand on the panel itself: no frame, no caption, no taller than the links beside them */
+.pcard--eg{border:0;background:none;padding:0;min-height:0;justify-content:flex-start;align-items:flex-end}
+.pin .pcard--eg{grid-row:1/-1;align-self:start}
+.pcard--eg .plate{width:auto;height:118px;max-width:100%}
