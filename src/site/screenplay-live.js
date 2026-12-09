@@ -49,7 +49,7 @@ export function setTransition(item, key, hs) {
   return true;
 }
 
-const curveNote = (curve, what) => curve.filter((c) => STEP_ENDS.includes(c.d) || c === curve[curve.length - 1])
+const curveNote = (curve) => curve.filter((c) => STEP_ENDS.includes(c.d) || c === curve[curve.length - 1])
   .map((c) => `до ${dmy(`${c.d}T12:00:00Z`)} — ${pc(c.p)}`).join(', ');
 
 /** Lays the day's data onto the model (ALLC, SRC are the model's own objects; mutated in place). Returns what changed. */
