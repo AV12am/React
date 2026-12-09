@@ -2,6 +2,13 @@
 // and CONTEXT are first put into (./en.js). Names (REACTIONcore, CONTEXT, SITUATION, GDELT…) stay as they are.
 /* eslint-disable */
 export const FROM_EN = {
+  "Product · I": "Produkt · I",
+  "Product · II": "Produkt · II",
+  "Product · III": "Produkt · III",
+  "To order": "Auf Bestellung",
+  "Order a development project for your individual needs.": "Beauftragen Sie eine Entwicklung für Ihre individuellen Bedürfnisse.",
+  "We build a private analytical environment around the decisions a person or a company makes: its own sources, indicators, dashboards, scenarios and reports — and access for you alone.": "Wir bauen eine private Analyseumgebung rund um die Entscheidungen einer Person oder eines Unternehmens: eigene Quellen, Kennzahlen, Dashboards, Szenarien und Berichte — und Zugang nur für Sie.",
+  "Discuss a project": "Projekt besprechen",
   "A private analytical environment built around the needs of a person or a company: chosen sources, indicators, dashboards and reports — with separate access.": "Eine private Analyseumgebung, gebaut nach den Bedürfnissen einer Person oder eines Unternehmens: ausgewählte Quellen, Kennzahlen, Dashboards und Berichte — mit getrenntem Zugang.",
   "Discuss PRIVATE": "PRIVATE besprechen",
   "A private analytical environment, built to order": "Eine private Analyseumgebung, maßgeschneidert",

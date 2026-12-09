@@ -1,6 +1,13 @@
 // Українська for the public site's English texts (the pages, header, footer). SITUATION and CONTEXT are Ukrainian already.
 /* eslint-disable */
 export const FROM_EN = {
+  "Product · I": "Продукт · I",
+  "Product · II": "Продукт · II",
+  "Product · III": "Продукт · III",
+  "To order": "На замовлення",
+  "Order a development project for your individual needs.": "Замовте розробку під ваші індивідуальні потреби.",
+  "We build a private analytical environment around the decisions a person or a company makes: its own sources, indicators, dashboards, scenarios and reports — and access for you alone.": "Ми створюємо приватне аналітичне середовище навколо рішень, які ухвалює людина чи компанія: власні джерела, показники, дашборди, сценарії та звіти — і доступ лише для вас.",
+  "Discuss a project": "Обговорити проєкт",
   "A private analytical environment built around the needs of a person or a company: chosen sources, indicators, dashboards and reports — with separate access.": "Приватне аналітичне середовище, розроблене під конкретні потреби людини чи компанії: обрані джерела, показники, дашборди й звіти — з окремим доступом.",
   "Discuss PRIVATE": "Обговорити PRIVATE",
   "A private analytical environment, built to order": "Приватне аналітичне середовище на замовлення",

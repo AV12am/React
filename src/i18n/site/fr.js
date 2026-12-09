@@ -1,6 +1,13 @@
 // Français for the public site: its English texts and the English that SITUATION and CONTEXT are first put into (./en.js).
 /* eslint-disable */
 export const FROM_EN = {
+  "Product · I": "Produit · I",
+  "Product · II": "Produit · II",
+  "Product · III": "Produit · III",
+  "To order": "Sur commande",
+  "Order a development project for your individual needs.": "Commandez un développement adapté à vos besoins.",
+  "We build a private analytical environment around the decisions a person or a company makes: its own sources, indicators, dashboards, scenarios and reports — and access for you alone.": "Nous construisons un environnement analytique privé autour des décisions d’une personne ou d’une entreprise : ses propres sources, indicateurs, tableaux de bord, scénarios et rapports — et un accès pour vous seul.",
+  "Discuss a project": "Discuter d’un projet",
   "A private analytical environment built around the needs of a person or a company: chosen sources, indicators, dashboards and reports — with separate access.": "Un environnement analytique privé, conçu selon les besoins d’une personne ou d’une entreprise : sources choisies, indicateurs, tableaux de bord et rapports — avec un accès séparé.",
   "Discuss PRIVATE": "Discuter de PRIVATE",
   "A private analytical environment, built to order": "Un environnement analytique privé, sur mesure",
