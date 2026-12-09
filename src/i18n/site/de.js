@@ -2,6 +2,9 @@
 // and CONTEXT are first put into (./en.js). Names (REACTIONcore, CONTEXT, SITUATION, GDELT…) stay as they are.
 /* eslint-disable */
 export const FROM_EN = {
+  "Owner access": "Inhaberzugang",
+  "The products open without signing in in this browser.": "In diesem Browser öffnen sich die Produkte ohne Anmeldung.",
+  "Forget owner access": "Inhaberzugang entfernen",
   "The space of scenarios: conflicts and markets as a map of possible states over the coming year. Pick a state — the space rebuilds from it and opens its consequences.": "Der Szenarienraum: Konflikte und Märkte als Karte möglicher Zustände für das kommende Jahr. Wählen Sie einen Zustand — der Raum baut sich von ihm aus neu auf und öffnet seine Folgen.",
   "Open SCREENPLAY": "SCREENPLAY öffnen",
   "Three products for working with open sources.": "Drei Produkte für die Arbeit mit offenen Quellen.",

@@ -5,6 +5,7 @@
 import { PROVIDERS, session, signInWith, signOut, enabled } from './auth.js';
 import { SITE_OPEN } from '../lib/site-open.js';
 import { closeOthers } from './menus.js';
+import { hasPass, dropPass } from './pass.js';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PERSON = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6.2" r="3.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.8 16c.6-3.3 3.1-5.1 6.2-5.1s5.6 1.8 6.2 5.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
@@ -44,6 +45,13 @@ export async function mountAccount(open = SITE_OPEN, on = enabled) {
     if (img) img.addEventListener('error', () => { img.replaceWith(document.createTextNode(me.letter || '•')); });
     hideOffers();
     menu.innerHTML = `<div class="acct-who">${me.name ? `<b data-no-i18n>${esc(me.name)}</b>` : ''}<span data-no-i18n>${esc(me.email)}</span></div><button type="button" data-out>Sign out</button>`;
+  } else if (await hasPass()) {
+    // the owner's pass (src/site/pass.js): the products open without signing in; the menu can forget it
+    hideOffers();
+    btn.innerHTML = `<span class="acct-in" aria-hidden="true">R</span>`;
+    btn.classList.add('is-in');
+    btn.setAttribute('aria-label', 'Account');
+    menu.innerHTML = `<div class="acct-who"><b>Owner access</b><span>The products open without signing in in this browser.</span></div><button type="button" data-drop>Forget owner access</button>`;
   } else {
     btn.innerHTML = PERSON;
     btn.setAttribute('aria-label', 'Sign in');
@@ -55,6 +63,7 @@ export async function mountAccount(open = SITE_OPEN, on = enabled) {
     const p = e.target.closest('[data-p]');
     if (p) return signInWith(p.dataset.p);
     if (e.target.closest('[data-out]')) { signOut(); location.reload(); }
+    if (e.target.closest('[data-drop]')) { dropPass(); location.reload(); }
   });
   offers.forEach((o) => o.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeOthers(box); box.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); btn.focus({ preventScroll: true }); }));
   document.addEventListener('click', (e) => { if (!box.contains(e.target)) close(); });

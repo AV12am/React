@@ -1,6 +1,9 @@
 // Українська for the public site's English texts (the pages, header, footer). SITUATION and CONTEXT are Ukrainian already.
 /* eslint-disable */
 export const FROM_EN = {
+  "Owner access": "Доступ власника",
+  "The products open without signing in in this browser.": "У цьому браузері продукти відкриваються без входу.",
+  "Forget owner access": "Вимкнути доступ власника",
   "The space of scenarios: conflicts and markets as a map of possible states over the coming year. Pick a state — the space rebuilds from it and opens its consequences.": "Простір сценаріїв: конфлікти й ринки як мапа можливих станів на рік уперед. Оберіть стан — простір перебудується від нього й відкриє його наслідки.",
   "Open SCREENPLAY": "Відкрити SCREENPLAY",
   "Three products for working with open sources.": "Три продукти для роботи з відкритими джерелами.",
