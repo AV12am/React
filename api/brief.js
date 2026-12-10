@@ -158,24 +158,28 @@ export async function GET(req) {
   if (!secret) return json(503, { error: 'not_configured', message: 'CRON_SECRET не задано' });
   if ((req.headers.get('authorization') || '') !== `Bearer ${secret}`) return json(401, { error: 'unauthorized' });
   const why = notReady();
-  if (why) return json(503, { error: 'not_configured', message: why });
+  if (why) { console.error('[brief] not configured:', why); return json(503, { error: 'not_configured', message: why }); }
   try {
     const data = await load();
     const now = Date.now();
     let sent = 0; let skipped = 0; const errors = [];
+    // why each member got no letter — written to the log, so a morning without letters can be explained
+    const why0 = { noMail: 0, notActive: 0, off: 0, nothing: 0 };
     const [news, world] = await Promise.all([keyNews(appUrlOf(req)), worldOf(true)]);
     for (const m of data.members) {
       const d = m.doc || {};
       const to = mailOf(m);
-      if (!to || d.status !== 'active' || d.brief === false) { skipped++; continue; }
+      if (!to || d.status !== 'active' || d.brief === false) { skipped++; why0[!to ? 'noMail' : d.status !== 'active' ? 'notActive' : 'off']++; continue; }
       const { b, ins, extra, extraText, pdf } = await letter(m, data, now, news, appUrlOf(req), world);
       // Sent when there is something to read: the day's items, or a week with projects, tasks or activity.
-      if (!b.total && !ins.projects.total && !ins.tasks.open && !ins.thisWeek) { skipped++; continue; }
+      if (!b.total && !ins.projects.total && !ins.tasks.open && !ins.thisWeek) { skipped++; why0.nothing++; continue; }
       try { await send(to, b, d.name || '', appUrlOf(req), extra, extraText, pdf); sent++; } catch (e) { errors.push(e.message); }
       if (b.attention && pushReady()) await sendPush([m.id], { title: 'Morning briefing', body: `Потребує уваги: ${b.attention}. Відкрийте «Огляд».`, url: '/#/overview', tag: 'brief' }).catch(() => {});
     }
+    console.log('[brief]', JSON.stringify({ members: data.members.length, sent, skipped, why: why0, errors }));
     return json(200, { sent, skipped, errors });
   } catch (e) {
+    console.error('[brief] failed:', e.message);
     return json(500, { error: 'error', message: e.message });
   }
 }
