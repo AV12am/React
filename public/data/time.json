@@ -368,8 +368,20 @@
         },
         "position": "The analysis proceeds from N3 — “neither cluster opened in 2026” (56.50%). This is the baseline, not an extreme outcome: all four scenarios lead to it, because even after Hungary agrees, the procedure may not finish by 31 December. The position changes if Hungary approves the screening at the next meeting of the Council working party: then the most likely outcome becomes N1 — both clusters opened (now 25.07%). The intermediate outcome N2 (18.43%) — a staged opening, cluster 4 only — matches the Hungarian prime minister’s line of “not everything at once”.",
         "limits": "Limitations: data on Hungary’s position come from diplomatic reports (C3); COELA minutes are not published. A base rate for “a veto lifted within two months” has not been calculated.",
-        "next": "Next review: after the next COELA meeting. The brief estimates only the probability of a procedural event."
-      }
+        "next": "Next review: after the next COELA meeting. The brief estimates only the probability of a procedural event.",
+        "updates": [
+          {
+            "date": "2026-12-10",
+            "text": "On 20 November Coreper approved the screening results for clusters 4 and 5; reports of Hungary lifting its veto conflict. The intergovernmental conference that could open them may take place on 15 December. The published probability stays as it is."
+          }
+        ]
+      },
+      "updates": [
+        {
+          "date": "2026-12-10",
+          "text": "20 листопада Coreper затвердив результати скринінгу за кластерами 4 і 5; повідомлення про зняття вето Угорщиною суперечливі. Міжурядова конференція, на якій кластери можуть відкрити, попередньо можлива 15 грудня. Опубліковану ймовірність не змінюємо."
+        }
+      ]
     },
     {
       "id": "brief-02",
@@ -859,8 +871,20 @@
         },
         "position": "The analysis proceeds from N2 — “a close second” (63.18%): 2026 will fall short of 2024 by 0.01–0.03 °C. Both El Niño scenarios and every November band lead to it, because a record needs two consecutive months of unprecedented anomalies, while a wider gap needs cooling during a record El Niño. The position changes if November exceeds 1.05 °C: then N1 — a record becomes most likely (57.39% in that band). N3 (22.90%) — a distant second — becomes the baseline if November stays below 0.95 °C and El Niño peaks before December. Third place is excluded: it would require November and December to cool to 0.40 °C.",
         "limits": "Limitations: the January–October average is published to 0.01 °C, so the record threshold is known only within ± 0.025 °C. The final ranking is set by the C3S annual report; the estimate does not consider other datasets (NASA, NOAA, Met Office).",
-        "next": "Next review: the C3S bulletin for November (≈ 5 December)."
-      }
+        "next": "Next review: the C3S bulletin for November (≈ 5 December).",
+        "updates": [
+          {
+            "date": "2026-12-10",
+            "text": "After the November data Copernicus puts the chance that 2026 is as warm as 2024 or warmer at over 70% (about 20% before), driven by the strongest El Niño in its record. The final assessment is due on 14 January. The published probability stays as it is."
+          }
+        ]
+      },
+      "updates": [
+        {
+          "date": "2026-12-10",
+          "text": "Copernicus після листопадових даних оцінює шанс, що 2026 рік буде таким самим теплим, як 2024-й, або теплішим, понад 70% (раніше — близько 20%). Причина — найсильніше Ель-Ніньйо в даних Copernicus. Остаточна оцінка — 14 січня. Опубліковану ймовірність не змінюємо."
+        }
+      ]
     },
     {
       "id": "brief-03",
@@ -880,7 +904,7 @@
         }
       ],
       "p": 0.7492,
-      "status": "open",
+      "status": "happened",
       "pdf": "/time/Reaction-Brief-03-Fed-rate.pdf",
       "conclusion": "Підвищення ставки у грудні ймовірне — 74,92%. У вересні ФРС підняла діапазон до 3,75–4,00%, у жовтні залишила його без змін, але двоє з дванадцяти членів Комітету голосували за ще одне підвищення. Вересневий прогноз самих членів Комітету передбачає на кінець року 4,1%, тобто ще один крок, а грудневе засідання — останнє цього року. Дані після жовтневого рішення цей крок підтримують: у жовтні ціни зросли на 0,4% за місяць, базові — на 0,3% третій місяць поспіль, економіка додала 165 тис. робочих місць, безробіття — 4,1%. Головний ризик для прогнозу — слабкий звіт про зайнятість 4 грудня: за різкого ослаблення даних шанс падає до 20,70%.",
       "scenTitle": "Сценарії · рівень 1 · шанс підвищення в кожному",
@@ -1112,8 +1136,20 @@
         },
         "position": "The analysis proceeds from N1 — “a hike of 0.25 pp” (71.51%). All three data scenarios lead to it: even with mixed data the Committee is more likely to deliver its own September projection than to step back from it. N3 — rate unchanged (25.08%) becomes the baseline if the jobs report on 4 December shows sharp weakening and Committee members do not prepare markets for a hike before the blackout period starts on 28 November. N2 (3.41%) — a 0.50 pp step at once — is possible only with hot data and a direct signal from the Committee.",
         "limits": "Limitations: the market probability comes from secondary summaries, not exchange data. Because of last year’s US government shutdown there is no 12-month inflation figure for October, so the estimate rests on monthly changes. The Committee’s projection is known from a secondary account.",
-        "next": "Next review: after the jobs report on 4 December."
-      }
+        "next": "Next review: after the jobs report on 4 December.",
+        "updates": [
+          {
+            "date": "2026-12-10",
+            "text": "Checked on 9 December: the event happened — the Fed raised its rate by 0.25 pp to 4.00–4.25% (unanimously). The forecast is scored against its published probability of 74.92% (Brier 0.063)."
+          }
+        ]
+      },
+      "updates": [
+        {
+          "date": "2026-12-10",
+          "text": "Перевірено 9 грудня: подія сталася — ФРС підвищила ставку на 0,25 п.п., до 4,00–4,25% (рішення одностайне). Прогноз оцінено за опублікованою ймовірністю 74,92% (Brier 0,063)."
+        }
+      ]
     },
     {
       "id": "brief-04",
