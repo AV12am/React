@@ -10,10 +10,10 @@ const t = (d) => Date.parse(`${d}T12:00:00Z`);
 const localDay = (now) => new Date(now).toLocaleDateString('sv');
 
 const W = {
-  uk: { loc: 'uk-UA', left: (n) => `${n} дн.`, today: 'сьогодні', check: 'перевірка', happened: 'сталося', not: 'не сталося', rec: (n, r) => `${n} опубліковано · ${r} перевірено` },
-  de: { loc: 'de-DE', left: (n) => `${n} T.`, today: 'heute', check: 'Prüfung', happened: 'eingetreten', not: 'nicht eingetreten', rec: (n, r) => `${n} veröffentlicht · ${r} geprüft` },
-  fr: { loc: 'fr-FR', left: (n) => `${n} j`, today: 'aujourd’hui', check: 'vérification', happened: 'arrivé', not: 'pas arrivé', rec: (n, r) => `${n} publiées · ${r} vérifiées` },
-  en: { loc: 'en-GB', left: (n) => `${n} d`, today: 'today', check: 'check', happened: 'happened', not: 'did not happen', rec: (n, r) => `${n} published · ${r} checked` },
+  uk: { loc: 'uk-UA', left: (n) => `${n} дн.`, today: 'сьогодні', wait: 'очікує результату', check: 'перевірка', happened: 'сталося', not: 'не сталося', rec: (n, r) => `${n} опубліковано · ${r} перевірено` },
+  de: { loc: 'de-DE', left: (n) => `${n} T.`, today: 'heute', wait: 'Ergebnis ausstehend', check: 'Prüfung', happened: 'eingetreten', not: 'nicht eingetreten', rec: (n, r) => `${n} veröffentlicht · ${r} geprüft` },
+  fr: { loc: 'fr-FR', left: (n) => `${n} j`, today: 'aujourd’hui', wait: 'résultat en attente', check: 'vérification', happened: 'arrivé', not: 'pas arrivé', rec: (n, r) => `${n} publiées · ${r} vérifiées` },
+  en: { loc: 'en-GB', left: (n) => `${n} d`, today: 'today', wait: 'awaiting result', check: 'check', happened: 'happened', not: 'did not happen', rec: (n, r) => `${n} published · ${r} checked` },
 };
 const w = W[siteLang] || W.en;
 const pct = (p) => `${(p * 100).toLocaleString(w.loc, { maximumFractionDigits: 0 })}%`;
@@ -41,7 +41,7 @@ async function ledger() {
   box.innerHTML = `<ol class="ledger-l">${ledgerRows(list).map(({ f, days }) => {
     const done = f.status === 'happened' || f.status === 'not';
     const when = done ? `<span class="lg-s lg-s--${f.status}">${f.status === 'happened' ? w.happened : w.not}</span>`
-      : `<span class="lg-d">${w.check} · ${day(f.check)}</span><span class="lg-left">${days <= 0 ? w.today : w.left(days)}</span>`;
+      : `<span class="lg-d">${w.check} · ${day(f.check)}</span><span class="lg-left">${days > 0 ? w.left(days) : days === 0 ? w.today : w.wait}</span>`;
     return `<li${done ? ' class="is-done"' : ''}><a href="/forecasts?f=${encodeURIComponent(f.id)}" lang="${esc(f.lang || 'en')}">
 <span class="lg-p">${pct(f.p)}</span><span class="lg-q"><b>${esc(f.short || f.question)}</b><span>${esc(f.question)}</span></span><span class="lg-w">${when}</span>
 <span class="lg-bar" aria-hidden="true"><i style="width:${(f.p * 100).toFixed(1)}%"></i></span></a></li>`;

@@ -27,9 +27,10 @@ export function cumAt(curve, date) {
 }
 
 /** Per-step hazards from a cumulative curve (null where the market does not reach). */
-export function hazards(curve) {
+export function hazards(curve, asOf = '') {
   let prev = 0;
   return STEP_ENDS.map((d) => {
+    if (asOf && d < asOf) return null; // a step already over: its market is closed, nothing to calibrate on
     const p = cumAt(curve, d); if (p == null) return null;
     const h = prev >= 1 ? 0 : 1 - (1 - p) / (1 - prev); prev = Math.max(prev, p);
     return clamp(h, 0, 0.95);
@@ -57,36 +58,39 @@ export function applyLive(ALLC, SRC, live) {
   if (!live || !Array.isArray(ALLC)) return [];
   const by = (id) => ALLC.find((c) => c.id === id);
   const day = live.at ? dmy(live.at) : '';
+  const asOf = live.at ? String(live.at).slice(0, 10) : '';
   const done = [];
   const src = (item, text) => { if (item && SRC) { const key = `live_${item.id}`; SRC[key] = text; item.s = key; } };
 
   const ua = by('ua');
-  if (ua && live.ua?.length && setTransition(ua, '2>1', hazards(live.ua))) {
+  if (ua && live.ua?.length && setTransition(ua, '2>1', hazards(live.ua, asOf))) {
     ua.n = `Ринок рахує, чи буде укладено угоду про перемир'я до дати: ${curveNote(live.ua)}. Точка показує, чи перемир'я діє в цьому кварталі, з урахуванням можливого зриву.`;
     src(ua, `Polymarket «Russia x Ukraine ceasefire agreement by…», знімок ${day}: перехід до перемир'я калібровано на ринок поквартально`);
     done.push('ua');
   }
   const ru = by('ru');
-  if (ru && live.ru?.length && setTransition(ru, '0>2', hazards(live.ru))) {
+  if (ru && live.ru?.length && setTransition(ru, '0>2', hazards(live.ru, asOf))) {
     ru.n = `Ринок на відхід Путіна з посади: ${curveNote(live.ru)}.`;
     src(ru, `Polymarket «Putin out as President of Russia by…?», знімок ${day}`);
     done.push('ru');
   }
   const kr = by('kr');
-  if (kr && live.kr?.length && setTransition(kr, '1>3', hazards(live.kr))) {
+  if (kr && live.kr?.length && setTransition(kr, '1>3', hazards(live.kr, asOf))) {
     src(kr, `Polymarket «Will North Korea invade South Korea before 2027?», знімок ${day}: ${pc(live.kr[live.kr.length - 1].p)}`);
     done.push('kr');
   }
   const ipo = by('oipo');
-  if (ipo && live.ipo?.length && setTransition(ipo, '0>1', hazards(live.ipo))) {
+  if (ipo && live.ipo?.length && setTransition(ipo, '0>1', hazards(live.ipo, asOf))) {
     ipo.n = `Ринок на IPO OpenAI: ${curveNote(live.ipo)}. Оголошення передує самому IPO на кілька тижнів.`;
     src(ipo, `Polymarket «OpenAI IPO by…?» і «Will OpenAI not IPO by December 31, 2027?», знімок ${day}`);
     done.push('oipo');
   }
   const use = by('use');
   if (use && live.rec?.p != null && use.T) {
-    // the model was set at 24% (Kalshi, 5.12.2026); the per-quarter rate into recession moves with the market
-    const f = Math.log(1 - clamp(live.rec.p, 0.01, 0.95)) / Math.log(1 - 0.24);
+    // the model's rate was set for use.base (24%, Kalshi, 5.12.2026, unless the model says otherwise); the
+    // per-quarter rate into recession moves with the market
+    const base = clamp(use.base ?? 0.24, 0.01, 0.95);
+    const f = Math.log(1 - clamp(live.rec.p, 0.01, 0.95)) / Math.log(1 - base);
     if (typeof use.T['1>2'] === 'number') use.T['1>2'] = +clamp(use.T['1>2'] * f, 0.005, 0.6).toFixed(4);
     use.n = `Ринок дає ${pc(live.rec.p)} на рецесію в США до кінця 2027 року.`;
     src(use, `Polymarket «US recession by end of 2027?», знімок ${day}`);

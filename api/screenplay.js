@@ -12,7 +12,8 @@ import { json } from './_core.js';
 const PM = 'https://gamma-api.polymarket.com';
 const UA = { 'User-Agent': 'ReactionCore/1.0 (+https://reactioncore.uk)', Accept: 'application/json' };
 const get = async (url) => {
-  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(9000) });
+  // under the page's 6 s wait (src/site/screenplay.js), so a slow source is dropped here, not the whole answer there
+  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(4500) });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   return r.json();
 };
@@ -69,7 +70,9 @@ export async function GET() {
     fr, btc,
   };
   const res = json(200, body);
-  // one snapshot a day: the page asks with the date, the edge keeps the answer for the day
-  res.headers.set('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600');
+  // one snapshot a day: the page asks with the date, the edge keeps the answer for the day — but an answer with a
+  // source missing (down or slow at that moment) is kept only for ten minutes, so the day is not stuck without it
+  const whole = [ua, ru, kr, ipo, rec, fr, btc].every((x) => x != null);
+  res.headers.set('Cache-Control', whole ? 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=3600' : 'public, max-age=600, s-maxage=600');
   return res;
 }

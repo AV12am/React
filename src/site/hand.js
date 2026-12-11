@@ -163,4 +163,10 @@ export function startHand(root = document) {
       menu.addEventListener('mouseenter', go); menu.addEventListener('focusin', go);
     } else io.observe(svg);
   }
+  // printing: every plate not yet drawn is shown whole, not as the blank it waits as
+  addEventListener('beforeprint', () => plates.forEach((svg) => {
+    if (svg.dataset.drawn) return; svg.dataset.drawn = '1'; io.unobserve(svg);
+    const { strokes, rest } = parts.get(svg);
+    strokes.forEach((p) => { p.style.strokeDasharray = ''; }); rest.forEach((el) => { el.style.opacity = ''; });
+  }));
 }

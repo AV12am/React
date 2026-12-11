@@ -176,7 +176,7 @@ export async function GET(req) {
       try { await send(to, b, d.name || '', appUrlOf(req), extra, extraText, pdf); sent++; } catch (e) { errors.push(e.message); }
       if (b.attention && pushReady()) await sendPush([m.id], { title: 'Morning briefing', body: `Потребує уваги: ${b.attention}. Відкрийте «Огляд».`, url: '/#/overview', tag: 'brief' }).catch(() => {});
     }
-    console.log('[brief]', JSON.stringify({ members: data.members.length, sent, skipped, why: why0, errors }));
+    console.log('[brief]', JSON.stringify({ members: data.members.length, sent, skipped, why: why0, errors: errors.length })); // a count: the messages can name addresses
     return json(200, { sent, skipped, errors });
   } catch (e) {
     console.error('[brief] failed:', e.message);
