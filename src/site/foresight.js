@@ -62,12 +62,12 @@ async function main() {
   const one = q.get('s') && studies.find((s) => s.id === q.get('s') || (s.aliases || []).includes(q.get('s')));
   if (!one) {
     // the list: each study as one wide card with its cover; the card opens the study
-    const kicker = { uk: 'Форсайт', fr: 'Prospective' }[siteLang] || 'Foresight';
-    box.innerHTML = studies.length ? `<h1 class="fsl-h">${kicker}</h1><div class="fsl">${studies.map(cardHtml).join('')}</div>` : EMPTY;
+    box.innerHTML = studies.length ? `<div class="fsl">${studies.map(cardHtml).join('')}</div>` : EMPTY;
     keepDrafts(box);
     return;
   }
   document.title = `${one.short || one.title} · ${{ uk: 'Форсайт', fr: 'Prospective' }[siteLang] || 'Foresight'} · Reaction Core`;
+  document.body.classList.add('fs-single'); // the list's own label stays off the study
   box.innerHTML = studyHtml(one);
   keepDrafts(box);
   wire(box);

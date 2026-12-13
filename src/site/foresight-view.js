@@ -178,18 +178,14 @@ export function coverSvg(s) {
 ${S.items.map(block).join('')}</svg>`;
 }
 
-/** A study in the Foresight list: one wide card — the study's name, its bottom line and the four weights on the left,
+/** A study in the Foresight list: one wide, low card — the study's name, its line and the four weights on the left,
  * the cover on the right; the whole card opens the study. */
 export function cardHtml(s) {
   const l = lab(s); const href = `/foresight?s=${encodeURIComponent(s.id)}`;
-  const w = s.scenarios.items;
   return `<article class="fsl-card" lang="${esc(s.lang || 'en')}" data-no-i18n>
-<div class="fsl-txt"><span class="fsx-k">Reaction Foresight ${esc(s.number || '')} · ${esc(monthYear(s.published, s))}</span>
+<div class="fsl-txt"><span class="fsx-k">Reaction Foresight ${esc(s.number || '')} · ${esc(monthYear(s.published, s))} · ${l.horizon} ${esc(s.horizon)}</span>
 <h2><a href="${href}">${esc(s.title)}</a></h2>${s.subtitle ? `<p class="fsl-sub">${esc(s.subtitle)}</p>` : ''}
-${s.brief?.lead ? `<p class="fsl-lead">${esc(s.brief.lead)}</p>` : ''}
-<div class="fsl-w">${w.map((x) => `<span style="flex:${x.weight} 1 0"><i class="fsx-s-${x.key}"></i><b>${x.weight}%</b><em>${esc(x.name)}</em></span>`).join('')}</div>
-<div class="fsl-meta"><span>${l.horizon} · ${esc(s.horizon)}</span>${s.indicators ? `<span>${l.checks} · ${s.indicators.checkpoints.slice(0, -1).map((c) => shortDate(c.date, s)).join(', ')}</span>` : ''}${s.pages ? `<span>PDF · ${esc(s.pages)}</span>` : ''}</div>
-<span class="fsl-open">${l.open} <span class="ar">→</span></span></div>
+<div class="fsl-row"><ul class="fsl-w">${s.scenarios.items.map((x) => `<li><i class="fsx-s-${x.key}"></i><b>${x.weight}%</b>${esc(x.name)}</li>`).join('')}</ul><span class="fsl-open">${l.open} <span class="ar">→</span></span></div></div>
 <div class="fsl-cover">${coverSvg(s)}</div>
 </article>`;
 }
