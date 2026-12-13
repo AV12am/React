@@ -130,7 +130,7 @@
         ]
       },
       "brief": {
-        "kicker": "Коротко",
+        "kicker": "",
         "lead": "До 2032 року ШІ трохи ймовірніше, ніж ні, попереджатиме про стратегічні загрози так само добре, як аналітики-експерти; чи покращиться попередження насправді, залежить від того, як машинні судження доходять до осіб, що ухвалюють рішення.",
         "weightsTitle": "Чотири майбутні попередження у 2032 році · ваги сценаріїв",
         "sum": "Разом 100%",
@@ -138,7 +138,7 @@
         "evidence": [
           {
             "value": "0,41",
-            "text": "p-значення провідної системи ШІ проти суперпрогнозистів на ForecastBench, липень 2026 року: паритет, а не явна перевага",
+            "text": "p-значення провідної системи ШІ проти суперпрогнозистів на Fore­cast­Bench, липень 2026 року: паритет, а не явна перевага",
             "src": "FRI, 2026"
           },
           {
@@ -182,7 +182,7 @@
         ]
       },
       "bottom": {
-        "kicker": "Резюме",
+        "kicker": "",
         "title": "Головний висновок",
         "lead": "До 2032 року ШІ трохи ймовірніше, ніж ні, попереджатиме про стратегічні загрози так само добре, як аналітики-експерти; чи покращиться попередження насправді, залежить від того, як машинні судження доходять до осіб, що ухвалюють рішення.",
         "points": [
@@ -288,7 +288,7 @@
         ]
       },
       "chain": {
-        "kicker": "Розділ 05",
+        "kicker": "",
         "title": "Ланцюг ймовірностей",
         "lead": "Ваги сценаріїв не задаються напряму. Вони є добутком трьох названих параметрів методу, кожен з яких спирається на свідчення і в контрольних точках буде замінений спостережуваними даними.",
         "fig": "Два судження перемножуються в чотири ваги сценаріїв",
@@ -312,7 +312,7 @@
         "conclusion": "«Посилене спостереження» — найімовірніше окреме майбутнє, але два майбутні з ШІ експертного рівня разом мають 55%, а два майбутні з довірою до машини — 45%."
       },
       "scenarios": {
-        "kicker": "Розділ 06",
+        "kicker": "",
         "title": "Сценарії до 2032 року",
         "lead": "Дві осі дають чотири майбутні. Кожне описано таким, яким воно виглядало б у 2032 році: з ілюстративною траєкторією, характером роботи з попередження, тим, хто виграє і хто програє, головним ризиком і ранніми індикаторами, які б його виявили. Траєкторії — це сценарні нарації, а не прогнози конкретних подій.",
         "fig": "Можливості щодо рідкісних подій і шлях до рішення формують чотири майбутні",
@@ -336,7 +336,7 @@
           "risk": "Головний ризик",
           "signs": "Ранні індикатори"
         },
-        "source": "Джерело: ланцюг ймовірностей Reaction (розділ 05). Ваги в сумі дають 100% і переглядаються в кожній контрольній точці з огляду на індикатори.",
+        "source": "",
         "items": [
           {
             "key": "AW",
@@ -501,7 +501,7 @@
         ]
       },
       "links": {
-        "kicker": "Розділ 07",
+        "kicker": "",
         "title": "Ланцюг попередження у 2032 році: ланка за ланкою",
         "lead": "ШІ не змінює попередження загалом; він по-різному змінює кожну ланку ланцюга. Найбільше машини виграють у збиранні й сортуванні; сценарії розходяться в судженні, комунікації та рішенні.",
         "fig": "Машини виграють найбільше там, де попередження рідко зазнавало невдачі",
@@ -520,7 +520,7 @@
         "failed": "Де попередження історично зазнавало невдачі",
         "table": {
           "title": "Наскільки кожен сценарій передає ланцюг машинам",
-          "sub": "Таблиця 7.2 · наведіть на сценарій, щоб виділити його стовпець",
+          "sub": "",
           "head": "Ланка",
           "rows": [
             "Збирання й сортування",
@@ -601,7 +601,7 @@
         "conclusion": "Найбільше ШІ допомагає у збиранні й сортуванні, але історично попередження зазнавало невдачі не там, а в судженні й рішенні — саме там, де розходяться сценарії. Інвестиції лише в перші ланки залишають класичний сценарій провалу недоторканим."
       },
       "outlook": {
-        "kicker": "Розділ 14",
+        "kicker": "",
         "title": "Перспектива до 2035 року",
         "lead": "Після 2032 року сценарії розходяться ще більше. Цей огляд показує лише напрям, без ваг, бо невизначеність через три роки після горизонту завелика для корисних чисел.",
         "items": [
@@ -751,7 +751,7 @@
           ]
         },
         "brief": {
-          "kicker": "At a glance",
+          "kicker": "",
           "lead": "By 2032, AI is slightly more likely than not to warn of strategic threats as well as expert analysts; whether warning actually improves depends on how machine judgements reach decision-makers.",
           "weightsTitle": "Four futures for warning in 2032 · scenario weights",
           "sum": "Sum 100%",
@@ -759,7 +759,7 @@
           "evidence": [
             {
               "value": "0.41",
-              "text": "p-value of the top AI system against superforecasters on ForecastBench, July 2026: parity, not clear outperformance",
+              "text": "p-value of the top AI system against superforecasters on Fore­cast­Bench, July 2026: parity, not clear outperformance",
               "src": "FRI, 2026"
             },
             {
@@ -803,7 +803,7 @@
           ]
         },
         "bottom": {
-          "kicker": "Summary",
+          "kicker": "",
           "title": "Bottom line",
           "lead": "By 2032, AI is slightly more likely than not to warn of strategic threats as well as expert analysts; whether warning actually improves depends on how machine judgements reach decision-makers.",
           "points": [
@@ -909,7 +909,7 @@
           ]
         },
         "chain": {
-          "kicker": "Chapter 05",
+          "kicker": "",
           "title": "Probability chain",
           "lead": "The scenario weights are not set directly. They are the product of three named method parameters, each anchored in evidence and each to be replaced by observed data at the checkpoints.",
           "fig": "Two judgements multiply into four scenario weights",
@@ -933,7 +933,7 @@
           "conclusion": "Augmented Watch is the most likely single future, but the two futures with expert-level AI together hold 55% and the two machine-trusted futures together hold 45%."
         },
         "scenarios": {
-          "kicker": "Chapter 06",
+          "kicker": "",
           "title": "Scenarios to 2032",
           "lead": "The two axes give four futures. Each is described as it would look in 2032, with an illustrative pathway, the shape of warning work, who gains and loses, its main risk and the early signposts that would reveal it. Pathways are scenario narratives, not predictions of specific events.",
           "fig": "Rare-event capability and the route to decision shape four futures",
@@ -957,7 +957,7 @@
             "risk": "Main risk",
             "signs": "Early signposts"
           },
-          "source": "Source: Reaction probability chain (chapter 05). The weights sum to 100% and are revised at each checkpoint in light of the signposts.",
+          "source": "",
           "items": [
             {
               "key": "AW",
@@ -1122,7 +1122,7 @@
           ]
         },
         "links": {
-          "kicker": "Chapter 07",
+          "kicker": "",
           "title": "The warning chain in 2032, link by link",
           "lead": "AI does not change warning as a whole; it changes each link of the chain differently. The links where machines gain most are collection and triage; the links where the scenarios diverge are judgement, communication and decision.",
           "fig": "Machines gain most where warning has rarely failed",
@@ -1141,7 +1141,7 @@
           "failed": "Where warning has historically failed",
           "table": {
             "title": "How far each scenario hands the chain to machines",
-            "sub": "Table 7.2 · point at a scenario to pick out its column",
+            "sub": "",
             "head": "Link",
             "rows": [
               "Collection and triage",
@@ -1222,7 +1222,7 @@
           "conclusion": "The links where AI helps most, collection and triage, are not the links where warning has historically failed. The links where warning has failed, judgement and decision, are where the scenarios diverge. Investment that improves only the first links leaves the classic failure mode intact."
         },
         "outlook": {
-          "kicker": "Chapter 14",
+          "kicker": "",
           "title": "Outlook to 2035",
           "lead": "Beyond 2032 the scenarios diverge further. This view gives direction only, without weights, because uncertainty three years past the horizon is too wide for useful numbers.",
           "items": [

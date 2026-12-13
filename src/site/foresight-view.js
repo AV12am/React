@@ -1,6 +1,6 @@
 // The Foresight page as HTML (pure — tested in scripts/test/foresight.test.mjs): one study, read top to bottom —
-// its signposts and checkpoints, the study at a glance, the bottom line, the key judgements, the probability chain,
-// the four scenarios, the warning chain link by link and the outlook to 2035, then the full text (PDF).
+// its signposts and checkpoints, the study at a glance, the key judgements, the probability chain, the four
+// scenarios, the warning chain link by link, the outlook to 2035 and, last, the bottom line; then the full text (PDF).
 // The page around it (src/site/foresight.js) brings it in and makes the figures answer the pointer.
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -117,7 +117,7 @@ function linksHtml(s) {
   const head = `<tr><th scope="col">${esc(tb.head)}</th>${KEYS.map((key) => `<th scope="col" data-s="${key}">${esc(sc(s, key).name)}</th>`).join('')}</tr>`;
   const rows = tb.rows.map((r, i) => `<tr><th scope="row">${esc(r)}</th>${KEYS.map((key) => `<td class="fsx-h-${tb.shade[key][i]}" data-s="${key}">${esc(tb.cells[key][i])}</td>`).join('')}</tr>`).join('');
   const legend = `<ul class="fsx-leg">${Object.entries(tb.legend).map(([c, tx]) => `<li><i class="fsx-h-${c}"></i>${esc(tx)}</li>`).join('')}</ul>`;
-  const table = `<figure class="fsx-fig"><figcaption><b>${esc(tb.title)}</b><span>${esc(tb.sub)}</span></figcaption><div class="fsx-tbw"><table class="fsx-tb">${head}${rows}</table></div>${legend}<p class="fsx-src">${esc(tb.note)}</p></figure>`;
+  const table = `<figure class="fsx-fig"><figcaption><b>${esc(tb.title)}</b>${tb.sub ? `<span>${esc(tb.sub)}</span>` : ''}</figcaption><div class="fsx-tbw"><table class="fsx-tb">${head}${rows}</table></div>${legend}<p class="fsx-src">${esc(tb.note)}</p></figure>`;
   return sec('warning-chain', k.kicker, k.title, k.lead, fig(k.fig, k.sub, steps, '') + table + `<div class="fsx-concl"><span class="fsx-k">${esc(k.conclusionTitle)}</span><p>${esc(k.conclusion)}</p></div>`);
 }
 
@@ -135,12 +135,12 @@ export function studyHtml(s, now = Date.now()) {
 <div class="fsx-meta"><span>${l.horizon} · ${esc(s.horizon)}</span><span>${l.asof} ${longDate(s.asof || s.published, s)}</span>${pdfBtn(s)}</div></header>
 ${indicatorsHtml(s, now)}
 ${briefHtml(s)}
-${bottomHtml(s)}
 ${judgementsHtml(s)}
 ${chainHtml(s)}
 ${scenariosHtml(s)}
 ${linksHtml(s)}
 ${outlookHtml(s)}
+${bottomHtml(s)}
 <footer class="fsx-end">${pdfBtn(s)}${s.cite ? `<p><span class="fsx-k">${l.cite}</span>${esc(s.cite)}</p>` : ''}</footer>
 </article>`;
 }

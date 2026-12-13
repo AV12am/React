@@ -799,3 +799,9 @@ dialog.ed::backdrop{background:rgba(0,0,0,0.6)}
   .fsx-sc-w{align-items:flex-start;min-width:0;width:100%}
   .fsx-tabs button{font-size:13px;padding:10px 12px}
 }
+/* the study's paragraphs set as in print: the whole measure, justified, hyphenated */
+.fsx p,.fsx-big,.fsx-lead,.fsx-subt{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3}
+.fsx-big,.fsx-lead,.fsx-subt,.fsx-note,.fsx-thread,.fsx-concl p{max-width:none}
+.fsx-sec>.fsx-big:first-child{margin-top:-6px}
+.fsx-src,.fsx-ind-lead{text-align:left !important;-webkit-hyphens:manual !important;hyphens:manual !important}
+.fsx-head h1{max-width:none;text-wrap:balance}
