@@ -113,7 +113,7 @@ function scenariosHtml(s) {
 
 function linksHtml(s) {
   const k = s.links; const tb = k.table;
-  const steps = `<div class="fsx-links"><span class="fsx-br fsx-br-gain">${esc(k.gain)}</span><span class="fsx-br fsx-br-div">${esc(k.diverge)}</span>${k.steps.map((x, i) => `<div class="fsx-link${i >= 3 && i <= 5 ? ' is-div' : i >= 1 && i <= 2 ? ' is-gain' : ''}"><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(x)}</b></div>`).join('')}<span class="fsx-br fsx-br-fail">${esc(k.failed)}</span></div>`;
+  const steps = `<div class="fsx-links"><span class="fsx-br fsx-br-gain">${esc(k.gain)}</span><span class="fsx-br fsx-br-div">${esc(k.diverge)}</span>${k.steps.map((x, i) => `<div class="fsx-link${i >= 3 && i <= 5 ? ' is-div' : i >= 1 && i <= 2 ? ' is-gain' : ''}"><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(x)}</b>${i >= 1 && i <= 2 ? `<em class="fsx-link-t">${esc(k.gain)}</em>` : i >= 3 && i <= 5 ? `<em class="fsx-link-t">${esc(k.diverge)} · ${esc(k.failed)}</em>` : ''}</div>`).join('')}<span class="fsx-br fsx-br-fail">${esc(k.failed)}</span></div>`;
   const head = `<tr><th scope="col">${esc(tb.head)}</th>${KEYS.map((key) => `<th scope="col" data-s="${key}">${esc(sc(s, key).name)}</th>`).join('')}</tr>`;
   const rows = tb.rows.map((r, i) => `<tr><th scope="row">${esc(r)}</th>${KEYS.map((key) => `<td class="fsx-h-${tb.shade[key][i]}" data-s="${key}">${esc(tb.cells[key][i])}</td>`).join('')}</tr>`).join('');
   const legend = `<ul class="fsx-leg">${Object.entries(tb.legend).map(([c, tx]) => `<li><i class="fsx-h-${c}"></i>${esc(tx)}</li>`).join('')}</ul>`;

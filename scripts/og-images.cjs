@@ -1,7 +1,7 @@
 // The link previews of the public site (LinkedIn, Telegram, X, mail): one 1200×630 card per page in the site's own
 // look — the mark and the wordmark, the page's name in Cormorant, one line about it, an engraved plate (scripts/plates.mjs)
 // on the right. Rendered by the browser with the site's own fonts; written to public/og/<page>.png.
-// Run: node scripts/og-images.cjs   (needs Playwright's Chromium; vite.config.js adds the meta tags to each page)
+// Run: node scripts/og-images.cjs [page …]   (needs Playwright's Chromium; vite.config.js adds the meta tags to each page)
 const { chromium } = require('playwright');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
@@ -27,7 +27,7 @@ const CARDS = {
   screenplay: ['Product', 'SCREENPLAY', 'The space of scenarios: wars, the economy, technology and politics — the year ahead as a map.', 'survey'],
   situation: ['Product', 'SITUATION', 'Dashboards on countries, companies and sectors — indicators, trends, a map, a link graph.', 'survey'],
   forecasts: ['Main work', 'Forecasts', 'What will happen, and when — with a probability, a date to check it against and a public record.', 'ledger'],
-  foresight: ['Main work', 'Foresight', 'What could happen over the years ahead — the drivers, several futures and the signposts to watch.', 'fan'],
+  foresight: ['Reaction Foresight 01', 'AI and Intelligence Analysis to 2032', 'Four weighted futures, ten dated signposts and two checkpoints — free and in full.', 'fan'],
   about: ['Company', 'About', 'An independent analytical project working with open sources.', 'seal'],
   careers: ['Company', 'Careers', 'A permanent role or expert collaboration.', 'seal'],
   contact: ['Company', 'Contact', 'Tell us what you need to find out.', 'seal'],
@@ -72,7 +72,9 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+  const only = process.argv.slice(2); // node scripts/og-images.cjs foresight — just the pages named
   for (const [page, [eye, title, line, plate]] of Object.entries(CARDS)) {
+    if (only.length && !only.includes(page)) continue;
     const [n, name] = NAMES[plate];
     const html = `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div class="grid"></div><div class="frame"></div>
 <div class="brand">${MARK}<span class="wm">REACTION<sup>core</sup></span></div>

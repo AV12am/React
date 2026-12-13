@@ -55,7 +55,7 @@ async function main() {
     .sort((a, b) => String(b.revised || b.published).localeCompare(String(a.revised || a.published)));
   const one = studies.find((s) => s.id === q.get('s') || (s.aliases || []).includes(q.get('s'))) || studies[0];
   if (!one) { box.innerHTML = EMPTY; return; }
-  document.title = `${one.short || one.title} · Foresight · Reaction Core`;
+  document.title = `${one.short || one.title} · ${{ uk: 'Форсайт', fr: 'Prospective' }[siteLang] || 'Foresight'} · Reaction Core`;
   box.innerHTML = studyHtml(one);
   wire(box);
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

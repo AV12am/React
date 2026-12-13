@@ -805,3 +805,8 @@ dialog.ed::backdrop{background:rgba(0,0,0,0.6)}
 .fsx-sec>.fsx-big:first-child{margin-top:-6px}
 .fsx-src,.fsx-ind-lead{text-align:left !important;-webkit-hyphens:manual !important;hyphens:manual !important}
 .fsx-head h1{max-width:none;text-wrap:balance}
+/* figure 7.1 as a list (tablet, phone): each link says which group it belongs to */
+.fsx-link-t{display:none;font-style:normal;font-size:11px;line-height:15px;margin-left:auto;text-align:right;opacity:0.75}
+@media (max-width: 900px){.fsx-link-t{display:block}}
+@media (max-width: 560px){.fsx-link{flex-wrap:wrap}.fsx-link-t{margin-left:22px;text-align:left;flex-basis:100%}}
+@media (max-width: 560px){.fsx-cp ul{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.fsx-q{padding-bottom:62px}.fsx-q-k{padding-right:0}.fsx-sq{width:calc(var(--side) * 36px);height:calc(var(--side) * 36px)}}
