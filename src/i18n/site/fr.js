@@ -1,6 +1,8 @@
 // Français for the public site: its English texts and the English that SITUATION and CONTEXT are first put into (./en.js).
 /* eslint-disable */
 export const FROM_EN = {
+  "FORESIGHT STUDIES": "PROSPECTIVES",
+  "Foresight studies": "Prospectives",
   "First study: AI and Intelligence Analysis to 2032": "Première étude : l’IA et l’analyse du renseignement à l’horizon 2032",
   "NEW": "NOUVEAU",
   "← Foresight": "← Prospective",

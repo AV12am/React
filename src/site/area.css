@@ -864,3 +864,4 @@ dialog.ed::backdrop{background:rgba(0,0,0,0.6)}
   .fsx-tree-m .ftm-r em{font-style:normal;font-size:14px;font-weight:600;color:var(--ink);grid-row:2;grid-column:2}
   .fsx-tree-m .ftm-r i{grid-column:1/-1;display:block;height:8px;background:#1b1b1b;border-radius:2px}
   .fsx-tree-m .ftm-r s{display:block;height:8px;border-radius:2px;text-decoration:none}}
+.fsx-big{font-size:clamp(17px,1.45vw,20px);line-height:1.6;color:var(--ink-2)}
