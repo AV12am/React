@@ -2,6 +2,8 @@
 // and CONTEXT are first put into (./en.js). Names (REACTIONcore, CONTEXT, SITUATION, GDELT…) stay as they are.
 /* eslint-disable */
 export const FROM_EN = {
+  "First study: AI and Intelligence Analysis to 2032": "Erste Studie: KI und nachrichtendienstliche Analyse bis 2032",
+  "NEW": "NEU",
   "← Foresight": "← Foresight",
   "Close": "Schließen",
   "Open PDF": "PDF öffnen",

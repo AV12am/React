@@ -1,6 +1,8 @@
 // Українська for the public site's English texts (the pages, header, footer). SITUATION and CONTEXT are Ukrainian already.
 /* eslint-disable */
 export const FROM_EN = {
+  "First study: AI and Intelligence Analysis to 2032": "Перше дослідження: ШІ та стратегічна аналітика до 2032 року",
+  "NEW": "НОВЕ",
   "← Foresight": "← Форсайт",
   "Close": "Закрити",
   "Open PDF": "Відкрити PDF",

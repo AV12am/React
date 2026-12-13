@@ -442,3 +442,8 @@ a.col:hover .go{color:var(--ink)}
 /* a menu with more links than columns: they wrap under the first row, the note goes below them */
 .pin .pnote{grid-row:auto}
 .pin .pcard,.pin .pcard--eg{grid-row:1/span 3}
+/* the home page's foresight row: the newest study under the button */
+.feat-new{display:flex;align-items:baseline;gap:12px;margin:18px 0 0;font-size:14px;line-height:21px}
+.feat-new .k{font-size:10px}
+.feat-new a{color:var(--ink)}
+.feat-new[hidden]{display:none}

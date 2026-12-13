@@ -5,6 +5,13 @@
 //          { type: 'line', title, unit, x: [2020, …], series: [{ name, values: [n|null, …] }], from?, note?, source? }
 //   bars — one value per item, largest-to-smallest as written; pointing at a bar shows its note.
 //          { type: 'bars', title, unit, items: [{ label, value, note? }], note?, source? }
+//   bands — a range (and a point, where there is one) per item on one scale: the ICD 203 probability words, the
+//          sensitivity of a weight; pointing at (or tapping) a row opens its note.
+//          { type: 'bands', title, unit, scale: [0, 100], items: [{ label, lo, hi, point?, tag?, note? }], note?, source? }
+//   update — the study's update rule to try: mark which signposts came true by their date and the scenario weights
+//          are worked out again from the probability chain, as the study will do at its checkpoints.
+//          { type: 'update', title, params: { A, B1, B2 }, scenarios: [{ name, w: ['A', 'B1'] | ['-A', '-B2'] … }],
+//            groups: [{ by, label }], signposts: [{ id, text, moves: ['A'] | ['B1', 'B2'] | ['B?'] | [], dir: 1|-1, k, by, effect }] }
 // Colours: four hues in a fixed order, checked for colour-blind separation and contrast on the dark page.
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const HUES = ['#5b9bd5', '#c05a69', '#b8963f', '#8a8ad6'];
@@ -20,8 +27,107 @@ export function niceScale(lo, hi, ticks = 4) {
 }
 const fmt = (v, loc, unit = '') => (v == null || Number.isNaN(v) ? '—' : `${(+v).toLocaleString(loc, { maximumFractionDigits: Math.abs(v) < 10 ? 2 : 1 })}${unit ? (/^[%‰]/.test(unit) ? unit : ` ${unit}`) : ''}`);
 
+const UK = (loc) => loc === 'uk-UA';
+const pct = (p, loc) => `${(p * 100).toLocaleString(loc, { maximumFractionDigits: 0 })}%`;
+const num2 = (p, loc) => p.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** The update rule (Bayesian, on odds): a signpost seen by its date multiplies the odds of the parameters it moves by
+ * its strength (divides, if it counts against); one not seen by its date moves them 1.5× the other way. `B?` is the
+ * branch the capability parameter points to (B1 if A ≥ 0.5, else B2). Returns the parameters and the weights (pure — tested). */
+export function updateChain(params, signposts, states = {}, scenarios = []) {
+  const odds = (p) => p / (1 - p); const prob = (o) => o / (1 + o);
+  const step = (name, base, pick = (m) => m === name) => {
+    let o = odds(base);
+    for (const sp of signposts) {
+      const st = states[sp.id] || 0; if (!st || !(sp.moves || []).some(pick)) continue;
+      o *= st > 0 ? sp.k ** sp.dir : 1.5 ** -sp.dir;
+    }
+    return prob(o);
+  };
+  const A = step('A', params.A);
+  const branch = A >= 0.5 ? 'B1' : 'B2';
+  const B1 = step('B1', params.B1, (m) => m === 'B1' || (m === 'B?' && branch === 'B1'));
+  const B2 = step('B2', params.B2, (m) => m === 'B2' || (m === 'B?' && branch === 'B2'));
+  const P = { A, B1, B2 };
+  const term = (t) => (t.startsWith('-') ? 1 - P[t.slice(1)] : P[t]);
+  return { A, B1, B2, weights: scenarios.map((sc) => sc.w.reduce((a, t) => a * term(t), 1)) };
+}
+
+function bandsHtml(c, id, loc) {
+  const [s0, s1] = c.scale || [0, 100]; const at = (v) => `${(((v - s0) / (s1 - s0)) * 100).toFixed(2)}%`;
+  const step = (s1 - s0) % 5 === 0 && s1 - s0 <= 50 ? (s1 - s0) / 5 : (s1 - s0) / 4;
+  const ticks = []; for (let v = s0; v <= s1 + 1e-9; v += step) ticks.push(v);
+  // long labels stand above their bar unless the chart has the whole row
+  const stack = !c.wide && (c.items || []).some((it) => String(it.label).length > 28);
+  const rows = (c.items || []).map((it, i) => `<div class="fb-r" tabindex="0" data-i="${i}"><span class="fb-l">${esc(it.label)}</span>
+<span class="fb-t"><i class="fb-band" style="left:${at(it.lo)};width:calc(${at(it.hi)} - ${at(it.lo)})"></i>${it.point != null ? `<b class="fb-pt" style="left:${at(it.point)}"></b>` : ''}</span>
+<span class="fb-v">${esc(it.tag || (it.point != null ? fmt(it.point, loc, c.unit) : `${fmt(it.lo, loc)}–${fmt(it.hi, loc, c.unit)}`))}</span>${it.note ? `<span class="fb-n">${esc(it.note)}</span>` : ''}</div>`).join('');
+  return `<figure class="fc fc-bands${c.wide ? ' fc--wide' : ''}${stack ? ' fb--stack' : ''}" id="${esc(id)}" data-type="bands" style="--fb-step:${((step / (s1 - s0)) * 100).toFixed(4)}%">
+<figcaption><b>${esc(c.title)}</b>${c.unit ? `<span>${esc(c.unit)}</span>` : ''}</figcaption>
+<div class="fb"><div class="fb-sc" aria-hidden="true"><span></span><span class="fb-ticks">${ticks.map((v) => `<i style="left:${at(v)}">${(+v.toFixed(1)).toLocaleString(loc)}</i>`).join('')}</span></div>${rows}</div>
+${c.note ? `<p class="fc-note">${esc(c.note)}</p>` : ''}${c.source ? `<p class="fc-src">${esc(c.source)}</p>` : ''}
+</figure>`;
+}
+
+function updateHtml(c, id, loc) {
+  const uk = UK(loc);
+  const seg = (sp) => (sp.moves || []).length
+    ? `<div class="fu-seg" role="group" aria-label="${esc(sp.id)}">${[[0, uk ? 'невідомо' : 'unknown'], [1, uk ? 'сталося' : 'happened'], [-1, uk ? 'не сталося' : 'did not']].map(([v, t]) => `<button type="button" data-id="${esc(sp.id)}" data-v="${v}" aria-pressed="${v === 0}">${t}</button>`).join('')}</div>`
+    : `<span class="fu-na">${uk ? 'лише ризик' : 'risk only'}</span>`;
+  const groups = (c.groups || []).map((g) => `<div class="fu-g"><span class="fs-sk">${esc(g.label)}</span>${(c.signposts || []).filter((sp) => sp.by === g.by).map((sp) => `<div class="fu-s"><span class="fu-id">${esc(sp.id)}</span><p>${esc(sp.text)}<em class="fu-e">${esc(sp.effect || '')}</em></p>${seg(sp)}</div>`).join('')}</div>`).join('');
+  const rows = (c.scenarios || []).map((sc, i) => `<div class="fu-r" data-i="${i}"><span class="fu-n">${esc(sc.name)}</span><span class="fu-bar"><i></i><s></s></span><b class="fu-p"></b><em class="fu-d"></em></div>`).join('');
+  return `<figure class="fc fc--wide fu" id="${esc(id)}" data-type="update">
+<figcaption><b>${esc(c.title)}</b><button type="button" class="fu-reset">${uk ? 'Скинути' : 'Reset'}</button></figcaption>
+${c.lead ? `<p class="fc-note">${esc(c.lead)}</p>` : ''}
+<div class="fu-w"><div class="fu-left"><div class="fu-rows">${rows}</div><p class="fu-par" aria-live="polite"></p><p class="fc-src">${uk ? 'Риска — вага грудня 2026 року.' : 'Tick: the December 2026 weight.'}</p></div>
+<div class="fu-sps">${groups}</div></div>
+${c.note ? `<p class="fc-note">${esc(c.note)}</p>` : ''}${c.source ? `<p class="fc-src">${esc(c.source)}</p>` : ''}
+</figure>`;
+}
+
+function wireBands(fig) {
+  fig.querySelectorAll('.fb-r').forEach((r) => r.addEventListener('click', () => {
+    const on = !r.classList.contains('on'); fig.querySelectorAll('.fb-r.on').forEach((x) => x.classList.remove('on')); r.classList.toggle('on', on);
+  }));
+}
+
+function wireUpdate(fig, c, loc) {
+  const states = {};
+  const base = updateChain(c.params, c.signposts || [], {}, c.scenarios || []);
+  const max = Math.max(0.6, ...base.weights);
+  const rows = [...fig.querySelectorAll('.fu-r')];
+  const draw = () => {
+    const now = updateChain(c.params, c.signposts || [], states, c.scenarios || []);
+    rows.forEach((r, i) => {
+      const w = now.weights[i]; const b = base.weights[i]; const d = Math.round(w * 100) - Math.round(b * 100);
+      r.querySelector('.fu-bar i').style.width = `${(w / max) * 100}%`;
+      r.querySelector('.fu-bar s').style.left = `${(b / max) * 100}%`;
+      r.querySelector('.fu-p').textContent = pct(w, loc);
+      const dd = r.querySelector('.fu-d'); dd.textContent = d ? `${d > 0 ? '+' : '−'}${Math.abs(d)} ${UK(loc) ? 'п.п.' : 'pp'}` : '';
+    });
+    const chg = (k) => `${k} ${num2(base[k], loc)}${Math.abs(now[k] - base[k]) > 0.0049 ? ` → ${num2(now[k], loc)}` : ''}`;
+    fig.querySelector('.fu-par').textContent = ['A', 'B1', 'B2'].map(chg).join(' · ');
+  };
+  fig.addEventListener('click', (e) => {
+    const b = e.target.closest('.fu-seg button');
+    if (b) {
+      states[b.dataset.id] = +b.dataset.v;
+      b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      draw(); return;
+    }
+    if (e.target.closest('.fu-reset')) {
+      for (const k of Object.keys(states)) delete states[k];
+      fig.querySelectorAll('.fu-seg button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === '0')));
+      draw();
+    }
+  });
+  draw();
+}
+
 /** The chart's frame: title, legend, the drawing's place, the note and source, the numbers as a table. */
 export function chartHtml(c, id, loc = 'en-GB') {
+  if (c.type === 'bands') return bandsHtml(c, id, loc);
+  if (c.type === 'update') return updateHtml(c, id, loc);
   const series = c.type === 'line' ? (c.series || []).slice(0, 4) : [];
   const legend = series.length > 1 ? `<ul class="fc-leg">${series.map((s, i) => `<li><i style="background:${HUES[i]}"></i>${esc(s.name)}</li>`).join('')}</ul>` : '';
   let table = '';
@@ -118,8 +224,9 @@ function bars(plot, c, loc) {
 /** Draws every chart frame under `root` at its real width, again on resize; the pointer (or a finger) reads it. */
 export function renderCharts(root, charts, loc = 'en-GB') {
   const figs = [...root.querySelectorAll('figure.fc')];
+  figs.forEach((fig, i) => { if (charts[i]?.type === 'bands') wireBands(fig); else if (charts[i]?.type === 'update') wireUpdate(fig, charts[i], loc); });
   const draw = () => figs.forEach((fig, i) => {
-    const c = charts[i]; const plot = fig.querySelector('.fc-plot'); const tip = plot.querySelector('.fc-tip');
+    const c = charts[i]; const plot = fig.querySelector('.fc-plot'); if (!plot) return; const tip = plot.querySelector('.fc-tip');
     plot.querySelector('svg')?.remove();
     const ch = c?.type === 'line' ? line(plot, c, loc) : c?.type === 'bars' ? bars(plot, c, loc) : null;
     if (!ch) return;
