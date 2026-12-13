@@ -34,3 +34,14 @@ test('foresight: the signposts count down to the next checkpoint, then mark it c
   assert.match(indicatorsHtml(uk, Date.parse('2028-12-29T12:00:00Z')), /2 дні/);
   assert.match(indicatorsHtml(en, Date.parse('2029-01-05T12:00:00Z')), /is-done/);
 });
+
+test('foresight list: one wide card opens the study; its cover has one diamond per per cent', async () => {
+  const { cardHtml, coverSvg } = await import('../../src/site/foresight-view.js');
+  for (const s of [uk, en]) {
+    const h = cardHtml(s);
+    assert.match(h, /href="\/foresight\?s=ai-warning-2032"/);
+    assert.equal((coverSvg(s).match(/<path d="M[\d.]+ [\d.]+L/g) || []).length, 100);
+  }
+  assert.match(coverSvg(uk), /ПОСИЛЕНЕ<\/text>.*СПОСТЕРЕЖЕННЯ<\/text>/s);
+  assert.match(studyHtml(uk), /class="fsx-back" href="\/foresight"/);
+});

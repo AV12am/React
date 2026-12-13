@@ -6,8 +6,8 @@
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const L = {
-  uk: { loc: 'uk-UA', horizon: 'Горизонт', asof: 'Дані станом на', pdf: 'Повний текст · PDF', cite: 'Як цитувати', today: 'Сьогодні', toCp: (n) => `до наступної контрольної точки — ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'день' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'дні' : 'днів'}`, passed: 'перевірено', tab: 'Сценарії', product: 'добуток', weight: 'вага' },
-  en: { loc: 'en-GB', horizon: 'Horizon', asof: 'Data as of', pdf: 'Full text · PDF', cite: 'Cite as', today: 'Today', toCp: (n) => `${n} ${n === 1 ? 'day' : 'days'} to the next checkpoint`, passed: 'checked', tab: 'Scenarios', product: 'product', weight: 'weight' },
+  uk: { loc: 'uk-UA', horizon: 'Горизонт', asof: 'Дані станом на', pdf: 'Повний текст · PDF', cite: 'Як цитувати', today: 'Сьогодні', toCp: (n) => `до наступної контрольної точки — ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'день' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'дні' : 'днів'}`, passed: 'перевірено', tab: 'Сценарії', product: 'добуток', weight: 'вага', open: 'Відкрити форсайт', back: '← Форсайт', checks: 'Контрольні точки', cover: 'Обкладинка: чотири майбутні на двох осях, кожен ромб — один відсоток ваги' },
+  en: { loc: 'en-GB', horizon: 'Horizon', asof: 'Data as of', pdf: 'Full text · PDF', cite: 'Cite as', today: 'Today', toCp: (n) => `${n} ${n === 1 ? 'day' : 'days'} to the next checkpoint`, passed: 'checked', tab: 'Scenarios', product: 'product', weight: 'weight', open: 'Open the foresight', back: '← Foresight', checks: 'Checkpoints', cover: 'Cover: four futures on two axes, each diamond one per cent of weight' },
 };
 export const lab = (s) => L[s.lang] || L.en;
 const DAY = 86400000;
@@ -130,6 +130,7 @@ function outlookHtml(s) {
 export function studyHtml(s, now = Date.now()) {
   const l = lab(s);
   return `<article class="fsx" id="${esc(s.id)}" lang="${esc(s.lang || 'en')}" data-no-i18n>
+<a class="fsx-back" href="/foresight">${l.back}</a>
 <header class="fsx-head"><span class="fsx-k">Reaction Foresight ${esc(s.number || '')} · ${esc(monthYear(s.published, s))}</span>
 <h1>${esc(s.title)}</h1>${s.subtitle ? `<p class="fsx-subt">${esc(s.subtitle)}</p>` : ''}
 <div class="fsx-meta"><span>${l.horizon} · ${esc(s.horizon)}</span><span>${l.asof} ${longDate(s.asof || s.published, s)}</span>${pdfBtn(s)}</div></header>
@@ -142,5 +143,53 @@ ${linksHtml(s)}
 ${outlookHtml(s)}
 ${bottomHtml(s)}
 <footer class="fsx-end">${pdfBtn(s)}${s.cite ? `<p><span class="fsx-k">${l.cite}</span>${esc(s.cite)}</p>` : ''}</footer>
+</article>`;
+}
+
+/** The cover's picture, drawn again: the two axes and each future as a block of diamonds, one per per cent of its
+ * weight (as on the PDF's cover) — five across, growing away from the horizontal axis. */
+export function coverSvg(s) {
+  const S = s.scenarios; const c = s.cover || {};
+  const COL = { AW: '#f0f0f0', AP: '#b4b4b4', FD: '#858585', CN: '#6a6a6a' };
+  const step = 27.5; const d = 8.2;
+  const dia = (x, y, fill) => `<path d="M${x} ${(y - d).toFixed(1)}L${(x + d).toFixed(1)} ${y}L${x} ${(y + d).toFixed(1)}L${(x - d).toFixed(1)} ${y}Z" fill="${fill}"/>`;
+  const split = (name) => { // two lines on the cover where the name is long (as the Ukrainian cover sets it)
+    if (s.lang !== 'uk' || name.length <= 12 || !name.includes(' ')) return [name];
+    const mid = name.length / 2; let best = -1;
+    for (let i = name.indexOf(' '); i >= 0; i = name.indexOf(' ', i + 1)) if (best < 0 || Math.abs(i - mid) < Math.abs(best - mid)) best = i;
+    return [name.slice(0, best), name.slice(best + 1)];
+  };
+  const label = (lines, x, y, up) => lines.map((ln, i) => `<text x="${x}" y="${up ? y - (lines.length - 1 - i) * 15 : y + i * 15}" text-anchor="middle" class="fsc-n">${esc(ln.toUpperCase())}</text>`).join('');
+  const block = (x) => {
+    const top = x.axes[1] === 'high'; const right = x.axes[0] === 'high';
+    const cols = right ? [443, 470.5, 498, 525.5, 553] : [272, 299.5, 327, 354.5, 382];
+    const rows = Math.round(x.weight / 5);
+    let g = '';
+    for (let r = 0; r < rows; r++) for (const cx of cols) g += dia(cx, top ? 412 - r * step : 472 + r * step, COL[x.key] || '#999');
+    const cx = (cols[0] + cols[4]) / 2;
+    const lines = split(x.name);
+    g += top ? label(lines, cx, 412 - (rows - 1) * step - 21, true) : label(lines, cx, 472 + (rows - 1) * step + 33, false);
+    return `<g class="fsc-q" data-s="${x.key}">${g}</g>`;
+  };
+  return `<svg class="fsc" viewBox="96 120 640 640" role="img" aria-label="${esc(lab(s).cover)}">
+<path d="M413 135V748M106 442H720" stroke="#3a3a3a" stroke-width="1" fill="none"/>
+<text x="423" y="146" class="fsc-a">${esc((c.top || '').toUpperCase())}</text><text x="423" y="744" class="fsc-a">${esc((c.bottom || '').toUpperCase())}</text>
+<text x="108" y="432" class="fsc-a">${esc((c.left || '').toUpperCase())}</text><text x="718" y="432" class="fsc-a" text-anchor="end">${esc((c.right || '').toUpperCase())}</text>
+${S.items.map(block).join('')}</svg>`;
+}
+
+/** A study in the Foresight list: one wide card — the study's name, its bottom line and the four weights on the left,
+ * the cover on the right; the whole card opens the study. */
+export function cardHtml(s) {
+  const l = lab(s); const href = `/foresight?s=${encodeURIComponent(s.id)}`;
+  const w = s.scenarios.items;
+  return `<article class="fsl-card" lang="${esc(s.lang || 'en')}" data-no-i18n>
+<div class="fsl-txt"><span class="fsx-k">Reaction Foresight ${esc(s.number || '')} · ${esc(monthYear(s.published, s))}</span>
+<h2><a href="${href}">${esc(s.title)}</a></h2>${s.subtitle ? `<p class="fsl-sub">${esc(s.subtitle)}</p>` : ''}
+${s.brief?.lead ? `<p class="fsl-lead">${esc(s.brief.lead)}</p>` : ''}
+<div class="fsl-w">${w.map((x) => `<span style="flex:${x.weight} 1 0"><i class="fsx-s-${x.key}"></i><b>${x.weight}%</b><em>${esc(x.name)}</em></span>`).join('')}</div>
+<div class="fsl-meta"><span>${l.horizon} · ${esc(s.horizon)}</span>${s.indicators ? `<span>${l.checks} · ${s.indicators.checkpoints.slice(0, -1).map((c) => shortDate(c.date, s)).join(', ')}</span>` : ''}${s.pages ? `<span>PDF · ${esc(s.pages)}</span>` : ''}</div>
+<span class="fsl-open">${l.open} <span class="ar">→</span></span></div>
+<div class="fsl-cover">${coverSvg(s)}</div>
 </article>`;
 }

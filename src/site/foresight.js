@@ -1,5 +1,5 @@
-// The open Foresight page (/foresight): the study itself, read top to bottom (public/data/foresight.json; the HTML is
-// built by src/site/foresight-view.js). Free and in full, no sign-in. Its PDF opens on the site first
+// The open Foresight page: /foresight lists the studies, each as one wide card with its cover; /foresight?s=<id> is the
+// study itself, read top to bottom (public/data/foresight.json; the HTML is built by src/site/foresight-view.js). Free and in full, no sign-in. Its PDF opens on the site first
 // (src/site/pdfview.js) and is downloaded from there. The study stays in the language it was written in (data-no-i18n):
 // Ukrainian on the Ukrainian site, its English version in every other language.
 import './site.css';
@@ -7,7 +7,7 @@ import './area.css';
 import './chrome.js';
 import { lang as siteLang } from './i18n.js';
 import { startPdfLinks } from './pdfview.js';
-import { studyHtml } from './foresight-view.js';
+import { studyHtml, cardHtml } from './foresight-view.js';
 
 /** The figures answer the pointer: the chain lights a path, the matrix and the tabs open a scenario, the table a column. */
 function wire(root) {
@@ -40,6 +40,12 @@ function wire(root) {
   });
 }
 
+/** A draft preview (?drafts=1) keeps itself across the links between the list and the study. */
+function keepDrafts(root) {
+  if (!new URLSearchParams(location.search).has('drafts')) return;
+  root.querySelectorAll('a[href^="/foresight"]').forEach((a) => { const u = new URL(a.href); u.searchParams.set('drafts', '1'); a.setAttribute('href', u.pathname + u.search); });
+}
+
 const EMPTY = '<div class="fsx-empty"><b>The first studies are in preparation.</b><p>They will be published here, each with its drivers, scenarios and signposts.</p></div>';
 
 async function main() {
@@ -53,11 +59,19 @@ async function main() {
   const inLang = (s) => (siteLang === 'uk' || !s?.en ? s : { ...s, ...s.en, lang: 'en', en: undefined });
   studies = studies.map(inLang).filter((s) => s && s.id && s.title && (q.has('drafts') || !s.draft))
     .sort((a, b) => String(b.revised || b.published).localeCompare(String(a.revised || a.published)));
-  const one = studies.find((s) => s.id === q.get('s') || (s.aliases || []).includes(q.get('s'))) || studies[0];
-  if (!one) { box.innerHTML = EMPTY; return; }
+  const one = q.get('s') && studies.find((s) => s.id === q.get('s') || (s.aliases || []).includes(q.get('s')));
+  if (!one) {
+    // the list: each study as one wide card with its cover; the card opens the study
+    const kicker = { uk: 'Форсайт', fr: 'Prospective' }[siteLang] || 'Foresight';
+    box.innerHTML = studies.length ? `<h1 class="fsl-h">${kicker}</h1><div class="fsl">${studies.map(cardHtml).join('')}</div>` : EMPTY;
+    keepDrafts(box);
+    return;
+  }
   document.title = `${one.short || one.title} · ${{ uk: 'Форсайт', fr: 'Prospective' }[siteLang] || 'Foresight'} · Reaction Core`;
   box.innerHTML = studyHtml(one);
+  keepDrafts(box);
   wire(box);
+  window.scrollTo(0, 0);
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 if (typeof document !== 'undefined') main();

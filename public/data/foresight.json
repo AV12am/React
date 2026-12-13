@@ -11,6 +11,12 @@
       "title": "ШІ та стратегічна аналітика до 2032 року",
       "short": "ШІ та стратегічна аналітика · 2032",
       "subtitle": "Як машинне судження змінить стратегічне попередження: чотири зважені сценарії, десять датованих індикаторів і дві контрольні точки.",
+      "cover": {
+        "top": "Людський контроль ↑",
+        "bottom": "Довіра до машини ↓",
+        "left": "← Обмежений ШІ",
+        "right": "Експертний рівень ШІ →"
+      },
       "pdf": "/foresight/Reaction-Foresight-01-AI-2032.pdf",
       "pages": "53 с.",
       "cite": "Reaction (2026). Reaction Foresight: ШІ та стратегічна аналітика до 2032 року. Грудень 2026. reactioncore.uk",
@@ -632,6 +638,12 @@
         "title": "AI and Intelligence Analysis to 2032",
         "short": "AI and Intelligence Analysis · 2032",
         "subtitle": "How machine judgement will change strategic warning: four weighted futures, ten dated signposts and two checkpoints.",
+        "cover": {
+          "top": "Human-gated ↑",
+          "bottom": "Machine-trusted ↓",
+          "left": "← Limited AI",
+          "right": "Expert-level AI →"
+        },
         "pdf": "/foresight/Reaction-Foresight-01-AI-2032-EN.pdf",
         "pages": "51 pp.",
         "cite": "Reaction (2026). Reaction Foresight 01: AI and Intelligence Analysis to 2032. December 2026. reactioncore.uk",
