@@ -1,33 +1,42 @@
 // The open Foresight page (/foresight): studies that look years ahead — the drivers, several plausible futures and
 // the signposts that show which one is arriving (public/data/foresight.json). Free and in full, no sign-in.
+// The list shows each study's essentials (the question, the main points, the futures on their two axes); «Read in
+// full» opens the study's own page (/foresight?s=<id>): every driver, scenario and signpost, the charts, and its PDF —
+// opened on the site first (src/site/pdfview.js), downloaded from there.
 // A study's text stays in the language it was written in (data-no-i18n); the page around it is translated.
 import './site.css';
 import './area.css';
 import './chrome.js';
+import { startPdfLinks } from './pdfview.js';
+import { renderCharts } from './fs-charts.js';
+import { esc, lab, LETTERS, summaryHtml, studyHtml } from './foresight-view.js';
 
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-const L = {
-  uk: { loc: 'uk-UA', horizon: 'Горизонт', published: 'Опубліковано', revised: 'Переглянуто', drivers: 'Рушії', certain: 'визначений', open: 'невизначений', scenarios: 'Сценарії', signs: 'Ознаки', impl: 'Що це означає' },
-  en: { loc: 'en-GB', horizon: 'Horizon', published: 'Published', revised: 'Revised', drivers: 'Drivers', certain: 'certain', open: 'uncertain', scenarios: 'Scenarios', signs: 'Signposts', impl: 'What it means' },
-};
-const lab = (s) => L[s.lang] || L.en;
-const day = (d, s) => { const t = Date.parse(`${d}T12:00:00Z`); return Number.isNaN(t) ? esc(d) : new Date(t).toLocaleDateString(lab(s).loc, { day: 'numeric', month: 'long', year: 'numeric' }); };
-const LETTERS = 'ABCDEFGH';
-
-/** One study as an article: the question, the drivers, the scenarios with their signposts, what it means. */
-export function studyHtml(s) {
-  const l = lab(s);
-  const drivers = (s.drivers || []).map((d) => `<li><b>${esc(d.name)}</b><span class="fs-dk">${d.certain ? l.certain : l.open}</span>${d.note ? `<p>${esc(d.note)}</p>` : ''}</li>`).join('');
-  const scen = (s.scenarios || []).map((c, i) => `<div class="fs-sc"><span class="fs-sl">${LETTERS[i] || i + 1}</span><b>${esc(c.name)}</b><p>${esc(c.summary)}</p>${
-    (c.signposts || []).length ? `<span class="fs-sk">${l.signs}</span><ul>${c.signposts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`).join('');
-  return `<article class="fs-study" id="${esc(s.id)}" lang="${esc(s.lang || 'en')}" data-no-i18n>
-<div class="fs-sh"><span>${l.horizon} · ${esc(s.horizon)}</span><span>${l.published} ${day(s.published, s)}${s.revised ? ` · ${l.revised} ${day(s.revised, s)}` : ''}</span></div>
-<h3>${esc(s.title)}</h3>${s.question ? `<p class="fs-q">${esc(s.question)}</p>` : ''}
-${drivers ? `<span class="fs-sk">${l.drivers}</span><ul class="fs-drv">${drivers}</ul>` : ''}
-${scen ? `<span class="fs-sk">${l.scenarios}</span><div class="fs-scs">${scen}</div>` : ''}
-${s.implications ? `<span class="fs-sk">${l.impl}</span><p>${esc(s.implications)}</p>` : ''}
-</article>`;
+/** The matrix comes alive: a quadrant pointed at (or focused, or tapped) shows its scenario beside it; on the study's
+ * own page a click also brings its scenario card forward. */
+function wire(root, studies) {
+  root.querySelectorAll('.fs-mx').forEach((fig) => {
+    const s = studies.find((x) => x.id === fig.dataset.study); if (!s) return;
+    const l = lab(s); const note = fig.querySelector('.fs-mx-note'); const btns = [...fig.querySelectorAll('.fs-q4')];
+    const show = (i) => {
+      const c = s.scenarios[i];
+      btns.forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
+      note.innerHTML = `<span class="fs-sl">${LETTERS[i]}</span><b>${esc(c.name)}</b><p>${esc(c.summary)}</p>${(c.signposts || []).length ? `<span class="fs-sk">${l.signs}</span><ul>${c.signposts.slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
+    };
+    btns.forEach((b) => {
+      const i = +b.dataset.i;
+      b.addEventListener('mouseenter', () => show(i));
+      b.addEventListener('focus', () => show(i));
+      b.addEventListener('click', () => {
+        show(i);
+        const card = fig.closest('.fs-study')?.querySelector(`.fs-sc[data-i="${i}"]`);
+        if (card && fig.classList.contains('fs-mx--full')) {
+          card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+          // on a narrow screen the note beside the matrix is not shown: the card itself comes into view
+          if (!note.offsetParent) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      });
+    });
+  });
 }
 
 /** The honest state before the first study: what will be here, and where to go meanwhile. */
@@ -36,12 +45,28 @@ const EMPTY = `<div class="fs-empty"><b>The first studies are in preparation.</b
 async function main() {
   const box = document.getElementById('fs-list');
   if (!box) return;
+  startPdfLinks();
   let studies = [];
   try { studies = (await (await fetch('/data/foresight.json', { cache: 'no-cache' })).json()).studies || []; } catch { /* none yet */ }
-  studies = studies.filter((s) => s && s.id && s.title).sort((a, b) => String(b.revised || b.published).localeCompare(String(a.revised || a.published)));
-  box.innerHTML = studies.length ? studies.map(studyHtml).join('') : EMPTY;
+  const q = new URLSearchParams(location.search);
+  studies = studies.filter((s) => s && s.id && s.title && (q.has('drafts') || !s.draft))
+    .sort((a, b) => String(b.revised || b.published).localeCompare(String(a.revised || a.published)));
+  const id = q.get('s');
+  const one = id && studies.find((s) => s.id === id || (s.aliases || []).includes(id));
+  if (one) {
+    // the study's own page: the study alone, in full
+    document.body.classList.add('fs-single');
+    document.title = `${one.short || one.title} · Foresight · Reaction Core`;
+    box.innerHTML = `<a class="tm-back" href="/foresight">← Foresight</a>${studyHtml(one)}`;
+    wire(box, [one]);
+    renderCharts(box, one.charts || [], lab(one).loc);
+    window.scrollTo(0, 0);
+    return;
+  }
+  box.innerHTML = studies.length ? studies.map(summaryHtml).join('') : EMPTY;
+  wire(box, studies);
   const meta = document.getElementById('fs-meta');
   if (meta) meta.textContent = studies.length ? String(studies.length) : '';
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-main();
+if (typeof document !== 'undefined') main();

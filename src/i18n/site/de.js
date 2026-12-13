@@ -2,6 +2,11 @@
 // and CONTEXT are first put into (./en.js). Names (REACTIONcore, CONTEXT, SITUATION, GDELT…) stay as they are.
 /* eslint-disable */
 export const FROM_EN = {
+  "← Foresight": "← Foresight",
+  "Close": "Schließen",
+  "Open PDF": "PDF öffnen",
+  "The document did not open here.": "Das Dokument ließ sich hier nicht öffnen.",
+  "Open the PDF": "PDF öffnen",
   "Product · I": "Produkt · I",
   "Product · II": "Produkt · II",
   "Product · III": "Produkt · III",

@@ -1,6 +1,11 @@
 // Français for the public site: its English texts and the English that SITUATION and CONTEXT are first put into (./en.js).
 /* eslint-disable */
 export const FROM_EN = {
+  "← Foresight": "← Prospective",
+  "Close": "Fermer",
+  "Open PDF": "Ouvrir le PDF",
+  "The document did not open here.": "Le document ne s’est pas ouvert ici.",
+  "Open the PDF": "Ouvrir le PDF",
   "Product · I": "Produit · I",
   "Product · II": "Produit · II",
   "Product · III": "Produit · III",

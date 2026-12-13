@@ -1,6 +1,11 @@
 // Українська for the public site's English texts (the pages, header, footer). SITUATION and CONTEXT are Ukrainian already.
 /* eslint-disable */
 export const FROM_EN = {
+  "← Foresight": "← Форсайт",
+  "Close": "Закрити",
+  "Open PDF": "Відкрити PDF",
+  "The document did not open here.": "Документ не відкрився тут.",
+  "Open the PDF": "Відкрити PDF",
   "Product · I": "Продукт · I",
   "Product · II": "Продукт · II",
   "Product · III": "Продукт · III",
