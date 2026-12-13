@@ -1,91 +1,146 @@
-// Foresight's views as HTML (pure — tested in scripts/test/foresight.test.mjs): a study's essentials for the list,
-// the study in full for its own page, and the 2×2 matrix of its futures. The page itself: src/site/foresight.js.
-import { chartHtml } from './fs-charts.js';
+// The Foresight page as HTML (pure — tested in scripts/test/foresight.test.mjs): one study, read top to bottom —
+// its signposts and checkpoints, the study at a glance, the bottom line, the key judgements, the probability chain,
+// the four scenarios, the warning chain link by link and the outlook to 2035, then the full text (PDF).
+// The page around it (src/site/foresight.js) brings it in and makes the figures answer the pointer.
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const L = {
-  uk: { loc: 'uk-UA', horizon: 'Горизонт', published: 'Опубліковано', revised: 'Переглянуто', checks: 'Контрольні точки', across: 'по горизонталі', up: 'по вертикалі', drivers: 'Рушії', certain: 'визначений', open: 'невизначений', certainty: 'визначеність', axis: 'вісь сценаріїв', scenarios: 'Чотири сценарії до 2032 року', scenariosGeneric: 'Сценарії', signs: 'Ранні індикатори', risk: 'Головний ризик', impl: 'Що далі', keys: 'Головне', full: 'Відкрити повністю', pdf: 'Відкрити PDF', pdfFull: 'Повний текст · PDF', matrix: 'Чотири майбутні · дві осі · ваги', charts: 'Судження й дані', actions: 'Дії без жалю · окупаються в усіх чотирьох майбутніх', weight: 'вага', pick: 'Наведіть або торкніться квадранта — тут з’явиться його сценарій.', bottom: 'Головний висновок', asof: 'Дані станом на' },
-  en: { loc: 'en-GB', horizon: 'Horizon', published: 'Published', revised: 'Revised', checks: 'Checkpoints', across: 'across', up: 'up', drivers: 'Drivers', certain: 'certain', open: 'uncertain', certainty: 'certainty', axis: 'scenario axis', scenarios: 'Four scenarios to 2032', scenariosGeneric: 'Scenarios', signs: 'Early signposts', risk: 'Main risk', impl: 'What comes next', keys: 'In brief', full: 'Read in full', pdf: 'Open PDF', pdfFull: 'Full text · PDF', matrix: 'Four futures · two axes · weights', charts: 'Judgements and data', actions: 'No-regret actions · pay off in all four futures', weight: 'weight', pick: 'Point at or tap a quadrant — its scenario appears here.', bottom: 'Bottom line', asof: 'Data as of' },
+  uk: { loc: 'uk-UA', horizon: 'Горизонт', asof: 'Дані станом на', pdf: 'Повний текст · PDF', cite: 'Як цитувати', today: 'Сьогодні', toCp: (n) => `до наступної контрольної точки — ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'день' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'дні' : 'днів'}`, passed: 'перевірено', tab: 'Сценарії', product: 'добуток', weight: 'вага' },
+  en: { loc: 'en-GB', horizon: 'Horizon', asof: 'Data as of', pdf: 'Full text · PDF', cite: 'Cite as', today: 'Today', toCp: (n) => `${n} ${n === 1 ? 'day' : 'days'} to the next checkpoint`, passed: 'checked', tab: 'Scenarios', product: 'product', weight: 'weight' },
 };
 export const lab = (s) => L[s.lang] || L.en;
-const day = (d, s) => { const t = Date.parse(`${d}T12:00:00Z`); return Number.isNaN(t) ? esc(d) : new Date(t).toLocaleDateString(lab(s).loc, { day: 'numeric', month: 'long', year: 'numeric' }); };
-const dmy = (d, s) => { const t = Date.parse(`${d}T12:00:00Z`); return Number.isNaN(t) ? esc(d) : new Date(t).toLocaleDateString(lab(s).loc, { day: '2-digit', month: '2-digit', year: 'numeric' }); };
-// The scenarios are numbered as the studies number them («Scenario 1 of 4»)
-export const LETTERS = '12345678';
+const DAY = 86400000;
+const t = (d) => Date.parse(`${d}T12:00:00Z`);
+const longDate = (d, s) => new Date(t(d)).toLocaleDateString(lab(s).loc, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const shortDate = (d, s) => new Date(t(d)).toLocaleDateString(lab(s).loc, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+const monthYear = (d, s) => new Date(t(d)).toLocaleDateString(lab(s).loc, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const num = (x, s, d = 2) => x.toLocaleString(lab(s).loc, { minimumFractionDigits: d, maximumFractionDigits: d });
 const PDF_SVG = '<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M3 1h7l4 4v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 1v4h4" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="8" y="13.5" text-anchor="middle" font-size="4.6" font-weight="700" fill="currentColor" font-family="Inter, sans-serif">PDF</text></svg>';
-const pdfIcon = (s) => (s.pdf ? `<a class="tm-pdf" href="${esc(s.pdf)}" data-pdf-view="${esc(s.title)}" title="${esc(lab(s).pdf)}" aria-label="${esc(lab(s).pdf)}">${PDF_SVG}</a>` : '');
-const head = (s) => `<div class="fs-sh"><span>${lab(s).horizon} · ${esc(s.horizon)}${(s.checkpoints || []).length ? ` · ${lab(s).checks} ${s.checkpoints.map((d) => dmy(d, s)).join(', ')}` : ''}</span><span>${lab(s).published} ${day(s.published, s)}${s.revised ? ` · ${lab(s).revised} ${day(s.revised, s)}` : ''}</span></div>`;
-const weight = (c) => (c.weight != null ? `<em class="fs-w">${esc(c.weight)}%</em>` : '');
+const pdfBtn = (s) => (s.pdf ? `<a class="fsx-pdf" href="${esc(s.pdf)}" data-pdf-view="${esc(s.title)}">${PDF_SVG}<span>${lab(s).pdf}${s.pages ? ` · ${esc(s.pages)}` : ''}</span></a>` : '');
+const sec = (id, kicker, title, lead, body) => `<section class="fsx-sec" id="${id}">${kicker ? `<span class="fsx-k">${esc(kicker)}</span>` : ''}${title ? `<h2>${esc(title)}</h2>` : ''}${lead ? `<p class="fsx-lead">${esc(lead)}</p>` : ''}${body}</section>`;
+const fig = (title, sub, body, src) => `<figure class="fsx-fig"><figcaption><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</figcaption>${body}${src ? `<p class="fsx-src">${esc(src)}</p>` : ''}</figure>`;
 
-// The quadrant of each scenario on the two axes: x (the first axis) low|high, y (the second) low|high.
+/** The two checkpoints and the horizon, with the ten signposts read at each (the study's chapter 12, in brief). */
+export function indicatorsHtml(s, now = Date.now()) {
+  const ind = s.indicators; if (!ind) return '';
+  const l = lab(s);
+  const start = t(s.published); const end = t(ind.checkpoints[ind.checkpoints.length - 1].date);
+  const at = (ms) => Math.max(0, Math.min(100, ((ms - start) / (end - start)) * 100));
+  const next = ind.checkpoints.find((c) => t(c.date) >= now - DAY / 2);
+  const days = next ? Math.max(0, Math.round((t(next.date) - now) / DAY)) : 0;
+  const arrow = (i) => (i.dir === 'risk' ? '↑' : i.dir === 'up' ? '↑' : '↓');
+  const chip = (i) => `<li class="fsx-chip fsx-p-${esc(i.param)}" title="${esc(i.full)}" tabindex="0"><span class="fsx-chip-h"><b>${esc(i.id)}</b><i>${esc(i.param === 'R' ? (s.lang === 'uk' ? 'ризик' : 'risk') : i.param === 'A' ? 'A' : 'B')} ${arrow(i)}${i.k ? ` ×${i.k}` : ''}</i></span><span class="fsx-chip-l">${esc(i.label)}</span><span class="fsx-chip-f">${esc(i.full)}</span></li>`;
+  const cols = ind.checkpoints.map((c) => {
+    const items = ind.items.filter((i) => i.by === new Date(t(c.date)).getUTCFullYear());
+    const done = t(c.date) < now;
+    return `<div class="fsx-cp${done ? ' is-done' : ''}"><span class="fsx-cp-h"><i></i><b>${esc(c.label)}</b><span>${c.date.endsWith('12-31') && c === ind.checkpoints[ind.checkpoints.length - 1] ? new Date(t(c.date)).getUTCFullYear() : shortDate(c.date, s)}${done ? ` · ${l.passed}` : ''}</span></span><ul>${items.map(chip).join('')}</ul></div>`;
+  }).join('');
+  return `<section class="fsx-ind" aria-labelledby="fsx-ind-t">
+<div class="fsx-ind-top"><span class="fsx-k" id="fsx-ind-t">${esc(ind.title)}</span>${next ? `<span class="fsx-ind-next">${esc(l.toCp(days))}</span>` : ''}</div>
+<div class="fsx-tl" aria-hidden="true"><span class="fsx-tl-fill" style="width:${at(now).toFixed(1)}%"></span>${ind.checkpoints.map((c) => `<i class="fsx-tl-cp" style="left:${at(t(c.date)).toFixed(1)}%"></i>`).join('')}<span class="fsx-tl-now" style="left:${at(now).toFixed(1)}%"><em>${l.today}</em></span></div>
+<div class="fsx-cps">${cols}</div>
+<p class="fsx-ind-lead">${esc(ind.lead)} <span class="fsx-ind-key">${Object.entries(ind.params).map(([k, v]) => `<span class="fsx-p-${esc(k)}"><i></i>${esc(v)}</span>`).join('')}</span></p>
+</section>`;
+}
+
+const KEYS = ['AW', 'CN', 'AP', 'FD'];
+const sc = (s, key) => s.scenarios.items.find((x) => x.key === key);
+
+function briefHtml(s) {
+  const b = s.brief;
+  const bar = KEYS.map((k) => { const x = sc(s, k); return `<div class="fsx-wseg fsx-s-${k}" style="flex:${x.weight} 1 0" data-s="${k}" title="${esc(x.quad)}"><span class="fsx-wname">${esc(x.name)}</span><span class="fsx-wbox">${x.weight}%</span></div>`; }).join('');
+  const stats = (list, cls) => `<div class="fsx-stats ${cls}">${list.map((e) => `<div><b>${esc(e.value)}</b><p>${esc(e.text)}</p>${e.src ? `<span>${esc(e.src)}</span>` : ''}</div>`).join('')}</div>`;
+  return sec('brief', b.kicker, '', '', `<p class="fsx-big">${esc(b.lead)}</p>
+<div class="fsx-row-h"><span class="fsx-k">${esc(b.weightsTitle)}</span><span class="fsx-k">${esc(b.sum)}</span></div><div class="fsx-wbar">${bar}</div>
+<div class="fsx-row-h"><span class="fsx-k">${esc(b.evidenceTitle)}</span></div>${stats(b.evidence, 'fsx-stats--4')}
+<div class="fsx-row-h"><span class="fsx-k">${esc(b.judgementTitle)}</span></div>${stats(b.judgement, 'fsx-stats--3')}
+<div class="fsx-row-h"><span class="fsx-k">${esc(b.actionsTitle)}</span></div><ol class="fsx-acts">${b.actions.map((a, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span>${esc(a)}</li>`).join('')}</ol>`);
+}
+
+function bottomHtml(s) {
+  const b = s.bottom;
+  return sec('bottom-line', b.kicker, b.title, b.lead, `<ol class="fsx-points">${b.points.map((p, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(p.title)}</b><p>${esc(p.text)}</p></li>`).join('')}</ol>`);
+}
+
+function judgementsHtml(s) {
+  const j = s.judgements;
+  const row = (it, i) => `<li class="fsx-j" tabindex="0"><span class="fsx-jn">${i + 1}</span><p>${esc(it.text)}</p>
+<div class="fsx-jp"><b>${esc(it.word)}</b><span class="fsx-track"><i style="left:${it.lo}%;width:${it.hi - it.lo}%"></i>${it.point != null ? `<s style="left:${it.point}%"></s>` : ''}</span><span class="fsx-ticks"><em>0</em><em>50</em><em>100%</em></span></div>
+<div class="fsx-jc"><span class="fsx-dia" aria-label="${esc(it.confWord)}">${'◆'.repeat(it.conf)}${'◇'.repeat(3 - it.conf)}</span><span>${esc(it.confWord)}</span></div></li>`;
+  return sec('judgements', '', j.title, j.lead, `<div class="fsx-jhead"><span>#</span><span>${esc(j.cols[0])}</span><span>${esc(j.cols[1])}</span><span>${esc(j.cols[2])}</span></div><ol class="fsx-js">${j.items.map(row).join('')}</ol><p class="fsx-src">${esc(j.note)}</p>`);
+}
+
+/** The probability chain: capability (A), then the route to decision given it (B1, B2); each path's product is its weight. */
+export function chainWeights(c) {
+  return { AW: c.A * c.B1, AP: c.A * (1 - c.B1), FD: (1 - c.A) * c.B2, CN: (1 - c.A) * (1 - c.B2) };
+}
+function chainHtml(s) {
+  const c = s.chain; const w = chainWeights(c); const L2 = c.labels;
+  const max = Math.max(...Object.values(w));
+  const row = (key, label, p, a) => { const x = sc(s, key); return `<div class="fsx-ch-row" data-s="${key}" tabindex="0"><span class="fsx-ch-b">${esc(label)} · ${esc(p)}</span><span class="fsx-ch-w"><i class="fsx-s-${key}" style="width:${((w[key] / max) * 100).toFixed(1)}%"></i></span><span class="fsx-ch-n"><b>${esc(x.name)}</b> ${x.weight}%</span><span class="fsx-ch-x">${num(a, s)} × ${esc(p.split('= ')[1] || '')} = ${num(w[key], s, 3)}</span></div>`; };
+  const grp = (head, pa, rows) => `<div class="fsx-ch-g"><div class="fsx-ch-a"><b>${esc(head)}</b><em>${esc(pa)}</em></div><div class="fsx-ch-rs">${rows}</div></div>`;
+  const body = `<div class="fsx-chain"><div class="fsx-ch-head">${c.steps.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+${grp(L2.A, `A = ${num(c.A, s)}`, row('AW', L2.human, `B1 = ${num(c.B1, s)}`, c.A) + row('AP', L2.machine, `1 − B1 = ${num(1 - c.B1, s)}`, c.A))}
+${grp(L2.notA, `1 − A = ${num(1 - c.A, s)}`, row('FD', L2.human, `B2 = ${num(c.B2, s)}`, 1 - c.A) + row('CN', L2.machine, `1 − B2 = ${num(1 - c.B2, s)}`, 1 - c.A))}
+</div>`;
+  return sec('chain', c.kicker, c.title, c.lead, fig(c.fig, c.sub, body, c.source) + `<p class="fsx-note">${esc(c.conclusion)}</p>`);
+}
+
 const QUAD = { 'low-high': 0, 'high-high': 1, 'low-low': 2, 'high-low': 3 };
-/** Where each scenario sits on the 2×2 (its `axes`: ["low"|"high", "low"|"high"]); in the given order otherwise (pure — tested). */
-export function quadrants(s) {
+/** Where each scenario sits on the 2×2: top-left, top-right, bottom-left, bottom-right (pure — tested). */
+export function quadrants(items) {
   const cells = [null, null, null, null];
-  (s.scenarios || []).slice(0, 4).forEach((c, i) => {
-    const q = Array.isArray(c.axes) ? QUAD[`${c.axes[0]}-${c.axes[1]}`] : undefined;
-    if (q != null && cells[q] == null) cells[q] = i;
-  });
-  (s.scenarios || []).slice(0, 4).forEach((c, i) => { if (!cells.includes(i)) cells[cells.indexOf(null)] = i; });
+  items.forEach((x) => { const q = QUAD[`${x.axes[0]}-${x.axes[1]}`]; if (q != null && !cells[q]) cells[q] = x; });
   return cells;
 }
 
-/** The scenario matrix: the two most uncertain drivers as axes, a future in each quarter (interactive: see wire()). */
-export function matrixHtml(s, { full = false } = {}) {
-  const ax = s.axes || [];
-  if (ax.length < 2 || (s.scenarios || []).length < 4) return '';
-  const l = lab(s);
-  const cells = quadrants(s).map((i) => { const c = s.scenarios[i]; return `<button type="button" class="fs-q4" data-i="${i}"><span class="fs-qh"><span class="fs-sl">${LETTERS[i]}</span>${weight(c)}</span><b>${esc(c.name)}</b>${c.tagline ? `<i>${esc(c.tagline)}</i>` : ''}</button>`; }).join('');
-  return `<figure class="fs-mx${full ? ' fs-mx--full' : ''}" data-study="${esc(s.id)}">
-<figcaption class="fs-sk">${l.matrix}</figcaption>
-<div class="fs-mx-w">
-<div class="fs-mx-g">
-<span class="fs-ax fs-ax-t"><em>↑ ${esc(ax[1].high)}</em></span>
-<div class="fs-mx-c">${cells}</div>
-<span class="fs-ax fs-ax-b"><em>← ${esc(ax[0].low)}</em><em>↓ ${esc(ax[1].low)}</em><em>${esc(ax[0].high)} →</em></span>
-<span class="fs-ax-key">${l.across} — ${esc(ax[0].name)} · ${l.up} — ${esc(ax[1].name)}</span>
-</div>
-<div class="fs-mx-note" aria-live="polite"><p class="fs-mx-hint">${l.pick}</p></div>
-</div></figure>`;
-}
-
-/** A study's essentials, as the list shows them: the question, the main points, the matrix, «Read in full». */
-export function summaryHtml(s) {
-  const l = lab(s);
-  const href = `/foresight?s=${encodeURIComponent(s.id)}`;
-  const keys = (s.keys || []).slice(0, 4).map((k) => `<li>${esc(k)}</li>`).join('');
-  const names = (s.scenarios || []).map((c, i) => `<li><span class="fs-sl">${LETTERS[i] || i + 1}</span>${esc(c.name)}</li>`).join('');
-  return `<article class="fs-study fs-study--sum" id="${esc(s.id)}" lang="${esc(s.lang || 'en')}" data-no-i18n>
-${head(s)}
-<h3><a href="${href}">${esc(s.title)}</a></h3>${s.question ? `<p class="fs-q">${esc(s.question)}</p>` : ''}
-${s.summary ? `<p class="fs-sum">${esc(s.summary)}</p>` : ''}
-${keys ? `<span class="fs-sk">${l.keys}</span><ul class="fs-keys">${keys}</ul>` : ''}
-${matrixHtml(s) || (names ? `<span class="fs-sk">${l.scenariosGeneric}</span><ul class="fs-names">${names}</ul>` : '')}
-<div class="fs-act"><a class="lnk fs-full" href="${href}">${l.full} <span class="ar">→</span></a>${pdfIcon(s)}</div>
+function scenariosHtml(s) {
+  const S = s.scenarios; const L2 = S.labels; const ax = S.axes; const n = S.items.length;
+  const maxW = Math.max(...S.items.map((x) => x.weight));
+  const cell = (x) => `<button type="button" class="fsx-q" data-s="${x.key}"><b>${esc(x.name)}</b><em>${x.weight}%</em><span class="fsx-q-k">${esc(x.kind)}</span><p>${esc(x.quad)}</p><i class="fsx-sq fsx-s-${x.key}" style="--side:${Math.sqrt(x.weight / maxW).toFixed(3)}"></i></button>`;
+  const matrix = `<div class="fsx-mx"><div class="fsx-mx-y"><b>${esc(ax.yLow)}</b><span>${esc(ax.y)}</span><b>${esc(ax.yHigh)} →</b></div><div class="fsx-mx-c">${quadrants(S.items).map(cell).join('')}</div><div class="fsx-mx-x"><b>${esc(ax.xLow)}</b><span>${esc(ax.x)}</span><b>${esc(ax.xHigh)} →</b></div></div>`;
+  const tabs = `<div class="fsx-tabs" role="tablist" aria-label="${esc(lab(s).tab)}">${S.items.map((x, i) => `<button type="button" role="tab" id="fsx-tab-${x.key}" aria-controls="fsx-sc-${x.key}" aria-selected="${i === 0}" data-s="${x.key}"><span>${i + 1}</span>${esc(x.name)}<em>${x.weight}%</em></button>`).join('')}</div>`;
+  const art = (x, i) => `<article class="fsx-sc" id="fsx-sc-${x.key}" role="tabpanel" aria-labelledby="fsx-tab-${x.key}"${i ? ' hidden' : ''}>
+<span class="fsx-k">${esc(L2.scenario)} ${i + 1} ${esc(L2.of)} ${n} · ${esc(x.kind)}</span>
+<div class="fsx-sc-h"><h3>${esc(x.name)}</h3><div class="fsx-sc-w"><b>${x.weight}%</b><span>${esc(L2.weight)}</span><i><s class="fsx-s-${x.key}" style="width:${x.weight}%"></s></i></div></div>
+<p class="fsx-sc-lead"><b>${esc(L2.in2032)}</b> ${esc(x.y2032)}</p>
+<div class="fsx-sc-cols"><div><span class="fsx-k">${esc(L2.path)}</span><ol class="fsx-path">${x.path.map(([y, tx]) => `<li><b>${esc(y)}</b><span>${esc(tx)}</span></li>`).join('')}</ol></div>
+<div class="fsx-sc-side"><span class="fsx-k">${esc(L2.work)}</span><p>${esc(x.work)}</p><span class="fsx-k">${esc(L2.gains)}</span><p>${esc(x.gains)}</p><span class="fsx-k">${esc(L2.risk)}</span><p class="fsx-risk">${esc(x.risk)}</p><span class="fsx-k">${esc(L2.signs)}</span><p>${esc(x.signs)}</p></div></div>
 </article>`;
+  return sec('scenarios', S.kicker, S.title, S.lead, fig(S.fig, S.sub, matrix, S.source) + tabs + S.items.map(art).join(''));
 }
 
-/** One study in full: the bottom line, the matrix, the scenarios, the judgements and charts, the drivers, the actions. */
-export function studyHtml(s) {
+function linksHtml(s) {
+  const k = s.links; const tb = k.table;
+  const steps = `<div class="fsx-links"><span class="fsx-br fsx-br-gain">${esc(k.gain)}</span><span class="fsx-br fsx-br-div">${esc(k.diverge)}</span>${k.steps.map((x, i) => `<div class="fsx-link${i >= 3 && i <= 5 ? ' is-div' : i >= 1 && i <= 2 ? ' is-gain' : ''}"><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(x)}</b></div>`).join('')}<span class="fsx-br fsx-br-fail">${esc(k.failed)}</span></div>`;
+  const head = `<tr><th scope="col">${esc(tb.head)}</th>${KEYS.map((key) => `<th scope="col" data-s="${key}">${esc(sc(s, key).name)}</th>`).join('')}</tr>`;
+  const rows = tb.rows.map((r, i) => `<tr><th scope="row">${esc(r)}</th>${KEYS.map((key) => `<td class="fsx-h-${tb.shade[key][i]}" data-s="${key}">${esc(tb.cells[key][i])}</td>`).join('')}</tr>`).join('');
+  const legend = `<ul class="fsx-leg">${Object.entries(tb.legend).map(([c, tx]) => `<li><i class="fsx-h-${c}"></i>${esc(tx)}</li>`).join('')}</ul>`;
+  const table = `<figure class="fsx-fig"><figcaption><b>${esc(tb.title)}</b><span>${esc(tb.sub)}</span></figcaption><div class="fsx-tbw"><table class="fsx-tb">${head}${rows}</table></div>${legend}<p class="fsx-src">${esc(tb.note)}</p></figure>`;
+  return sec('warning-chain', k.kicker, k.title, k.lead, fig(k.fig, k.sub, steps, '') + table + `<div class="fsx-concl"><span class="fsx-k">${esc(k.conclusionTitle)}</span><p>${esc(k.conclusion)}</p></div>`);
+}
+
+function outlookHtml(s) {
+  const o = s.outlook;
+  return sec('outlook', o.kicker, o.title, o.lead, `<div class="fsx-ol">${o.items.map((x) => `<div class="fsx-ol-i"><i class="fsx-s-${x.key}"></i><b>${esc(x.name)}</b><p>${esc(x.text)}</p></div>`).join('')}</div><p class="fsx-thread">${esc(o.thread)}</p>`);
+}
+
+/** The whole study, top to bottom. `now` places «today» on the checkpoints' line. */
+export function studyHtml(s, now = Date.now()) {
   const l = lab(s);
-  const drivers = (s.drivers || []).map((d) => `<li${d.axis ? ' class="is-axis"' : ''}><b>${esc(d.name)}</b><span class="fs-dk">${d.level ? `${l.certainty}: ${esc(d.level)}` : d.certain ? l.certain : l.open}${d.axis ? ` · ${l.axis}` : ''}</span>${d.note ? `<p>${esc(d.note)}</p>` : ''}</li>`).join('');
-  const scen = (s.scenarios || []).map((c, i) => `<div class="fs-sc" data-i="${i}"><span class="fs-qh"><span class="fs-sl">${LETTERS[i] || i + 1}</span>${weight(c)}</span><b>${esc(c.name)}</b>${c.kind ? `<span class="fs-kind">${esc(c.kind)}</span>` : ''}<p>${esc(c.summary)}</p>${
-    c.risk ? `<span class="fs-sk">${l.risk}</span><p class="fs-risk">${esc(c.risk)}</p>` : ''}${
-    (c.signposts || []).length ? `<span class="fs-sk">${l.signs}</span><ul>${c.signposts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`).join('');
-  const charts = (s.charts || []).map((c, k) => chartHtml(c, `${s.id}-c${k}`, l.loc)).join('');
-  const actions = (s.actions || []).map((a, i) => `<li><span class="fs-an">${String(i + 1).padStart(2, '0')}</span>${esc(a)}</li>`).join('');
-  return `<article class="fs-study fs-study--full" id="${esc(s.id)}" lang="${esc(s.lang || 'en')}" data-no-i18n>
-<div class="fs-top">${head(s)}${pdfIcon(s)}</div>
-<h3>${esc(s.title)}</h3>${s.question ? `<p class="fs-q">${esc(s.question)}</p>` : ''}
-${s.summary ? `<span class="fs-sk">${l.bottom}</span><p class="fs-sum">${esc(s.summary)}</p>` : ''}
-${(s.keys || []).length ? `<span class="fs-sk">${l.keys}</span><ul class="fs-keys">${s.keys.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
-${matrixHtml(s, { full: true })}
-${scen ? `<span class="fs-sk">${(s.scenarios || []).length === 4 && s.horizon ? l.scenarios.replace('2032', s.horizon) : l.scenariosGeneric}</span><div class="fs-scs">${scen}</div>` : ''}
-${charts ? `<span class="fs-sk">${l.charts}</span><div class="fs-charts">${charts}</div>` : ''}
-${drivers ? `<span class="fs-sk">${l.drivers}</span><ul class="fs-drv">${drivers}</ul>` : ''}
-${actions ? `<span class="fs-sk">${l.actions}</span><ol class="fs-acts">${actions}</ol>` : ''}
-${s.implications ? `<span class="fs-sk">${l.impl}</span><p>${esc(s.implications)}</p>` : ''}
-${s.pdf ? `<div class="fs-act fs-act--end"><a class="fs-pdfbtn" href="${esc(s.pdf)}" data-pdf-view="${esc(s.title)}">${PDF_SVG}<span>${l.pdfFull}${s.pages ? ` · ${esc(s.pages)}` : ''}</span></a>${s.asof ? `<span class="fs-asof">${l.asof} ${day(s.asof, s)}</span>` : ''}</div>` : ''}
+  return `<article class="fsx" id="${esc(s.id)}" lang="${esc(s.lang || 'en')}" data-no-i18n>
+<header class="fsx-head"><span class="fsx-k">Reaction Foresight ${esc(s.number || '')} · ${esc(monthYear(s.published, s))}</span>
+<h1>${esc(s.title)}</h1>${s.subtitle ? `<p class="fsx-subt">${esc(s.subtitle)}</p>` : ''}
+<div class="fsx-meta"><span>${l.horizon} · ${esc(s.horizon)}</span><span>${l.asof} ${longDate(s.asof || s.published, s)}</span>${pdfBtn(s)}</div></header>
+${indicatorsHtml(s, now)}
+${briefHtml(s)}
+${bottomHtml(s)}
+${judgementsHtml(s)}
+${chainHtml(s)}
+${scenariosHtml(s)}
+${linksHtml(s)}
+${outlookHtml(s)}
+<footer class="fsx-end">${pdfBtn(s)}${s.cite ? `<p><span class="fsx-k">${l.cite}</span>${esc(s.cite)}</p>` : ''}</footer>
 </article>`;
 }
