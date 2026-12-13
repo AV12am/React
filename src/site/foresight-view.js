@@ -75,16 +75,39 @@ function judgementsHtml(s) {
 export function chainWeights(c) {
   return { AW: c.A * c.B1, AP: c.A * (1 - c.B1), FD: (1 - c.A) * c.B2, CN: (1 - c.A) * (1 - c.B2) };
 }
+const pct = (x, s) => `${Math.round(x * 100).toLocaleString(lab(s).loc)}%`;
+
+/** The probability chain as a tree (the study's figure 5.1): from the root, capability on rare events splits into two
+ * branches, each splits again by the route to decision, and each path ends in its scenario's weight. A branch is as
+ * thick as the share of probability that flows along it; pointing at a scenario picks out its whole path. On a narrow
+ * screen the same tree reads as a list. */
 function chainHtml(s) {
   const c = s.chain; const w = chainWeights(c); const L2 = c.labels;
+  const W = 1180; const H = 340; const X0 = 28; const XA = 380; const XL = 790; const BAR = 300;
+  const YA = { A: 104, notA: 262 }; const YL = { AW: 62, AP: 146, FD: 220, CN: 304 };
   const max = Math.max(...Object.values(w));
-  const row = (key, label, p, a) => { const x = sc(s, key); return `<div class="fsx-ch-row" data-s="${key}" tabindex="0"><span class="fsx-ch-b">${esc(label)} · ${esc(p)}</span><span class="fsx-ch-w"><i class="fsx-s-${key}" style="width:${((w[key] / max) * 100).toFixed(1)}%"></i></span><span class="fsx-ch-n"><b>${esc(x.name)}</b> ${x.weight}%</span><span class="fsx-ch-x">${num(a, s)} × ${esc(p.split('= ')[1] || '')} = ${num(w[key], s, 3)}</span></div>`; };
-  const grp = (head, pa, rows) => `<div class="fsx-ch-g"><div class="fsx-ch-a"><b>${esc(head)}</b><em>${esc(pa)}</em></div><div class="fsx-ch-rs">${rows}</div></div>`;
-  const body = `<div class="fsx-chain"><div class="fsx-ch-head">${c.steps.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
-${grp(L2.A, `A = ${num(c.A, s)}`, row('AW', L2.human, `B1 = ${num(c.B1, s)}`, c.A) + row('AP', L2.machine, `1 − B1 = ${num(1 - c.B1, s)}`, c.A))}
-${grp(L2.notA, `1 − A = ${num(1 - c.A, s)}`, row('FD', L2.human, `B2 = ${num(c.B2, s)}`, 1 - c.A) + row('CN', L2.machine, `1 − B2 = ${num(1 - c.B2, s)}`, 1 - c.A))}
-</div>`;
-  return sec('chain', c.kicker, c.title, c.lead, fig(c.fig, c.sub, body, c.source) + `<p class="fsx-note">${esc(c.conclusion)}</p>`);
+  const curve = (x1, y1, x2, y2) => { const m = (x2 - x1) * 0.48; return `M${x1} ${y1}C${x1 + m} ${y1} ${x2 - m} ${y2} ${x2} ${y2}`; };
+  const sw = (mass) => (1 + mass * 14).toFixed(2);
+  const first = [['A', c.A, ['AW', 'AP'], L2.A, true], ['notA', 1 - c.A, ['FD', 'CN'], L2.notA, false]];
+  const second = [['AW', 'A', c.B1, L2.human, true], ['AP', 'A', 1 - c.B1, L2.machine, false], ['FD', 'notA', c.B2, L2.human, true], ['CN', 'notA', 1 - c.B2, L2.machine, false]];
+  const k = (keys) => keys.map((x) => `k-${x}`).join(' ');
+  let g = `<text x="${X0}" y="16" class="tl-h">${esc(c.steps[0])}</text><text x="${XA + 24}" y="16" class="tl-h">${esc(c.steps[1])}</text><text x="${XL + 12}" y="16" class="tl-h">${esc(c.steps[2])}</text>`;
+  for (const [id, p, keys, name, up] of first) {
+    g += `<path class="tl-b ${k(keys)}" d="${curve(X0, 183, XA, YA[id])}" stroke-width="${sw(p)}"/>`;
+    g += `<text class="tl-n ${k(keys)}" x="${XA - 14}" y="${up ? YA[id] - 16 : YA[id] + 28}" text-anchor="end">${esc(name)} <tspan class="tl-p">${pct(p, s)}</tspan></text>`;
+  }
+  for (const [key, from, p, name, up] of second) {
+    const y = YL[key]; const x = sc(s, key);
+    g += `<path class="tl-b ${k([key])}" d="${curve(XA, YA[from], XL, y)}" stroke-width="${sw(w[key])}"/>`;
+    g += `<text class="tl-n ${k([key])}" x="${XL - 14}" y="${up ? y - 14 : y + 26}" text-anchor="end">${esc(name)} <tspan class="tl-p">${pct(p, s)}</tspan></text>`;
+    const bw = (w[key] / max) * BAR;
+    g += `<g class="tl-leaf ${k([key])}" data-s="${key}" tabindex="0"><rect class="tl-hit" x="${XL}" y="${y - 30}" width="${W - XL}" height="46"/><text class="tl-s" x="${XL + 12}" y="${y - 12}">${esc(x.name)}</text><rect class="fsx-s-${key} tl-bar" x="${XL + 12}" y="${y - 4}" width="${bw.toFixed(1)}" height="9" rx="2"/><text class="tl-w" x="${(XL + 24 + bw).toFixed(1)}" y="${y + 5}">${x.weight}%</text></g>`;
+  }
+  g += `<circle class="tl-dot" cx="${X0}" cy="183" r="5"/><circle class="tl-dot k-AW k-AP" cx="${XA}" cy="${YA.A}" r="4"/><circle class="tl-dot k-FD k-CN" cx="${XA}" cy="${YA.notA}" r="4"/>`;
+  const svg = `<svg class="fsx-tree" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.fig)}">${g}</svg>`;
+  // the same tree, as a list, for a narrow screen
+  const list = `<div class="fsx-tree-m">${first.map(([id, p, , name]) => `<div class="ftm-g"><b>${esc(name)} <em>${pct(p, s)}</em></b>${second.filter((r) => r[1] === id).map(([key, , q, label]) => { const x = sc(s, key); return `<div class="ftm-r" data-s="${key}"><span>${esc(label)} ${pct(q, s)}</span><b>${esc(x.name)}</b><i><s class="fsx-s-${key}" style="width:${((w[key] / max) * 100).toFixed(1)}%"></s></i><em>${x.weight}%</em></div>`; }).join('')}</div>`).join('')}</div>`;
+  return sec('chain', c.kicker, c.title, c.lead, fig(c.fig, c.sub, svg + list, `${c.products}. ${c.source}`) + `<p class="fsx-note">${esc(c.conclusion)}</p>`);
 }
 
 const QUAD = { 'low-high': 0, 'high-high': 1, 'low-low': 2, 'high-low': 3 };

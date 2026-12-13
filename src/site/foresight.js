@@ -29,10 +29,14 @@ function wire(root) {
   root.querySelectorAll('.fsx-q').forEach((q) => q.addEventListener('click', () => open(q.dataset.s, true)));
   if (tabs[0]) open(tabs[0].dataset.s, false);
   // the chain, the weights bar and the table: one scenario lit everywhere it appears
-  const light = (key) => root.querySelectorAll('.fsx-ch-row[data-s], .fsx-wseg[data-s], .fsx-tb [data-s]').forEach((el) => {
-    el.classList.toggle('is-lit', !!key && el.dataset.s === key); el.classList.toggle('is-dim', !!key && el.dataset.s !== key);
-  });
-  root.querySelectorAll('.fsx-ch-row, .fsx-wseg, .fsx-tb [data-s]').forEach((el) => {
+  const tree = root.querySelector('.fsx-tree');
+  const light = (key) => {
+    root.querySelectorAll('.ftm-r[data-s], .fsx-wseg[data-s], .fsx-tb [data-s]').forEach((el) => {
+      el.classList.toggle('is-lit', !!key && el.dataset.s === key); el.classList.toggle('is-dim', !!key && el.dataset.s !== key);
+    });
+    if (tree) { if (key) tree.dataset.on = key; else delete tree.dataset.on; } // the tree picks out the whole path
+  };
+  root.querySelectorAll('.tl-leaf, .ftm-r, .fsx-wseg, .fsx-tb [data-s]').forEach((el) => {
     el.addEventListener('mouseenter', () => light(el.dataset.s));
     el.addEventListener('focus', () => light(el.dataset.s));
     el.addEventListener('mouseleave', () => light(null));

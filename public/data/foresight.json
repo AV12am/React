@@ -298,9 +298,9 @@
         "title": "Ланцюг ймовірностей",
         "lead": "Ваги сценаріїв не задаються напряму. Вони є добутком трьох названих параметрів методу, кожен з яких спирається на свідчення і в контрольних точках буде замінений спостережуваними даними.",
         "fig": "Два судження перемножуються в чотири ваги сценаріїв",
-        "sub": "Можливості щодо рідкісних подій (A), далі шлях до рішення за цих можливостей (B1, B2). Наведіть на гілку — з’явиться її добуток.",
+        "sub": "Товщина гілки — її частка ймовірності; наведіть на сценарій, щоб виділити його шлях.",
         "steps": [
-          "Крок 1 · Можливості",
+          "Крок 1 · Можливості щодо рідкісних подій",
           "Крок 2 · Шлях до рішення",
           "Вага сценарію"
         ],
@@ -308,12 +308,12 @@
         "B1": 0.64,
         "B2": 0.44,
         "labels": {
-          "A": "ШІ експертного рівня щодо рідкісних подій",
-          "notA": "Обмежений ШІ щодо рідкісних подій",
-          "human": "Людський контроль",
-          "machine": "Довіра до машини"
+          "A": "ШІ експертного рівня",
+          "notA": "Обмежений ШІ",
+          "human": "людський контроль",
+          "machine": "довіра до машини"
         },
-        "products": "Ваги — добутки вздовж кожного шляху",
+        "products": "Вага сценарію — добуток ймовірностей уздовж його шляху",
         "source": "Джерело: судження Reaction; параметри обґрунтовано в підрозділах 5.1–5.3 PDF.",
         "conclusion": "«Посилене спостереження» — найімовірніше окреме майбутнє, але два майбутні з ШІ експертного рівня разом мають 55%, а два майбутні з довірою до машини — 45%."
       },
@@ -925,9 +925,9 @@
           "title": "Probability chain",
           "lead": "The scenario weights are not set directly. They are the product of three named method parameters, each anchored in evidence and each to be replaced by observed data at the checkpoints.",
           "fig": "Two judgements multiply into four scenario weights",
-          "sub": "Capability on rare events (A), then the route to decision given capability (B1, B2). Point at a branch to see its product.",
+          "sub": "A branch is as thick as its share of probability; point at a scenario to pick out its path.",
           "steps": [
-            "Step 1 · Capability",
+            "Step 1 · Capability on rare events",
             "Step 2 · Route to decision",
             "Scenario weight"
           ],
@@ -935,12 +935,12 @@
           "B1": 0.64,
           "B2": 0.44,
           "labels": {
-            "A": "Expert-level AI on rare events",
-            "notA": "Limited AI on rare events",
-            "human": "Human-gated",
-            "machine": "Machine-trusted"
+            "A": "Expert-level AI",
+            "notA": "Limited AI",
+            "human": "human-gated",
+            "machine": "machine-trusted"
           },
-          "products": "Weights are products along each path",
+          "products": "A scenario’s weight is the product of the probabilities along its path",
           "source": "Source: Reaction judgement; parameters argued in sections 5.1–5.3 of the PDF.",
           "conclusion": "Augmented Watch is the most likely single future, but the two futures with expert-level AI together hold 55% and the two machine-trusted futures together hold 45%."
         },

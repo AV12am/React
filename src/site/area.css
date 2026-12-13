@@ -670,25 +670,6 @@ dialog.ed::backdrop{background:rgba(0,0,0,0.6)}
 .fsx-ticks em{font-style:normal}
 .fsx-jc{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--ink-2)}
 .fsx-dia{letter-spacing:0.1em;color:var(--ink);font-size:14px}
-/* the probability chain */
-.fsx-chain{display:flex;flex-direction:column;gap:14px}
-.fsx-ch-head{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,2.6fr);gap:18px}
-.fsx-ch-head span{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-3)}
-.fsx-ch-head span:nth-child(3){display:none}
-.fsx-ch-g{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,2.6fr);gap:18px;align-items:center}
-.fsx-ch-a{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--line-2);border-radius:10px;background:#0f0f0f}
-.fsx-ch-a::after{content:"";position:absolute;right:-19px;top:50%;width:18px;height:1px;background:var(--line-2)}
-.fsx-ch-a b{font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
-.fsx-ch-a em{font-style:normal;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--ink-2)}
-.fsx-ch-rs{display:flex;flex-direction:column;gap:6px;padding-left:14px;border-left:1px solid var(--line-2)}
-.fsx-ch-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.1fr) 150px;gap:14px;align-items:center;padding:10px 12px;border-radius:8px;outline:none;transition:background 200ms,opacity 200ms}
-.fsx-ch-row:hover,.fsx-ch-row:focus-visible,.fsx-ch-row.is-lit{background:#141414}
-.fsx-ch-b{font-size:13px;color:var(--ink-2)}
-.fsx-ch-w{height:14px;position:relative}
-.fsx-ch-w i{position:absolute;left:0;top:0;height:14px;border-radius:0 3px 3px 0}
-.fsx-ch-n{font-size:14px;color:var(--ink)}
-.fsx-ch-n b{font-weight:600}
-.fsx-ch-x{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:var(--ink-3);text-align:right}
 /* the scenarios: the matrix, the tabs, the scenario */
 .fsx-mx{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;gap:10px}
 .fsx-mx-y{grid-row:1;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3)}
@@ -768,11 +749,10 @@ dialog.ed::backdrop{background:rgba(0,0,0,0.6)}
 .fsx-thread{font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:var(--ink);padding-top:18px;border-top:1px solid var(--line-2);max-width:1040px}
 .fsx-end{display:flex;flex-direction:column;gap:18px;align-items:flex-start;margin-top:56px;padding-top:28px;border-top:2px solid #2a2a2a}
 .fsx-end p{font-size:13px;line-height:20px;color:var(--ink-2);max-width:760px}
-@media (max-width: 1100px){.fsx-stats--4{grid-template-columns:repeat(2,minmax(0,1fr))}.fsx-ol{grid-template-columns:repeat(2,minmax(0,1fr))}.fsx-ch-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.fsx-ch-x{text-align:left}}
+@media (max-width: 1100px){.fsx-stats--4{grid-template-columns:repeat(2,minmax(0,1fr))}.fsx-ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width: 900px){
   .fsx-cps,.fsx-points,.fsx-sc-cols,.fsx-stats--3{grid-template-columns:minmax(0,1fr)}
   .fsx-jhead{display:none}.fsx-j{grid-template-columns:24px minmax(0,1fr);gap:8px 12px}.fsx-jp,.fsx-jc{grid-column:2}.fsx-jc{flex-direction:row;gap:10px;align-items:center}
-  .fsx-ch-head{display:none}.fsx-ch-g{grid-template-columns:minmax(0,1fr);gap:8px}.fsx-ch-a::after{display:none}
   .fsx-mx-c{grid-template-columns:repeat(2,minmax(0,1fr))}.fsx-q{min-height:170px;padding:14px}.fsx-q p{max-width:100%;padding-bottom:40px}.fsx-q em{font-size:34px}.fsx-sq{right:14px;bottom:14px;width:calc(var(--side) * 44px);height:calc(var(--side) * 44px)}
   .fsx-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fsx-sc{padding:20px}
@@ -784,7 +764,6 @@ dialog.ed::backdrop{background:rgba(0,0,0,0.6)}
   .fsx-wbar{flex-direction:column;align-items:stretch}.fsx-wseg{flex-basis:auto !important;flex-direction:row;align-items:center;gap:10px}.fsx-wname{min-height:0;flex:1}.fsx-wbox{min-width:64px;text-align:right}
   .fsx-q p{display:none}.fsx-q{min-height:120px}
   .fsx-path li{grid-template-columns:72px minmax(0,1fr)}
-  .fsx-ch-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.fsx-ch-w{grid-column:1/-1;grid-row:2}.fsx-ch-b{grid-column:1/-1}
 }
 .fsx-sc[hidden]{display:none}
 .fsx-points li{align-content:start}
@@ -845,3 +824,43 @@ dialog.ed::backdrop{background:rgba(0,0,0,0.6)}
 /* the cover sits in the card itself: its colour, no dividing line */
 .fsl-cover{background:transparent;border-left:0}
 @media (max-width: 700px){.fsl-cover{border-bottom:0;padding-top:14px}}
+/* the probability chain as a tree (figure 5.1) */
+.fsx-tree{display:block;width:100%;height:auto;overflow:visible}
+.fsx-tree .tl-h{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;fill:var(--ink-3)}
+.fsx-tree .tl-b{fill:none;stroke:#4a4a4a;stroke-linecap:round;transition:stroke 250ms,opacity 250ms}
+.fsx-tree .tl-n{font-size:13px;fill:var(--ink-2);transition:opacity 250ms}
+.fsx-tree .tl-p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;fill:var(--ink)}
+.fsx-tree .tl-dot{fill:var(--ink);transition:opacity 250ms}
+.fsx-tree .tl-leaf{cursor:default;outline:none;transition:opacity 250ms}
+.fsx-tree .tl-hit{fill:transparent}
+.fsx-tree .tl-s{font-size:14px;font-weight:600;fill:var(--ink)}
+.fsx-tree .tl-w{font-size:15px;font-weight:600;fill:var(--ink)}
+.fsx-tree .fsx-s-AW{fill:var(--s-AW)}.fsx-tree .fsx-s-AP{fill:var(--s-AP)}.fsx-tree .fsx-s-FD{fill:var(--s-FD)}.fsx-tree .fsx-s-CN{fill:var(--s-CN)}
+.fsx-tree[data-on] .tl-b,.fsx-tree[data-on] .tl-n,.fsx-tree[data-on] .tl-leaf,.fsx-tree[data-on] .tl-dot:not(:first-of-type){opacity:0.22}
+.fsx-tree[data-on=AW] .k-AW,.fsx-tree[data-on=AP] .k-AP,.fsx-tree[data-on=FD] .k-FD,.fsx-tree[data-on=CN] .k-CN{opacity:1}
+.fsx-tree[data-on=AW] .tl-b.k-AW,.fsx-tree[data-on=AP] .tl-b.k-AP,.fsx-tree[data-on=FD] .tl-b.k-FD,.fsx-tree[data-on=CN] .tl-b.k-CN{stroke:#d9d9d9}
+.fsx-tree-m{display:none}
+@media (max-width: 900px){
+  .fsx-tree{display:none}
+  .fsx-tree-m{display:flex;flex-direction:column;gap:18px}
+  .fsx-tree-m .ftm-g{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:2px solid #3a3a3a}
+  .fsx-tree-m .ftm-g>b{font-size:15px;font-weight:600;color:var(--ink);padding-bottom:6px}
+  .fsx-tree-m .ftm-g>b em{font-style:normal;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:400;color:var(--ink-2);margin-left:6px}
+  .fsx-tree-m .ftm-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line);transition:opacity 200ms}
+  .fsx-tree-m .ftm-r span{grid-column:1/-1;font-size:12px;color:var(--ink-3)}
+  .fsx-tree-m .ftm-r b{font-size:14px;font-weight:600;color:var(--ink)}
+  .fsx-tree-m .ftm-r em{font-style:normal;font-size:14px;font-weight:600;color:var(--ink);grid-row:2;grid-column:2}
+  .fsx-tree-m .ftm-r i{grid-column:1/-1;display:block;height:8px;background:#1b1b1b;border-radius:2px}
+  .fsx-tree-m .ftm-r s{display:block;height:8px;border-radius:2px;text-decoration:none}
+}
+@media (max-width: 1080px){.fsx-tree{display:none}.fsx-tree-m{display:flex;flex-direction:column;gap:18px}}
+@media (min-width: 901px) and (max-width: 1080px){.fsx-tree-m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .fsx-tree-m .ftm-g{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:2px solid #3a3a3a}
+  .fsx-tree-m .ftm-g>b{font-size:15px;font-weight:600;color:var(--ink);padding-bottom:6px}
+  .fsx-tree-m .ftm-g>b em{font-style:normal;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:400;color:var(--ink-2);margin-left:6px}
+  .fsx-tree-m .ftm-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+  .fsx-tree-m .ftm-r span{grid-column:1/-1;font-size:12px;color:var(--ink-3)}
+  .fsx-tree-m .ftm-r b{font-size:14px;font-weight:600;color:var(--ink)}
+  .fsx-tree-m .ftm-r em{font-style:normal;font-size:14px;font-weight:600;color:var(--ink);grid-row:2;grid-column:2}
+  .fsx-tree-m .ftm-r i{grid-column:1/-1;display:block;height:8px;background:#1b1b1b;border-radius:2px}
+  .fsx-tree-m .ftm-r s{display:block;height:8px;border-radius:2px;text-decoration:none}}
