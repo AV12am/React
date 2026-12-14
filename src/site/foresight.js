@@ -28,6 +28,22 @@ function wire(root) {
   });
   root.querySelectorAll('.fsx-q').forEach((q) => q.addEventListener('click', () => open(q.dataset.s, true)));
   if (tabs[0]) open(tabs[0].dataset.s, false);
+  // the cover at the top: a scenario's diamonds show its weight and gist beside them; a click opens it below
+  const cov = root.querySelector('.fsx-ind .fsc'); const note = root.querySelector('.fsx-cov-note');
+  if (cov && note) {
+    const hint = note.textContent; const items = Object.fromEntries([...root.querySelectorAll('.fsx-q')].map((q) => [q.dataset.s, q]));
+    const show = (key) => {
+      if (key) cov.dataset.on = key; else delete cov.dataset.on;
+      const q = items[key];
+      note.innerHTML = q ? `<b>${q.querySelector('b').textContent} · ${q.querySelector('em').textContent}</b>${q.querySelector('p')?.textContent || ''}` : hint;
+    };
+    cov.querySelectorAll('.fsc-q').forEach((g) => {
+      g.addEventListener('mouseenter', () => show(g.dataset.s)); g.addEventListener('focus', () => show(g.dataset.s));
+      g.addEventListener('mouseleave', () => show(null)); g.addEventListener('blur', () => show(null));
+      g.addEventListener('click', () => open(g.dataset.s, true));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(g.dataset.s, true); } });
+    });
+  }
   // the chain, the weights bar and the table: one scenario lit everywhere it appears
   const tree = root.querySelector('.fsx-tree');
   const light = (key) => {

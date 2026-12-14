@@ -6,8 +6,8 @@
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const L = {
-  uk: { loc: 'uk-UA', horizon: 'Горизонт', asof: 'Дані станом на', pdf: 'Повний текст · PDF', cite: 'Як цитувати', today: 'Сьогодні', toCp: (n) => `до наступної контрольної точки — ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'день' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'дні' : 'днів'}`, passed: 'перевірено', tab: 'Сценарії', product: 'добуток', weight: 'вага', open: 'Відкрити форсайт', back: '← Форсайт', checks: 'Контрольні точки', cover: 'Обкладинка: чотири майбутні на двох осях, кожен ромб — один відсоток ваги' },
-  en: { loc: 'en-GB', horizon: 'Horizon', asof: 'Data as of', pdf: 'Full text · PDF', cite: 'Cite as', today: 'Today', toCp: (n) => `${n} ${n === 1 ? 'day' : 'days'} to the next checkpoint`, passed: 'checked', tab: 'Scenarios', product: 'product', weight: 'weight', open: 'Open the foresight', back: '← Foresight', checks: 'Checkpoints', cover: 'Cover: four futures on two axes, each diamond one per cent of weight' },
+  uk: { loc: 'uk-UA', horizon: 'Горизонт', asof: 'Дані станом на', pdf: 'Повний текст · PDF', cite: 'Як цитувати', today: 'Сьогодні', toCp: (n) => `до наступної контрольної точки — ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'день' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'дні' : 'днів'}`, passed: 'перевірено', tab: 'Сценарії', product: 'добуток', weight: 'вага', open: 'Відкрити форсайт', covHint: 'Наведіть на сценарій — з’явиться його вага й суть; клік відкриває сценарій нижче.', back: '← Форсайт', checks: 'Контрольні точки', cover: 'Обкладинка: чотири майбутні на двох осях, кожен ромб — один відсоток ваги' },
+  en: { loc: 'en-GB', horizon: 'Horizon', asof: 'Data as of', pdf: 'Full text · PDF', cite: 'Cite as', today: 'Today', toCp: (n) => `${n} ${n === 1 ? 'day' : 'days'} to the next checkpoint`, passed: 'checked', tab: 'Scenarios', product: 'product', weight: 'weight', open: 'Open the foresight', covHint: 'Point at a scenario to see its weight and gist; a click opens it below.', back: '← Foresight', checks: 'Checkpoints', cover: 'Cover: four futures on two axes, each diamond one per cent of weight' },
 };
 export const lab = (s) => L[s.lang] || L.en;
 const DAY = 86400000;
@@ -36,11 +36,12 @@ export function indicatorsHtml(s, now = Date.now()) {
     const done = t(c.date) < now;
     return `<div class="fsx-cp${done ? ' is-done' : ''}"><span class="fsx-cp-h"><i></i><b>${esc(c.label)}</b><span>${c.date.endsWith('12-31') && c === ind.checkpoints[ind.checkpoints.length - 1] ? new Date(t(c.date)).getUTCFullYear() : shortDate(c.date, s)}${done ? ` · ${l.passed}` : ''}</span></span><ul>${items.map(chip).join('')}</ul></div>`;
   }).join('');
-  return `<section class="fsx-ind" aria-labelledby="fsx-ind-t">
+  return `<section class="fsx-ind" aria-labelledby="fsx-ind-t"><div class="fsx-ind-l">
 <div class="fsx-ind-top"><span class="fsx-k" id="fsx-ind-t">${esc(ind.title)}</span>${next ? `<span class="fsx-ind-next">${esc(l.toCp(days))}</span>` : ''}</div>
 <div class="fsx-tl" aria-hidden="true"><span class="fsx-tl-fill" style="width:${at(now).toFixed(1)}%"></span>${ind.checkpoints.map((c) => `<i class="fsx-tl-cp" style="left:${at(t(c.date)).toFixed(1)}%"></i>`).join('')}<span class="fsx-tl-now" style="left:${at(now).toFixed(1)}%"><em>${l.today}</em></span></div>
 <div class="fsx-cps">${cols}</div>
 <p class="fsx-ind-lead">${esc(ind.lead)} <span class="fsx-ind-key">${Object.entries(ind.params).map(([k, v]) => `<span class="fsx-p-${esc(k)}"><i></i>${esc(v)}</span>`).join('')}</span></p>
+</div><div class="fsx-ind-r">${coverSvg(s)}<p class="fsx-cov-note" aria-live="polite">${esc(l.covHint)}</p></div>
 </section>`;
 }
 
@@ -192,7 +193,8 @@ export function coverSvg(s) {
     const cx = (cols[0] + cols[4]) / 2;
     const lines = split(x.name);
     g += top ? label(lines, cx, 412 - (rows - 1) * step - 21, true) : label(lines, cx, 472 + (rows - 1) * step + 33, false);
-    return `<g class="fsc-q" data-s="${x.key}">${g}</g>`;
+    const y0 = top ? 412 - (rows - 1) * step - 52 : 460; const y1 = top ? 424 : 472 + (rows - 1) * step + 52;
+    return `<g class="fsc-q" data-s="${x.key}" tabindex="0" role="button" aria-label="${esc(x.name)} ${x.weight}%"><rect class="fsc-hit" x="${cols[0] - 16}" y="${y0}" width="${cols[4] - cols[0] + 32}" height="${y1 - y0}"/>${g}</g>`;
   };
   return `<svg class="fsc" viewBox="96 120 640 640" role="img" aria-label="${esc(lab(s).cover)}">
 <path d="M413 135V748M106 442H720" stroke="#3a3a3a" stroke-width="1" fill="none"/>

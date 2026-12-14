@@ -865,3 +865,16 @@ dialog.ed::backdrop{background:rgba(0,0,0,0.6)}
   .fsx-tree-m .ftm-r i{grid-column:1/-1;display:block;height:8px;background:#1b1b1b;border-radius:2px}
   .fsx-tree-m .ftm-r s{display:block;height:8px;border-radius:2px;text-decoration:none}}
 .fsx-big{font-size:clamp(17px,1.45vw,20px);line-height:1.6;color:var(--ink-2)}
+/* the signposts on the left, the cover's picture on the right — interactive */
+.fsx-ind{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+.fsx-ind-l{display:flex;flex-direction:column;gap:14px;min-width:0}
+.fsx-ind-r{display:flex;flex-direction:column;gap:10px;align-items:center;position:sticky;top:90px}
+.fsx-ind-r .fsc{width:100%;max-width:460px}
+@media (min-width: 901px){.fsx-ind .fsx-cps{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+.fsc-hit{fill:transparent}
+.fsc-q{cursor:pointer;outline:none;transition:opacity 250ms}
+.fsc[data-on] .fsc-q{opacity:0.22}
+.fsc[data-on=AW] .fsc-q[data-s=AW],.fsc[data-on=AP] .fsc-q[data-s=AP],.fsc[data-on=FD] .fsc-q[data-s=FD],.fsc[data-on=CN] .fsc-q[data-s=CN]{opacity:1}
+.fsx-cov-note{min-height:66px;max-width:460px;font-size:13px !important;line-height:20px;color:var(--ink-3);text-align:left !important;hyphens:manual !important}
+.fsx-cov-note b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+@media (max-width: 1100px){.fsx-ind{grid-template-columns:minmax(0,1fr)}.fsx-ind-r{position:static;order:-1}.fsx-ind-r .fsc{max-width:380px}}
