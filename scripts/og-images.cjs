@@ -27,7 +27,7 @@ const CARDS = {
   screenplay: ['Product', 'SCREENPLAY', 'The space of scenarios: wars, the economy, technology and politics — the year ahead as a map.', 'survey'],
   situation: ['Product', 'SITUATION', 'Dashboards on countries, companies and sectors — indicators, trends, a map, a link graph.', 'survey'],
   forecasts: ['Main work', 'Forecasts', 'What will happen, and when — with a probability, a date to check it against and a public record.', 'ledger'],
-  foresight: ['Reaction Foresight 01', 'AI and Intelligence Analysis to 2032', 'Four weighted futures, ten dated signposts and two checkpoints — free and in full.', 'fan'],
+  foresight: ['Foresight', 'AI and Intelligence Analysis to 2032', 'Four weighted futures, ten dated signposts and two checkpoints — free and in full.', 'fan'],
   about: ['Company', 'About', 'An independent analytical project working with open sources.', 'seal'],
   careers: ['Company', 'Careers', 'A permanent role or expert collaboration.', 'seal'],
   contact: ['Company', 'Contact', 'Tell us what you need to find out.', 'seal'],

@@ -154,7 +154,7 @@ export function studyHtml(s, now = Date.now()) {
   const l = lab(s);
   return `<article class="fsx" id="${esc(s.id)}" lang="${esc(s.lang || 'en')}" data-no-i18n>
 <a class="fsx-back" href="/foresight">${l.back}</a>
-<header class="fsx-head"><span class="fsx-k">Reaction Foresight ${esc(s.number || '')} · ${esc(monthYear(s.published, s))}</span>
+<header class="fsx-head"><span class="fsx-k">${esc(monthYear(s.published, s))}</span>
 <h1>${esc(s.title)}</h1>${s.subtitle ? `<p class="fsx-subt">${esc(s.subtitle)}</p>` : ''}
 <div class="fsx-meta"><span>${l.horizon} · ${esc(s.horizon)}</span><span>${l.asof} ${longDate(s.asof || s.published, s)}</span>${pdfBtn(s)}</div></header>
 ${indicatorsHtml(s, now)}
@@ -206,7 +206,7 @@ ${S.items.map(block).join('')}</svg>`;
 export function cardHtml(s) {
   const l = lab(s); const href = `/foresight?s=${encodeURIComponent(s.id)}`;
   return `<article class="fsl-card" lang="${esc(s.lang || 'en')}" data-no-i18n>
-<div class="fsl-txt"><span class="fsx-k">Reaction Foresight ${esc(s.number || '')} · ${esc(monthYear(s.published, s))} · ${l.horizon} ${esc(s.horizon)}</span>
+<div class="fsl-txt"><span class="fsx-k">${esc(monthYear(s.published, s))} · ${l.horizon} ${esc(s.horizon)}</span>
 <h2><a href="${href}">${esc(s.title)}</a></h2>${s.subtitle ? `<p class="fsl-sub">${esc(s.subtitle)}</p>` : ''}
 <div class="fsl-row"><ul class="fsl-w">${s.scenarios.items.map((x) => `<li><i class="fsx-s-${x.key}"></i><b>${x.weight}%</b>${esc(x.name)}</li>`).join('')}</ul><span class="fsl-open">${l.open} <span class="ar">→</span></span></div></div>
 <div class="fsl-cover">${coverSvg(s)}</div>
