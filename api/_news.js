@@ -102,6 +102,17 @@ async function articleText(url) {
   } catch { return ''; }
 }
 
+// A feed that gives only a headline (or a line under it) leaves the model one fact to retell — one sentence.
+// Such a news is read from its own page first, so that its retelling has the two or three sentences of the rest.
+export const THIN = 300;
+async function fuller(x) {
+  const own = String(x.text || '').replace(/\s+/g, ' ').trim();
+  if (own.length >= THIN || !x.url || left() < 45000) return x;
+  const page = (await articleText(x.url)).split('\n').filter((t) => !/cookie|subscribe|newsletter|підпис|передплат|подпис|реклам|telegram|телеграм|©|всі права|все права|all rights|читайте також|читайте также|read more/i.test(t)).join('\n');
+  // The page's paragraphs are taken only when they add to what the feed gave (not a cookie notice or a menu).
+  return page.length > own.length + 120 ? { ...x, text: `${own}\n${page.slice(0, 1200)}` } : x;
+}
+
 // The model's free allowance is counted per day (it renews at 00:00 UTC). Once it is spent, nothing more is asked
 // that day — every further call fails at once instead of costing a round trip; a passing fault (a 5xx, a timeout)
 // is asked once more. A refusal of the request itself (400, 403) is not asked again.
@@ -544,7 +555,7 @@ export async function makeIssue(now = Date.now()) {
   };
   const [pictured, uk, leadRu, leadUa] = await Promise.all([
     Promise.all(picked.map((l) => Promise.all(l.map(withImage)))),
-    Promise.all(picked.map((l) => summarize(l))),
+    Promise.all(picked.map(async (l) => summarize(await Promise.all(l.map(fuller))))),
     lead('ru'),
     lead('ua'),
   ]);
