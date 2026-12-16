@@ -637,7 +637,7 @@ dialog.ed::backdrop{background:rgba(0,0,0,0.6)}
 .fsx-wbox{display:block;height:36px;line-height:36px;padding:0 10px;font-size:13px;font-weight:600;border-radius:3px;color:#0a0a0a}
 .fsx-wseg[data-s=AW] .fsx-wbox{background:var(--s-AW)}.fsx-wseg[data-s=AP] .fsx-wbox{background:var(--s-AP)}
 .fsx-wseg[data-s=FD] .fsx-wbox{background:var(--s-FD);color:#f2f2f2}.fsx-wseg[data-s=CN] .fsx-wbox{background:var(--s-CN);color:#f2f2f2}
-.is-dim{opacity:0.35}
+.fsx-wseg.is-dim,.ftm-r.is-dim,.fsx-tb .is-dim{opacity:0.35}
 .fsx-stats{display:grid;gap:0 28px}
 .fsx-stats--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .fsx-stats--3{grid-template-columns:repeat(3,minmax(0,1fr))}
