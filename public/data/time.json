@@ -1169,7 +1169,7 @@
         }
       ],
       "p": 0.1921,
-      "status": "open",
+      "status": "not",
       "pdf": "/time/Reaction-Brief-04-NBU-key-rate.pdf",
       "conclusion": "Четверте поспіль підвищення ставки у грудні малоймовірне — 19,21%. НБУ піднімав ставку тричі: у липні до 15,5%, у вересні до 16%, у жовтні до 16,5%. Власний прогноз банку передбачає, що цей рівень збережеться до ІІ кварталу 2027 року. Жовтнева інфляція — 11,0% за рік, базова 9,7% — прискорилася, але, за оцінкою самого НБУ, була близькою до його прогнозу. Грудневе рішення ухвалюють без нового макропрогнозу, тому для підвищення потрібен новий аргумент: інфляція за листопад помітно вища за прогнозну траєкторію або тиск на валютному ринку. Якщо збігаються обидва чинники, шанс зростає до 60,00%.",
       "scenTitle": "Сценарії · рівень 1 · шанс підвищення в кожному",
@@ -1425,8 +1425,20 @@
         },
         "position": "The analysis proceeds from N3 — “hold, forecast confirmed” (48.14%): the NBU keeps 16.5% and repeats that it will hold the rate until the second quarter of 2027. This matches its October forecast and the fact that the three previous hikes have not yet taken full effect. N2 (32.64%) — a hold with a direct signal of readiness to hike in January — becomes the baseline if November inflation exceeds the forecast while the FX market stays calm. N1 — a hike (19.21%) requires both higher inflation and pressure on the hryvnia: the exchange rate channel is the strongest one in Ukraine.",
         "limits": "Limitations: the bands for November inflation are Reaction’s calculation; the NBU publishes no monthly forecast. The October vote split is known from a secondary account. The war can change conditions faster than the tree reflects: strikes on energy and ports, decisions on external financing.",
-        "next": "Next review: after Ukrstat’s November inflation data (≈ 10 December)."
-      }
+        "next": "Next review: after Ukrstat’s November inflation data (≈ 10 December).",
+        "updates": [
+          {
+            "date": "2026-12-17",
+            "text": "Checked on 17 December: the event did not happen — the NBU Board kept the key rate at 16.5% after three hikes in a row. The forecast is scored against its published probability of 19.21% (Brier 0.037)."
+          }
+        ]
+      },
+      "updates": [
+        {
+          "date": "2026-12-17",
+          "text": "Перевірено 17 грудня: подія не сталася — Правління НБУ зберегло облікову ставку на рівні 16,5% після трьох підвищень поспіль. Прогноз оцінено за опублікованою ймовірністю 19,21% (Brier 0,037)."
+        }
+      ]
     },
     {
       "id": "brief-05",
