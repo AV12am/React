@@ -122,7 +122,9 @@ export function briefHtml(b, { name = '', appUrl = '', extra = '' } = {}) {
     ${s.total > s.items.length ? `<tr><td style="padding:8px 0 0;font:13px ${SERIF};color:#7a7872">… і ще ${s.total - s.items.length}</td></tr>` : ''}`).join('')
     + (extra && quiet.length ? `<tr><td style="padding:14px 0 0;font:13px/19px ${SERIF};color:#9a9892">Без змін: ${quiet.map((s) => esc(s.title.toLowerCase())).join(', ')}.</td></tr>` : '');
   const until = new Date(b.until).toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
-  const mark = appUrl ? `<img src="${esc(appUrl.replace(/\/$/, ''))}/icons/brief-mark.png" width="52" height="52" alt="" style="display:block;border:0;outline:none">` : '<span style="font:26px/52px Arial,sans-serif;color:#8a8a8a">◆</span>';
+  // The mark carries its own dark ground: a mail app in dark mode may invert the header to light, and a
+  // transparent light mark would fade into it. ?v= changes when the picture does (mail proxies keep it).
+  const mark = appUrl ? `<img src="${esc(appUrl.replace(/\/$/, ''))}/icons/brief-mark.png?v=2" width="52" height="52" alt="" style="display:block;border:0;outline:none">` : '<span style="font:26px/52px Arial,sans-serif;color:#8a8a8a">◆</span>';
   return `<!doctype html><html><body style="margin:0;background:#e9e7e3">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e9e7e3"><tr><td align="center" style="padding:24px 12px">
   <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff">
