@@ -19,7 +19,7 @@ export const SERVICES = {
     products: [
       {
         id: 'verification-note',
-        name: t('Verification Note', 'Верифікаційна довідка'),
+        name: t('Verification Note', 'Довідка з перевірки фактів'),
         who: t('Newsrooms, corporate communications, risk teams — when you need to know quickly whether it is true.', 'Редакції, комунікації компаній, відділи ризиків — коли треба швидко знати, чи це правда.'),
         question: t('Does the claim, the document, the photo or the video hold up?', 'Чи підтверджується твердження, документ, фото чи відео?'),
         gets: t('A verdict — Confirmed, Partly confirmed, Not supported or Unverifiable — with a level of confidence.', 'Вердикт — «Підтверджено», «Частково», «Не підтверджено» або «Неможливо перевірити» — з рівнем довіри.'),
@@ -37,7 +37,7 @@ export const SERVICES = {
       },
       {
         id: 'situation-profile',
-        name: t('Situation Profile', 'Профіль ситуації'),
+        name: t('Situation Profile', 'Ситуаційна довідка'),
         who: t('Executives, lawyers and analysts who need to understand an event or a topic fast.', 'Керівники, юристи, аналітики, яким треба швидко зрозуміти подію чи тему.'),
         question: t('What happened, who is involved, what is known for certain — and what comes next?', 'Що сталося, хто задіяний, що відомо напевно і що далі?'),
         gets: t('A verified timeline, a map of the actors, the known and the unknown, the implications.', 'Перевірену хронологію, карту учасників, «відомо / невідомо», наслідки.'),
@@ -55,7 +55,7 @@ export const SERVICES = {
       },
       {
         id: 'weekly-monitor',
-        name: t('Weekly Monitor', 'Щотижневий монітор'),
+        name: t('Weekly Monitor', 'Тижневий огляд'),
         who: t('Companies and funds with a standing topic or region of interest.', 'Компанії й фонди з постійною темою чи регіоном інтересу.'),
         question: t('What changed this week — and does it change our decisions?', 'Що змінилось за тиждень і чи це змінює наші рішення?'),
         gets: t('Five to seven verified developments with why each matters, a signal panel, and what to expect next week.', '5–7 перевірених подій із «чому це важливо», сигнальна панель, що чекати наступного тижня.'),
@@ -119,7 +119,7 @@ export const SERVICES = {
       },
       {
         id: 'risk-watchlist',
-        name: t('Risk Watchlist', 'Перелік ризиків'),
+        name: t('Risk Watchlist', 'Список спостереження'),
         who: t('Companies working in several markets that need to watch them all together.', 'Компанії з кількома ринками — стежити за ними всіма разом.'),
         question: t('Where did the risk grow this month, where did it fall — and is it time to act?', 'Де за місяць ризик зріс, де впав, і чи прийшов час діяти?'),
         gets: t('A table of countries with the change in risk (▲▼), the three moves of the month that matter, the signals for the month ahead.', 'Таблицю країн зі зміною ризику (▲▼), три головні зсуви місяця, сигнали на наступний місяць.'),
