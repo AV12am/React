@@ -1987,6 +1987,442 @@
         },
         "position": "The analysis proceeds from N3 — “fall or unchanged” (35.50%): it is the single most likely outcome, even though a rise prevails overall — N1 (29.58%) and N2 (34.92%) together give 64.50%. This is the core of the forecast: the market will most likely rise, but weakly, and when it does not, a fall is the most frequent single result. The position shifts to N1 if the Fed hikes on 9 December with no new signals and CPI on 10 December does not exceed expectations."
       }
+    },
+    {
+      "id": "brief-08",
+      "no": 8,
+      "lang": "uk",
+      "topic": "Війна в Україні",
+      "short": "Святкові перемир’я",
+      "question": "Чи минуть три святкові перемир’я без масованого удару по Україні?",
+      "confidence": "низький",
+      "resolves": "Подія сталася, якщо в жодному з трьох періодів перемир’я — 24–26 грудня, 31 грудня – 2 січня і 6–8 січня (за київським часом) — Росія не запустить за одну атаку 50 і більше ударних дронів і ракет за даними Повітряних сил ЗСУ; бої на лінії фронту не враховуються.",
+      "published": "2026-12-18",
+      "check": "2027-01-09",
+      "milestones": [
+        {
+          "label": "Вікно 1 · 24–26.12",
+          "date": "2026-12-24"
+        },
+        {
+          "label": "Вікно 2 · 31.12–02.01",
+          "date": "2026-12-31"
+        },
+        {
+          "label": "Вікно 3 · 06–08.01",
+          "date": "2027-01-06"
+        }
+      ],
+      "p": 0.5549,
+      "range": [
+        0.5385,
+        0.5714
+      ],
+      "status": "open",
+      "pdf": "/time/Reaction-Brief-08-Holiday-truces.pdf",
+      "conclusion": "Три святкові перемир’я, імовірніше, минуть без масованого удару — 55,49%, але запас невеликий. Оцінка спирається на три попередні перемир’я, оголошені Росією: Різдво 2023 року, Великдень і травень 2025-го. Щоразу на час тиші Росія не запускала масованих ударів углиб України, хоча бої на фронті тривали; після Великоднього перемир’я тієї ж ночі прилетіли 96 дронів і три ракети. Цього разу періоди погоджено за участі США, а Міноборони РФ оголосило їх публічно. Проте військові параметри ще не узгоджені, а Кремль пообіцяв «негайну відповідь» на удари в Чорному морі. Найвразливіше — перше вікно: якщо воно витримає, шанс на всі три зростає до 70,35%.",
+      "scenTitle": "Сценарії першого вікна · шанс на всі три",
+      "chanceLabel": "Усі три без удару",
+      "scenarios": [
+        {
+          "id": "W1",
+          "name": "Перше вікно витримане · масованих атак немає",
+          "short": "перше вікно витримане",
+          "p": 0.7889,
+          "chance": 0.7035,
+          "variants": 3
+        },
+        {
+          "id": "W2",
+          "name": "Перше вікно зірване · атака на 50+ дронів і ракет",
+          "short": "перше вікно зірване",
+          "p": 0.2111,
+          "chance": 0,
+          "variants": 2
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "N1",
+          "name": "Усі три без удару",
+          "p": 0.5549,
+          "paths": 1,
+          "event": true,
+          "base": true
+        },
+        {
+          "id": "N2",
+          "name": "Зірвано одне вікно",
+          "p": 0.2897,
+          "paths": 2
+        },
+        {
+          "id": "N3",
+          "name": "Зірвано два або три",
+          "p": 0.1553,
+          "paths": 2
+        }
+      ],
+      "paths": [
+        {
+          "h": "W1",
+          "steps": [],
+          "p": 0.5549,
+          "n": "N1"
+        },
+        {
+          "h": "W1",
+          "steps": [],
+          "p": 0.1931,
+          "n": "N2"
+        },
+        {
+          "h": "W1",
+          "steps": [],
+          "p": 0.0409,
+          "n": "N3"
+        },
+        {
+          "h": "W2",
+          "steps": [],
+          "p": 0.0966,
+          "n": "N2"
+        },
+        {
+          "h": "W2",
+          "steps": [],
+          "p": 0.1144,
+          "n": "N3"
+        }
+      ],
+      "signals": {
+        "up": [
+          "військові параметри перемир’я узгоджено до 24 грудня",
+          "у ніч на 24 грудня запущено менше 25 дронів і ракет",
+          "обмін полоненими проходить у дні перемир’я"
+        ],
+        "down": [
+          "удари в Чорному морі або по НПЗ у дні перемир’я",
+          "Москва чи Київ змінюють дати або умови після 18 грудня"
+        ]
+      },
+      "position": "Аналіз ведеться з позиції «усі три без удару» (55,49%): це найімовірніший окремий результат. Ризик зосереджено на старті: якщо перше вікно 24–26 грудня витримає, шанс на всі три зростає до 70,35%; якщо його зірвуть, найчастішим наслідком стане «зірвано два або три» (54,26% таких випадків). Позиція зміститься до «зірвано одне вікно», якщо в дні тиші хтось вдарить у Чорному морі: Кремль заздалегідь назвав це підставою для «негайної відповіді».",
+      "limits": "Параметри методу: поріг масованого удару — 50 дронів і ракет за атаку; правило Лапласа (+1 успіх, +1 невдача); дві оцінки — за перемир’ями і за добами — з рівною вагою. Діапазон 53,85–57,14% — оцінки окремо. За порогу 25 дронів і ракет оцінка падає до 20,40%. Періоди Міноборони РФ закінчуються о 23:01 за київським часом, на годину раніше за українські. ЗМІ — лише для дат і хронології.",
+      "next": "Наступний перегляд: 24 грудня.",
+      "sources": [
+        {
+          "title": "Міноборони РФ. Заява про три періоди припинення вогню (у переказі ЗМІ), 14.12.2026",
+          "grade": "B2"
+        },
+        {
+          "title": "Президент України. Вечірнє звернення: параметри припинення вогню на свята, 14.12.2026",
+          "grade": "A2"
+        },
+        {
+          "title": "Повітряні сили ЗСУ. Звіти про атаки 21.04.2025, 08–10.05.2025, 01.12.2026 (у переказі ЗМІ)",
+          "grade": "B2"
+        },
+        {
+          "title": "OSW. Three days of calm in Ukrainian skies, 13.05.2025",
+          "grade": "B1"
+        },
+        {
+          "title": "Головнокомандувач ЗСУ: 2 935 порушень великоднього перемир’я (через Президента), 20.04.2025",
+          "grade": "B2"
+        },
+        {
+          "title": "Речник Кремля: умова щодо Чорного моря (у переказі ЗМІ), 17.12.2026",
+          "grade": "B2"
+        }
+      ],
+      "en": {
+        "pdf": "/time/Reaction-Brief-08-Holiday-truces-EN.pdf",
+        "topic": "War in Ukraine",
+        "short": "Holiday truces",
+        "question": "Will the three holiday truces pass without a massed strike on Ukraine?",
+        "confidence": "low",
+        "resolves": "Resolves YES if in none of the three truce periods — 24–26 December, 31 December – 2 January and 6–8 January (Kyiv time) — Russia launches 50 or more attack drones and missiles in a single attack, per the Ukrainian Air Force; fighting on the front line does not count.",
+        "milestones": [
+          {
+            "label": "Window 1 · 24–26 Dec",
+            "date": "2026-12-24"
+          },
+          {
+            "label": "Window 2 · 31 Dec–2 Jan",
+            "date": "2026-12-31"
+          },
+          {
+            "label": "Window 3 · 6–8 Jan",
+            "date": "2027-01-06"
+          }
+        ],
+        "conclusion": "The three holiday truces will more likely than not pass without a massed strike — 55.49%, but the margin is thin. The estimate rests on the three earlier truces Russia declared: Orthodox Christmas 2023, Easter and May 2025. Each time Russia launched no massed strikes deep into Ukraine during the pause, while fighting on the front went on; the night the Easter truce ended, 96 drones and three missiles followed. This time the periods were agreed with US involvement and announced publicly by Russia’s Defence Ministry. Yet the military parameters are still not agreed, and the Kremlin has promised an “immediate response” to strikes in the Black Sea. The weakest point is the first window: if it holds, the chance of all three rises to 70.35%.",
+        "scenTitle": "First-window scenarios · chance of all three",
+        "chanceLabel": "All three without a strike",
+        "scenarios": [
+          {
+            "id": "W1",
+            "name": "First window holds · no massed attacks",
+            "short": "first window holds",
+            "p": 0.7889,
+            "chance": 0.7035,
+            "variants": 3
+          },
+          {
+            "id": "W2",
+            "name": "First window broken · an attack of 50+ drones and missiles",
+            "short": "first window broken",
+            "p": 0.2111,
+            "chance": 0,
+            "variants": 2
+          }
+        ],
+        "outcomes": [
+          {
+            "id": "N1",
+            "name": "All three without a strike",
+            "p": 0.5549,
+            "paths": 1,
+            "event": true,
+            "base": true
+          },
+          {
+            "id": "N2",
+            "name": "One window broken",
+            "p": 0.2897,
+            "paths": 2
+          },
+          {
+            "id": "N3",
+            "name": "Two or three broken",
+            "p": 0.1553,
+            "paths": 2
+          }
+        ],
+        "signals": {
+          "up": [
+            "military parameters of the truce agreed by 24 December",
+            "fewer than 25 drones and missiles launched on the night of 24 December",
+            "a prisoner exchange takes place on truce days"
+          ],
+          "down": [
+            "strikes in the Black Sea or on refineries during the truce",
+            "Moscow or Kyiv change the dates or terms after 18 December"
+          ]
+        },
+        "position": "The analysis proceeds from “all three without a strike” (55.49%): it is the single most likely outcome. The risk is concentrated at the start: if the first window, 24–26 December, holds, the chance of all three rises to 70.35%; if it is broken, the most frequent result becomes “two or three broken” (54.26% of such cases). The position shifts to “one window broken” if either side strikes in the Black Sea during a pause: the Kremlin has named that in advance as grounds for an “immediate response”.",
+        "limits": "Method parameters: massed-strike threshold — 50 drones and missiles per attack; Laplace rule (+1 success, +1 failure); two estimates — by truces and by days — weighted equally. Range 53.85–57.14% — each estimate alone. At a threshold of 25 drones and missiles the estimate falls to 20.40%. The Russian Defence Ministry’s periods end at 23:01 Kyiv time, an hour before Ukraine’s. Media used for dates and chronology only.",
+        "next": "Next review: 24 December."
+      }
+    },
+    {
+      "id": "brief-09",
+      "no": 9,
+      "lang": "uk",
+      "topic": "Монетарна політика єврозони",
+      "short": "ЄЦБ · 4 лютого",
+      "question": "Чи підвищить ЄЦБ ставку 4 лютого 2027 року?",
+      "confidence": "середній",
+      "resolves": "Подія сталася, якщо 4 лютого 2027 року Рада керуючих ЄЦБ підвищить ставку за депозитами (зараз 2,75%) на будь-яку величину.",
+      "published": "2026-12-18",
+      "check": "2027-02-04",
+      "milestones": [
+        {
+          "label": "Інфляція за грудень · 06.01",
+          "date": "2027-01-06"
+        },
+        {
+          "label": "Флеш-інфляція · 02.02",
+          "date": "2027-02-02"
+        }
+      ],
+      "p": 0.2381,
+      "range": [
+        0.1524,
+        0.293
+      ],
+      "status": "open",
+      "pdf": "/time/Reaction-Brief-09-ECB-February.pdf",
+      "conclusion": "Підвищення 4 лютого малоймовірне — 23,81%: найімовірніше, ЄЦБ візьме паузу й повернеться до питання в березні. Після рішення 17 грудня ринок закладає підвищення до березня включно з шансом близько 80%. Але в нинішньому циклі ЄЦБ підвищував ставку лише на засіданнях із новими прогнозами — у червні, вересні й грудні. Лютневе засідання без прогнозів, і воно останнє для Крістін Лагард. Аргумент за: прогноз інфляції на 2027 рік підняли з 2,50% до 3,10%, а базової — до 2,80%. Ринок перед грудневим засіданням оцінював лютий у 20,40%. Головний ризик для оцінки — флеш-інфляція за січень 2 лютого: новий стрибок цін на енергію може змусити діяти раніше.",
+      "scenTitle": "Сценарії ринку · шанс на лютий",
+      "chanceLabel": "Підвищення в лютому",
+      "scenarios": [
+        {
+          "id": "R1",
+          "name": "Підвищення до березня · 4 лютого або 18 березня",
+          "short": "підвищення до березня",
+          "p": 0.8,
+          "chance": 0.2976,
+          "variants": 2
+        },
+        {
+          "id": "R2",
+          "name": "Пауза до квітня і далі",
+          "short": "пауза до квітня",
+          "p": 0.2,
+          "chance": 0,
+          "variants": 1
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "N1",
+          "name": "Підвищення 4 лютого",
+          "p": 0.2381,
+          "paths": 1,
+          "event": true
+        },
+        {
+          "id": "N2",
+          "name": "Лютий — пауза, 18.03 — так",
+          "p": 0.5619,
+          "paths": 1,
+          "base": true
+        },
+        {
+          "id": "N3",
+          "name": "Без змін до квітня",
+          "p": 0.2,
+          "paths": 1
+        }
+      ],
+      "paths": [
+        {
+          "h": "R1",
+          "steps": [],
+          "p": 0.2381,
+          "n": "N1"
+        },
+        {
+          "h": "R1",
+          "steps": [],
+          "p": 0.5619,
+          "n": "N2"
+        },
+        {
+          "h": "R2",
+          "steps": [],
+          "p": 0.2,
+          "n": "N3"
+        }
+      ],
+      "signals": {
+        "up": [
+          "інфляція за грудень (6.01) — 3,7% і вище",
+          "базова інфляція за січень (2.02) — 2,6% і вище",
+          "члени Ради керуючих прямо називають лютий",
+          "ринок за тиждень до засідання дає лютому понад 50%"
+        ],
+        "down": [
+          "інфляція за грудень нижче 3,4%",
+          "ціни на газ і нафту падають на 10% і більше від середини грудня"
+        ]
+      },
+      "position": "Аналіз ведеться з позиції «лютий — пауза, 18 березня — підвищення» (56,19%): це найімовірніший результат. Лютий програє березню через календар: у березні Рада керуючих матиме нові прогнози, а в цьому циклі всі три підвищення припали саме на такі засідання. Позиція зміститься до «підвищення 4 лютого», якщо флеш-інфляція 2 лютого покаже прискорення, а базова підніметься до 2,6% і вище.",
+      "limits": "Параметри методу: нинішній цикл змішано з історією вагою 5 підвищень; шанс до березня — 80% з ринкових зведень (до рішення 17.12 — 50–60%). Діапазон 15,24–29,30% — вага від 2 до 10 підвищень. Дати флеш-інфляції — з календаря Eurostat у переказі агрегаторів. ЗМІ — лише для дат і ринкових зведень.",
+      "next": "Наступний перегляд: 6 січня.",
+      "sources": [
+        {
+          "title": "ECB. Monetary policy decisions і заява на пресконференції, 17.12.2026",
+          "grade": "A1"
+        },
+        {
+          "title": "Eurosystem staff macroeconomic projections for the euro area, December 2026",
+          "grade": "A1"
+        },
+        {
+          "title": "ECB. Key ECB interest rates: історія рішень 1999–2026",
+          "grade": "A1"
+        },
+        {
+          "title": "Eurostat. Euro area annual inflation, листопад 2026 (флеш 01.12, остаточна 17.12)",
+          "grade": "A1"
+        },
+        {
+          "title": "Ф’ючерси €STR: імовірності за засіданнями (rateprobability.com), 17.12.2026",
+          "grade": "B2"
+        },
+        {
+          "title": "Reuters у переказі ЗМІ: шанс підвищення до березня — близько 80%, 17.12.2026",
+          "grade": "C3"
+        }
+      ],
+      "en": {
+        "pdf": "/time/Reaction-Brief-09-ECB-February-EN.pdf",
+        "topic": "Euro area monetary policy",
+        "short": "ECB · 4 February",
+        "question": "Will the ECB raise rates on 4 February 2027?",
+        "confidence": "medium",
+        "resolves": "Resolves YES if on 4 February 2027 the ECB Governing Council raises the deposit facility rate (now 2.75%) by any amount.",
+        "milestones": [
+          {
+            "label": "December inflation · 6 Jan",
+            "date": "2027-01-06"
+          },
+          {
+            "label": "Flash inflation · 2 Feb",
+            "date": "2027-02-02"
+          }
+        ],
+        "conclusion": "A hike on 4 February is unlikely — 23.81%: the ECB will most likely pause and return to the question in March. After the 17 December decision the market prices a hike by March, inclusive, at about 80%. But in the current cycle the ECB has raised rates only at meetings with new projections — in June, September and December. The February meeting has no projections, and it is Christine Lagarde’s last. The case for: the 2027 inflation projection was raised from 2.50% to 3.10%, and core to 2.80%. Before the December meeting the market put February at 20.40%. The main risk to the estimate is the January flash inflation on 2 February: a new jump in energy prices could force earlier action.",
+        "scenTitle": "Market scenarios · chance of February",
+        "chanceLabel": "A hike in February",
+        "scenarios": [
+          {
+            "id": "R1",
+            "name": "A hike by March · on 4 February or 18 March",
+            "short": "a hike by March",
+            "p": 0.8,
+            "chance": 0.2976,
+            "variants": 2
+          },
+          {
+            "id": "R2",
+            "name": "A pause into April or later",
+            "short": "a pause into April",
+            "p": 0.2,
+            "chance": 0,
+            "variants": 1
+          }
+        ],
+        "outcomes": [
+          {
+            "id": "N1",
+            "name": "A hike on 4 February",
+            "p": 0.2381,
+            "paths": 1,
+            "event": true
+          },
+          {
+            "id": "N2",
+            "name": "Pause in Feb, hike 18 Mar",
+            "p": 0.5619,
+            "paths": 1,
+            "base": true
+          },
+          {
+            "id": "N3",
+            "name": "No change into April",
+            "p": 0.2,
+            "paths": 1
+          }
+        ],
+        "signals": {
+          "up": [
+            "December inflation (6 Jan) at 3.7% or higher",
+            "January core inflation (2 Feb) at 2.6% or higher",
+            "Governing Council members name February outright",
+            "the market gives February over 50% a week before the meeting"
+          ],
+          "down": [
+            "December inflation below 3.4%",
+            "gas and oil prices fall 10% or more from mid-December"
+          ]
+        },
+        "position": "The analysis proceeds from “February pause, 18 March hike” (56.19%): it is the most likely outcome. February loses to March on the calendar: in March the Governing Council will have new projections, and in this cycle all three hikes fell on such meetings. The position shifts to “a hike on 4 February” if the 2 February flash shows inflation speeding up and core rising to 2.6% or higher.",
+        "limits": "Method parameters: the current cycle is mixed with history at a weight of 5 hikes; the chance by March — 80% from market summaries (50–60% before the 17 Dec decision). Range 15.24–29.30% — weights of 2 to 10 hikes. Flash inflation dates are from the Eurostat calendar as listed by aggregators. Media used for dates and market summaries only.",
+        "next": "Next review: 6 January."
+      }
     }
   ]
 }

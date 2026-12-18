@@ -22,11 +22,11 @@ const daysTo = (d, now) => Math.round((t(d) - t(localDay(now))) / DAY);
 const resolved = (f) => f.status === 'happened' || f.status === 'not';
 
 const L = {
-  uk: { loc: 'uk-UA', today: 'Сьогодні', check: 'Перевірка', conf: 'рівень довіри', conclusion: 'Висновок', update: 'Оновлення', scen: 'Сценарії · рівень 1', p: 'P', chance: 'Шанс події', signs: 'Ознаки перегляду',
+  uk: { loc: 'uk-UA', range: 'діапазон', today: 'Сьогодні', check: 'Перевірка', conf: 'рівень довіри', conclusion: 'Висновок', update: 'Оновлення', scen: 'Сценарії · рівень 1', p: 'P', chance: 'Шанс події', signs: 'Ознаки перегляду',
     flows: 'Сценарні течії', variants: 'варіанти', paths: 'шляхи', position: 'Позиція аналізу', method: 'Метод: коефіцієнти, дослідження, джерела', coef: 'Коефіцієнтна частка', level: 'Рів.', variable: 'Змінна',
     values: 'Коефіцієнти', why: 'Чому такі · дослідження', research: 'Дослідження', sources: 'Джерела', all: 'Усі варіанти', changes: 'Що змінить оцінку', pdf: 'Відкрити PDF', status: { open: 'відкритий', happened: 'сталося', not: 'не сталося' },
     left: (n) => `${n} дн. до перевірки`, done: 'перевірено', todayCheck: 'перевірка сьогодні', wait: 'очікує результату', pick: 'Оберіть сценарій — підсвітяться його течії та шляхи.', excl: 'викл.', reset: 'Усі сценарії' },
-  en: { loc: 'en-GB', today: 'Today', check: 'Check', conf: 'confidence', conclusion: 'Conclusion', update: 'Update', scen: 'Scenarios · level 1', p: 'P', chance: 'Chance of the event', signs: 'Revision signals',
+  en: { loc: 'en-GB', range: 'range', today: 'Today', check: 'Check', conf: 'confidence', conclusion: 'Conclusion', update: 'Update', scen: 'Scenarios · level 1', p: 'P', chance: 'Chance of the event', signs: 'Revision signals',
     flows: 'Scenario flows', variants: 'variants', paths: 'paths', position: 'Analytical position', method: 'Method: coefficients, research, sources', coef: 'Coefficients', level: 'Lvl', variable: 'Variable',
     values: 'Coefficients', why: 'Why · research', research: 'Research', sources: 'Sources', all: 'All variants', changes: 'What changes the estimate', pdf: 'Open PDF', status: { open: 'open', happened: 'happened', not: 'did not happen' },
     left: (n) => `${n} days to the check`, done: 'checked', todayCheck: 'check today', wait: 'awaiting result', pick: 'Pick a scenario — its flows and paths light up.', excl: 'excl.', reset: 'All scenarios' },
@@ -36,6 +36,9 @@ const lab = (f) => L[f.lang] || L.en;
 const PDF_SVG = '<svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M3 1h7l4 4v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 1v4h4" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="8" y="13.5" text-anchor="middle" font-size="4.6" font-weight="700" fill="currentColor" font-family="Inter, sans-serif">PDF</text></svg>';
 // Opened on the site first (src/site/pdfview.js), downloaded from there.
 const pdfIcon = (f) => (f.pdf ? `<a class="tm-pdf" href="${esc(f.pdf)}" data-pdf-view="${esc(f.short || f.question)}" title="${esc(lab(f).pdf)}" aria-label="${esc(lab(f).pdf)}">${PDF_SVG}</a>` : '');
+// «1 шлях · 2 шляхи · 5 шляхів», «1 path · 2 paths».
+const FORMS = { uk: { paths: ['шлях', 'шляхи', 'шляхів'], variants: ['варіант', 'варіанти', 'варіантів'] }, en: { paths: ['path', 'paths', 'paths'], variants: ['variant', 'variants', 'variants'] } };
+const many = (f, n, w) => { const uk = lab(f) === L.uk; const fm = FORMS[uk ? 'uk' : 'en'][w]; if (!uk) return n === 1 ? fm[0] : fm[1]; const a = n % 10; const b = n % 100; return n === 1 || (a === 1 && b !== 11) ? fm[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? fm[1] : fm[2]; };
 const pc = (x, f, d = 2) => `${(x * 100).toLocaleString(lab(f).loc, { minimumFractionDigits: d, maximumFractionDigits: d })}%`;
 const num = (x, f) => x.toLocaleString(lab(f).loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 // Dates as the briefs write them: 14.11.2026 in Ukrainian, 14 Nov 2026 in English.
@@ -161,8 +164,8 @@ function flows(f) {
     return out;
   };
   const words = (it, side) => ({
-    t1: wrap(`${it.id} · ${side === 'l' ? it.short || it.name : `${pc(it.p, f)} · ${it.paths} ${lab(f).paths}`}`),
-    t2: wrap(side === 'l' ? it.note || `${num(it.p, f)} · ${it.variants} ${lab(f).variants}` : it.name),
+    t1: wrap(`${it.id} · ${side === 'l' ? it.short || it.name : `${pc(it.p, f)} · ${it.paths} ${many(f, it.paths, 'paths')}`}`),
+    t2: wrap(side === 'l' ? it.note || `${num(it.p, f)} · ${it.variants} ${many(f, it.variants, 'variants')}` : it.name),
   });
   const scale = (H - gap * (Math.max(f.scenarios.length, f.outcomes.length) - 1)) / 1;
   const stack = (items, side) => { let y = 0; return Object.fromEntries(items.map((it) => { const w = words(it, side); const need = phone ? 10 + (w.t1.length + w.t2.length) * lh + 8 : 26; const h = Math.max(need, it.p * scale); const out = [it.id, { y, h, used: 0, usedIn: 0, w }]; y += h + gap; return out; })); };
@@ -207,7 +210,7 @@ ${pdfIcon(f)}</div>
 ${f.resolves ? `<p class="tm-res">${esc(f.resolves)}</p>` : ''}
 <div class="tm-when"><div class="tm-bar"><b style="width:${(done * 100).toFixed(1)}%"></b>${ms}</div>
 <div class="tm-ends"><span>${l.today} · ${dmy(new Date(now).toISOString().slice(0, 10), f)}</span><span>${resolved(f) ? l.done : left > 0 ? l.left(left) : left === 0 ? l.todayCheck : l.wait}</span><span>${l.check} · ${dmy(f.check, f)}</span></div></div>
-<div class="tm-head"><div class="tm-g">${gaugeSvg(f.p, 132)}<div class="tm-pct">${pc(f.p, f)}</div></div>
+<div class="tm-head"><div class="tm-g">${gaugeSvg(f.p, 132)}<div class="tm-pct">${pc(f.p, f)}</div>${f.range ? `<div class="tm-rng">${l.range} ${pc(f.range[0], f).replace('%', '')}–${pc(f.range[1], f)}</div>` : ''}</div>
 <div><span class="tm-k">${l.conclusion}</span><p class="tm-con">${esc(f.conclusion)}</p></div></div>
 ${(f.updates || []).map((u) => `<p class="tm-upd"><span class="tm-k">${l.update} · ${dmy(u.date, f)}</span>${esc(u.text)}</p>`).join('')}
 <div class="tm-two">
