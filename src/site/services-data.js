@@ -265,7 +265,7 @@ export const SAMPLES = {
     },
     title: t('Strait of Hormuz in the tenth month of the crisis', 'Ормузька протока: десятий місяць кризи'),
     parts: [
-      [t('The situation and the reader', 'Ситуація й читач'), t('Where things stand on the date, and who the profile is prepared for.', 'Що відбувається станом на дату — і для кого підготовлено профіль.')],
+      [t('The situation and the reader', 'Ситуація й читач'), t('Where things stand on the date, and who the profile is prepared for.', 'Що відбувається станом на дату — і для кого підготовлено довідку.')],
       [t('Key figures', 'Ключові цифри'), t('Four numbers that set the scene, each with its source.', 'Чотири цифри, що задають картину, — кожна з джерелом.')],
       [t('Bottom line', 'Головне'), t('What is happening and the base case — with the level of confidence.', 'Що відбувається і базовий сценарій — з рівнем довіри.')],
       [t('Known / Unknown', 'Відомо / невідомо'), t('What is established and what is not — side by side.', 'Що встановлено, а що ні, — поруч.')],
@@ -289,7 +289,7 @@ export const SAMPLES = {
     },
     title: t('Ukraine: economy and finance, 7–13 December 2026', 'Україна: економіка й фінанси, 07–13.12.2026'),
     parts: [
-      [t('The headline and the reader', 'Заголовок і читач'), t('The week in a headline, and who the monitor is for — the topic is fixed in the contract.', 'Тиждень у заголовку — і для кого монітор; тему зафіксовано в договорі.')],
+      [t('The headline and the reader', 'Заголовок і читач'), t('The week in a headline, and who the monitor is for — the topic is fixed in the contract.', 'Тиждень у заголовку — і для кого огляд; тему зафіксовано в договорі.')],
       [t('The week in one line', 'Тиждень одним рядком'), t('What the week means, in one sentence.', 'Сенс тижня одним реченням.')],
       [t('Key developments', 'Ключові події'), t('Seven verified developments, dated — each with why it matters.', 'Сім перевірених подій із датами — кожна з тим, чому це важливо.')],
       [t('Signal panel', 'Сигнальна панель'), t('Each indicator: where it is now, its threshold and its move on the week ▲ ▼ →.', 'Кожен індикатор: де він зараз, його поріг і зміна за тиждень ▲ ▼ →.')],
@@ -335,7 +335,7 @@ export const SAMPLES = {
     },
     title: t('November 2026: Hungary leaves the pressure zone, Slovakia and Bulgaria enter it', 'Листопад 2026: Угорщина виходить із зони тиску, Словаччина й Болгарія — входять'),
     parts: [
-      [t('The headline and the reader', 'Заголовок і читач'), t('The month in a headline, and who the watchlist is for.', 'Місяць у заголовку — і для кого перелік.')],
+      [t('The headline and the reader', 'Заголовок і читач'), t('The month in a headline, and who the watchlist is for.', 'Місяць у заголовку — і для кого список.')],
       [t('The month in one line', 'Місяць одним рядком'), t('What changed in the region, in one sentence.', 'Що змінилося в регіоні, — одним реченням.')],
       [t('Watchlist table', 'Таблиця'), t('Every country: risk on a 1–5 scale, its move on the month ▲ ▼ → and why.', 'Кожна країна: ризик за шкалою 1–5, зміна за місяць ▲ ▼ → і чому.')],
       [t('Three moves that matter', 'Три головні зсуви'), t('The three changes of the month worth your attention.', 'Три зміни місяця, що варті вашої уваги.')],
