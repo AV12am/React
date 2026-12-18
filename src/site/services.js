@@ -62,10 +62,10 @@ function draw(id) {
 </section>
 <section class="wrap svc-show" aria-label="${esc(W.products)}">
 <div class="svc-spec">
-<div class="svc-spec-h"><h2>${esc(p.name)}</h2><p>${esc(L(p.question))}</p></div>
+<div class="svc-spec-h"><h2>${esc(L(p.name))}</h2><p>${esc(L(p.question))}</p></div>
 ${sm ? `<div class="svc-dl"><span class="meta">${esc(W.fromSample)}</span></div>` : `<p class="svc-soon">${esc(W.soon)}</p>`}
 <div class="spec${sm ? ' spec--real' : ''}">
-${sm ? `<div class="pages">${samplePages(sm, p.id, parts)}</div>` : `<div class="sheet" aria-hidden="true"><div class="sh-top"><span class="sh-mark"></span><span class="sh-title">${esc(p.name)}</span></div>${parts.map(block).join('')}</div>`}
+${sm ? `<div class="pages">${samplePages(sm, p.id, parts)}</div>` : `<div class="sheet" aria-hidden="true"><div class="sh-top"><span class="sh-mark"></span><span class="sh-title">${esc(L(p.name))}</span></div>${parts.map(block).join('')}</div>`}
 ${sm
     ? `<ol class="notes notes--live">${parts.map((x, i) => `<li data-note="${i + 1}" tabindex="0" role="button" aria-controls="sec-${p.id}-${i + 1}"><span class="sp-n">${i + 1}</span><div><b>${esc(L(x[0]))}</b><span>${esc(L(x[1]))}</span></div></li>`).join('')}</ol>`
     : `<ol class="notes">${parts.map((x, i) => `<li data-part="${i}"><span class="sp-n">${i + 1}</span><div><b>${esc(L(x[0]))}</b><span>${esc(L(x[1]))}</span></div></li>`).join('')}</ol>`}
@@ -74,7 +74,7 @@ ${sm
 </div>
 <aside class="svc-list">
 <span class="meta">${esc(W.products)}</span>
-${svc.products.map((x) => `<a class="svc-p${x.id === p.id ? ' on' : ''}" href="#${x.id}" data-id="${x.id}"${x.id === p.id ? ' aria-current="true"' : ''}><b>${esc(x.name)}${SAMPLES[x.id] ? ` <em class="has-sample">${esc(W.sample)}</em>` : ''}</b><span>${esc(L(x.question))}</span></a>`).join('')}
+${svc.products.map((x) => `<a class="svc-p${x.id === p.id ? ' on' : ''}" href="#${x.id}" data-id="${x.id}"${x.id === p.id ? ' aria-current="true"' : ''}><b>${esc(L(x.name))}${SAMPLES[x.id] ? ` <em class="has-sample">${esc(W.sample)}</em>` : ''}</b><span>${esc(L(x.question))}</span></a>`).join('')}
 <span class="meta svc-other">${esc(W.other)}</span>
 ${others.map(([, s]) => `<a class="lnk" href="${s.path}">${esc(L(s.k).charAt(0) + L(s.k).slice(1).toLowerCase())} <span class="ar">→</span></a>`).join('')}
 </aside>

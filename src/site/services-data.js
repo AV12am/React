@@ -19,7 +19,7 @@ export const SERVICES = {
     products: [
       {
         id: 'verification-note',
-        name: 'Verification Note',
+        name: t('Verification Note', 'Верифікаційна довідка'),
         who: t('Newsrooms, corporate communications, risk teams — when you need to know quickly whether it is true.', 'Редакції, комунікації компаній, відділи ризиків — коли треба швидко знати, чи це правда.'),
         question: t('Does the claim, the document, the photo or the video hold up?', 'Чи підтверджується твердження, документ, фото чи відео?'),
         gets: t('A verdict — Confirmed, Partly confirmed, Not supported or Unverifiable — with a level of confidence.', 'Вердикт — «Підтверджено», «Частково», «Не підтверджено» або «Неможливо перевірити» — з рівнем довіри.'),
@@ -37,7 +37,7 @@ export const SERVICES = {
       },
       {
         id: 'situation-profile',
-        name: 'Situation Profile',
+        name: t('Situation Profile', 'Профіль ситуації'),
         who: t('Executives, lawyers and analysts who need to understand an event or a topic fast.', 'Керівники, юристи, аналітики, яким треба швидко зрозуміти подію чи тему.'),
         question: t('What happened, who is involved, what is known for certain — and what comes next?', 'Що сталося, хто задіяний, що відомо напевно і що далі?'),
         gets: t('A verified timeline, a map of the actors, the known and the unknown, the implications.', 'Перевірену хронологію, карту учасників, «відомо / невідомо», наслідки.'),
@@ -55,7 +55,7 @@ export const SERVICES = {
       },
       {
         id: 'weekly-monitor',
-        name: 'Weekly Monitor',
+        name: t('Weekly Monitor', 'Щотижневий монітор'),
         who: t('Companies and funds with a standing topic or region of interest.', 'Компанії й фонди з постійною темою чи регіоном інтересу.'),
         question: t('What changed this week — and does it change our decisions?', 'Що змінилось за тиждень і чи це змінює наші рішення?'),
         gets: t('Five to seven verified developments with why each matters, a signal panel, and what to expect next week.', '5–7 перевірених подій із «чому це важливо», сигнальна панель, що чекати наступного тижня.'),
@@ -83,7 +83,7 @@ export const SERVICES = {
     products: [
       {
         id: 'country-market-risk-brief',
-        name: 'Country & Market Risk Brief',
+        name: t('Country & Market Risk Brief', 'Огляд ризиків країни та ринку'),
         who: t('Companies entering a market or holding assets there; investors.', 'Компанії, що входять на ринок або тримають там активи; інвестори.'),
         question: t('What political, economic and security risks await us there in the next 6–12 months?', 'Які політичні, економічні й безпекові ризики чекають нас там у 6–12 місяців?'),
         gets: t('A risk scorecard across three areas, three scenarios with probabilities, the lever and the signals.', 'Шкалу ризиків за трьома напрямами, 3 сценарії з імовірностями, важіль, сигнали.'),
@@ -101,7 +101,7 @@ export const SERVICES = {
       },
       {
         id: 'site-project-risk-assessment',
-        name: 'Site & Project Risk Assessment',
+        name: t('Site & Project Risk Assessment', 'Оцінка ризиків об’єкта та проєкту'),
         who: t('Manufacturers, logistics companies, communities and investors — before a decision on a site, a location or a season.', 'Виробники, логісти, громади, інвестори — перед рішенням про об’єкт, локацію чи сезон.'),
         question: t('What could stop the project — and how to prevent it?', 'Що може зупинити проєкт і як цьому запобігти?'),
         gets: t('A full report: the assessment, a decision for your type of reader, the lever, the monitoring.', 'Повний звіт: оцінка, рішення для вашого типу читача, важіль, моніторинг.'),
@@ -119,12 +119,12 @@ export const SERVICES = {
       },
       {
         id: 'risk-watchlist',
-        name: 'Risk Watchlist',
+        name: t('Risk Watchlist', 'Перелік ризиків'),
         who: t('Companies working in several markets that need to watch them all together.', 'Компанії з кількома ринками — стежити за ними всіма разом.'),
         question: t('Where did the risk grow this month, where did it fall — and is it time to act?', 'Де за місяць ризик зріс, де впав, і чи прийшов час діяти?'),
         gets: t('A table of countries with the change in risk (▲▼), the three moves of the month that matter, the signals for the month ahead.', 'Таблицю країн зі зміною ризику (▲▼), три головні зсуви місяця, сигнали на наступний місяць.'),
         size: t('2–3 pages · monthly subscription', '2–3 сторінки · щомісяця, підписка'),
-        sources: t('As in the Country & Market Risk Brief, plus the calendars of elections and central bank decisions.', 'Як у Country & Market Risk Brief, плюс календарі виборів і рішень центробанків.'),
+        sources: t('As in the Country & Market Risk Brief, plus the calendars of elections and central bank decisions.', 'Як в «Огляді ризиків країни та ринку», плюс календарі виборів і рішень центробанків.'),
         limits: t('Up to eight countries in the base subscription.', 'До 8 країн у базовій підписці.'),
         parts: [
           [t('Month in one line', 'Month in one line · місяць одним рядком'), t('The month’s meaning in a single sentence.', 'Сенс місяця одним реченням.')],
@@ -147,7 +147,7 @@ export const SERVICES = {
     products: [
       {
         id: 'counterparty-screening',
-        name: 'Counterparty Screening',
+        name: t('Counterparty Screening', 'Перевірка контрагента'),
         level: t('Level 1', 'Рівень 1'),
         who: t('Companies before a contract, a prepayment or the choice of a supplier.', 'Компанії перед договором, передоплатою, вибором постачальника.'),
         question: t('Are there red flags that say: do not sign?', 'Чи є червоні прапорці, через які не варто підписувати?'),
@@ -165,7 +165,7 @@ export const SERVICES = {
       },
       {
         id: 'enhanced-due-diligence',
-        name: 'Enhanced Due Diligence',
+        name: t('Enhanced Due Diligence', 'Поглиблена перевірка'),
         level: t('Level 2', 'Рівень 2'),
         who: t('Investors, buyers of a business, partners in a joint project, large contracts.', 'Інвестори, покупці бізнесу, партнери в спільному проєкті, великі контракти.'),
         question: t('Who really stands behind the company, who is it linked to — and what risks do we take on?', 'Хто справді стоїть за компанією, з ким вона пов’язана і які ризики ми беремо на себе?'),
