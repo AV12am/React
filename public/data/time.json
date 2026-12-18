@@ -19,7 +19,7 @@
         }
       ],
       "p": 0.2507,
-      "status": "open",
+      "status": "happened",
       "pdf": "/time/Reaction-Brief-01-EU-clusters-4-5.pdf",
       "conclusion": "Відкриття обох кластерів до кінця року малоймовірне — 25,07%. Україна вже відкрила чотири з шести кластерів, і Єврокомісія ставить мету відкрити решту до кінця 2026 року. Вирішальна умова — згода Угорщини: без неї кластери 4 і 5 не відкриються, а вона тричі відмовилася погодити попередній крок — результати скринінгу. Часу на процедуру вистачить, лише якщо згода буде в листопаді: тоді шанс — 72,25%. Згода в першій половині грудня знижує його до 46,75%. Якщо Угорщина погодить лише кластер 4 або не погодить нічого, обидва кластери цього року не відкриються.",
       "scenarios": [
@@ -377,6 +377,10 @@
           {
             "date": "2026-12-17",
             "text": "On 17 December Hungary lifted its veto: the ambassadors of all 27 EU states (Coreper II) agreed to open clusters 4 and 5. The Ukraine–EU intergovernmental conference is set for 18 December — the event happens once the conference formally opens both clusters."
+          },
+          {
+            "date": "2026-12-18",
+            "text": "Checked on 18 December: the event happened — the fifth Ukraine–EU intergovernmental conference in Brussels formally opened clusters 4 and 5; talks now run in all six clusters. The forecast is scored against its published probability of 25.07% (Brier 0.561)."
           }
         ]
       },
@@ -388,6 +392,10 @@
         {
           "date": "2026-12-17",
           "text": "17 грудня Угорщина зняла вето: посли всіх 27 країн ЄС (Coreper II) погодили відкриття кластерів 4 і 5. Міжурядову конференцію Україна–ЄС призначено на 18 грудня — подія стане фактом, щойно конференція офіційно відкриє обидва кластери."
+        },
+        {
+          "date": "2026-12-18",
+          "text": "Перевірено 18 грудня: подія сталася — п’ята міжурядова конференція Україна–ЄС у Брюсселі офіційно відкрила кластери 4 і 5; переговори тепер тривають за всіма шістьма кластерами. Прогноз оцінено за опублікованою ймовірністю 25,07% (Brier 0,561)."
         }
       ]
     },
